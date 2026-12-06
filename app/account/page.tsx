@@ -1,0 +1,341 @@
+"use client";
+import { useSession } from "next-auth/react";
+import useTheme from "next-theme";
+import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
+import { CiEdit } from "react-icons/ci";
+import { HiCheck } from "react-icons/hi2";
+import { GrCloudUpload } from "react-icons/gr";
+import { BsFillCalendarDateFill } from "react-icons/bs";
+
+const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
+
+const Account = () => {
+  const { data, update } = useSession();
+  const user = data?.user;
+  const [name, setName] = useState<string>("");
+  const [gender, setGender] = useState<string>("");
+  const [username, setUsername] = useState<string>("");
+  const refBut = useRef<HTMLButtonElement | null>(null);
+  const profRef = useRef<HTMLInputElement | null>(null);
+  const covRef = useRef<HTMLInputElement | null>(null);
+  const [photo, setPhoto] = useState<{ name: string; size: string }>({});
+  const [coverImage, setCover] = useState<{ name: string; size: string }>({});
+  
+
+  const [dialog, setDialog] = useState(false);
+  const [btn, setBtn] = useState(false);
+
+  const handleSubmit = async (s: React.SubmitEvent<HTMLFormElement>) => {
+    s.preventDefault();
+    try {
+      setDialog(false);
+
+      if (user && (photo.name || coverImage.name)) {
+
+        const formData = new FormData(s.currentTarget);
+
+        formData.append("gender", gender);
+        formData.append("id", user.id);
+
+        const res = await fetch(`${BASE_URL}/api/update/photo`, {
+          method: "POST",
+          body: formData,
+        });
+        const updated = await res.json();
+        update({ ...updated });
+      } else {
+
+        const res = await fetch(`${BASE_URL}/api/update/`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name, username, gender, id: user?.id }),
+        });
+        const updated = await res.json();
+        update({ ...updated });
+      }
+    } catch (error) {
+      console.log("Error updating personal information", error);
+    }
+  };
+
+  const fillUp = () => {
+    if (user && user.gender && user.username && user.name) {
+      setName(user.name);
+      setUsername(user.username);
+      setGender(user.gender);
+    }
+  };
+
+  useEffect(() => {
+    const closeOnOutsidePoint = (e: PointerEvent) => {
+      const el = refBut.current;
+      if (el && !el.contains(e.target as Node)) setBtn(false);
+    };
+    const controller = new AbortController();
+    const { signal } = controller;
+
+    if (typeof document !== "undefined") {
+      document.addEventListener("pointerdown", closeOnOutsidePoint, { signal });
+    }
+
+    return () => controller.abort();
+  }, []);
+
+  const profileCover = (int: "click" | "change") => {
+    const el = covRef.current;
+    if (int === "click") {
+      el?.click();
+      return;
+    } else if (int === "change") {
+      if (el && el.files) {
+        const kilo = (el.files[0].size / 1024).toFixed(0) + "KB";
+        const mega = (el.files[0].size / 1024 / 1024).toFixed(2) + "MB";
+
+        const size = el.files[0].size / 1024 <= 999 ? kilo : mega;
+
+        setCover({
+          name: el.files[0].name,
+          size,
+        });
+      }
+    }
+  };
+
+  const profilePhoto = (int: "click" | "change") => {
+    const el = profRef.current;
+    if (int === "click") {
+      el?.click();
+      return;
+    } else if (int === "change") {
+      if (el && el.files) {
+        const kilo = (el.files[0].size / 1024).toFixed(0) + "KB";
+        const mega = (el.files[0].size / 1024 / 1024).toFixed(2) + "MB";
+
+        const size = el.files[0].size / 1024 <= 999 ? kilo : mega;
+
+        setPhoto({
+          name: el.files[0].name,
+          size,
+        });
+      }
+    }
+  };
+
+  useEffect(() => {
+    if (typeof document !== "undefined" && dialog) {
+      document.body.style.overflowY = "hidden";
+    } else if (typeof document !== "undefined" && !dialog) {
+      document.body.style.overflowY = "visible";
+    }
+  }, [dialog]);
+
+  const { theme } = useTheme();
+
+  const dynamicBg = `${theme === "light" ? "bg-gray-300" : "bg-[#323232]"}`;
+
+  const avatar =
+    user?.gender === "male"
+      ? "/male_avatar.jpg"
+      : user?.gender === "female"
+        ? "/female_avatar.jpg"
+        : "/avatar_neutral.png";
+  const cover = user?.cover || "/cover.png";
+
+  return (
+    <div className="flex flex-col">
+      <div className="w-auto max-sm:h-65 h-90">
+        <Image
+          src={user?.cover || cover}
+          width={1280}
+          height={720}
+          alt="cover_photo"
+          className="object-cover h-full w-full"
+        />
+      </div>
+      <div className="relative min-h-screen w-auto rounded-t-3xl -mt-5 bg-zinc-600">
+        <div className="h-fit w-fit ml-10 -mt-25 max-sm:mx-auto max-sm:-mt-20">
+          <div className="h-50 w-50 max-sm:h-35 max-sm:w-35 rounded-full bg-black outline-3 outline-black outline-offset-2">
+            <Image
+              src={user?.image || avatar}
+              alt={`${user?.name}`}
+              width={540}
+              height={540}
+              className="object-cover w-full h-full rounded-full"
+            />
+          </div>
+        </div>
+        <div className="ml-10 max-sm:ml-5 flex flex-col mt-5 font-grotesk space-y-1.5">
+          <span>{"@" + user?.username}</span>
+          <span>{user?.name}</span>
+          <span>{user?.email}</span>
+          <div className="flex items-center gap-2">
+            <BsFillCalendarDateFill size={19} />
+            <span className="font-rob text-md">Joined</span>
+            <div className="font-rob text-md">{new Date(user?.createdAt).toLocaleDateString("en-US", {
+              month: 'long',
+              year: "numeric"
+            })}</div>
+          </div>
+          <div
+            className={`flex items-center w-fit py-2 px-3 justify-start -ml-1 gap-2 mt-2 cursor-pointer ${dynamicBg} hover:shadow-lg hover:shadow-zinc-700 rounded-lg`}
+            onClick={() => {
+              fillUp();
+              setDialog(true);
+            }}
+          >
+            <CiEdit size={24} />
+            <span className="cursor-pointer">Edit profile</span>
+          </div>
+        </div>
+      </div>
+      {/* Profile Editing dialog */}
+      <div
+        className={`fixed inset-0 m-auto h-fit w-[60%] max-sm:w-[80%] rounded-xl bg-zinc-500 py-4 ${dialog ? "scale-100 pointer-events-auto opacity-100" : "scale-125 pointer-events-none opacity-0"} transition-all duration-300`}
+      >
+        <form onSubmit={handleSubmit} className="px-5">
+          <div className="flex flex-col w-full h-fit my-2">
+            <label className="font-grotesk">Name</label>
+            <input
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              name="name"
+              className={`text-[17px] mt-2 font-rob h-10 px-3 ${dynamicBg} transition-all duration-200 outline-none rounded-lg focus:shadow-sm focus:shadow-blue-600`}
+            />
+          </div>
+          <div className="flex flex-col w-full h-fit my-2">
+            <label className="font-grotesk">Username</label>
+            <input
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+              name="username"
+              className={`text-[17px] mt-2 font-rob h-10 px-3 ${dynamicBg} transition-all duration-200 outline-none rounded-lg focus:shadow-sm focus:shadow-blue-600`}
+            />
+          </div>
+          <div className="flex flex-col my-2">
+            <label className="text-sm my-2 font-grotesk">Gender</label>
+            <button
+              ref={refBut}
+              className={`flex items-center justify-between ${dynamicBg} relative w-full gap-1.5 hover:cursor-pointer h-10 px-3 transition-all duration-200 outline-none rounded-t-lg ${btn ? "rounded-b-none focus:shadow-none" : "rounded-b-lg focus:shadow-sm"} focus:shadow-blue-600`}
+              type="button"
+              onClick={() => setBtn((b) => !b)}
+            >
+              {gender ? (
+                <span className="font-grotesk text-sm max-sm:text-xs">
+                  {gender}
+                </span>
+              ) : (
+                <div className="font-grotesk text-sm max-sm:text-xs">
+                  Select Gender...
+                </div>
+              )}
+              <div
+                className={`transition-transform duration-300 ease-in-out ${btn ? "rotate-180" : ""}`}
+              >
+                <svg
+                  stroke="currentColor"
+                  strokeLinecap="round"
+                  strokeWidth={2}
+                  strokeLinejoin="round"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  className="w-5 h-5"
+                >
+                  <path d="M19 9 l-7 7 l-7 -7" />
+                </svg>
+              </div>
+              <div
+                className={`absolute h-fit w-full rounded-b-2xl origin-top ${dynamicBg} py-2 top-10 left-0 transition-all duration-300 ${btn ? "opacity-100 pointer-events-auto scale-y-100" : "scale-y-0 scale-x-100 pointer-events-none opacity-0"}`}
+              >
+                <div className="flex flex-col h-full w-full">
+                  <div
+                    className="flex justify-between items-center h-10 hover:bg-blue-500 px-5"
+                    onClick={() => setGender("male")}
+                  >
+                    <span className="font-grotesk">Male</span>
+                    {gender === "male" && <HiCheck size={24} />}
+                  </div>
+                  <div
+                    className="flex justify-between items-center h-10 hover:bg-blue-500 px-5"
+                    onClick={() => setGender("female")}
+                  >
+                    <span className="font-grotesk">Female</span>
+                    {gender === "female" && <HiCheck size={24} />}
+                  </div>
+                  <div
+                    className="flex justify-between items-center h-10 hover:bg-blue-500 px-5"
+                    onClick={() => setGender("other")}
+                  >
+                    <span className="font-grotesk">Other</span>
+                    {gender === "other" && <HiCheck size={24} />}
+                  </div>
+                  <div
+                    className="flex justify-between items-center h-10 hover:bg-blue-500 px-5 rounded-b-xl"
+                    onClick={() => setGender("prefer_not_to_say")}
+                  >
+                    <span className="font-grotesk">Prefer not to say</span>
+                    {gender === "prefer_not_to_say" && <HiCheck size={24} />}
+                  </div>
+                </div>
+              </div>
+            </button>
+          </div>
+          <div
+            className="flex items-center gap-2 cursor-pointer mt-5 h-fit w-fit border p-2 rounded-xl hover:shadow-sm hover:shadow-zinc-800 active:shadow-none"
+            onClick={() => profilePhoto("click")}
+          >
+            <GrCloudUpload size={40} className="text-blue-300" />
+            <span className="font-grotesk">Upload a profile picture</span>
+            <input
+              ref={profRef}
+              type="file"
+              onChange={() => profilePhoto("change")}
+              hidden={true}
+              name="avatar"
+            />
+          </div>
+          {photo && (
+            <div className="flex flex-col font-rob items-start justify-center gap-2 mt-2 w-fit h-fit">
+              <div className="line-clamp-1">{photo.name}</div>
+              <div>{photo.size}</div>
+            </div>
+          )}
+          <div
+            className="flex items-center gap-2 cursor-pointer mt-5 h-fit w-fit border p-2 rounded-xl hover:shadow-sm hover:shadow-zinc-800 active:shadow-none"
+            onClick={() => profileCover("click")}
+          >
+            <GrCloudUpload size={40} className="text-blue-300" />
+            <span className="font-grotesk">Upload a cover image</span>
+            <input
+              ref={covRef}
+              type="file"
+              onChange={() => profileCover("change")}
+              hidden={true}
+              name="cover"
+            />
+          </div>
+          {coverImage && (
+            <div className="flex flex-col items-start justify-center gap-2 mt-2 w-fit h-fit">
+              <div className="line-clamp-1 font-rob">{coverImage.name}</div>
+              <div className="font-rob">{coverImage.size}</div>
+            </div>
+          )}
+          <div className="flex justify-end gap-10 h-10 mx-5 mt-5">
+            <button type="submit" className="cursor-pointer font-rob">
+              Update
+            </button>
+            <button
+              type="button"
+              className="cursor-pointer font-rob"
+              onClick={() => setDialog(false)}
+            >
+              Close
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+};
+
+export default Account;

@@ -8,10 +8,10 @@ import {
   FaXbox,
   FaWindows,
   FaStar,
-  FaLinux,
   FaApple,
   FaSteam,
 } from "react-icons/fa6";
+import { FcLinux } from "react-icons/fc";
 import { DiAndroid } from "react-icons/di";
 import { BsNintendoSwitch } from "react-icons/bs";
 import { SiEpicgames } from "react-icons/si";
@@ -72,6 +72,7 @@ const Card = ({
     return () => controller.abort();
   }, [show]);
 
+
   // Available Stores
   const isAvailable =
     stores &&
@@ -82,7 +83,7 @@ const Card = ({
 
 
   return (
-    <div ref={divRef} className={`relative`}>
+    <div ref={divRef} className={`relative`} >
       <div
         className={`${theme === "dark" ? "bg-[#151414]" : "bg-[#bab6b6]"} shadow-md flex flex-col transition-shadow rounded-[10px] duration-200 hover:shadow-gray-900 ${show ? "rounded-b-none shadow-none" : ""}`}
       >
@@ -121,7 +122,7 @@ const Card = ({
               )}
             {platforms &&
               platforms.some((p) => p.platform.slug.includes("linux")) && (
-                <FaLinux aria-label="Available on Linux" className={`${theme === "dark" ? "text-amber-300" : "text-amber-800"}`} />
+                <FcLinux aria-label="Available on Linux" size={19} className={``} />
               )}
             {platforms &&
               platforms.some((p) => p.platform.slug.includes("macos")) && (

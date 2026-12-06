@@ -169,7 +169,7 @@ const CustomSelect = ({
         role="listbox"
         id="dropdown-listbox"
         className={`${theme === "dark" ? "bg-zinc-900" : "bg-zinc-500"} absolute z-20 w-50 top-8 -left-20 sm: max-sm:-left-18 origin-top transition-all duration-300 
-          shadow-md shadow-zinc-900 rounded-md py-2 sm: max-sm:w-47 ${show ? "opacity-100 pointer-events-auto" : "scale-y-0 scale-x-100 pointer-events-none opacity-0"}`}
+          shadow-md shadow-zinc-900 rounded-md py-2 sm: max-sm:w-47 ${show ? "opacity-100 pointer-events-auto scale-y-100" : "scale-y-0 scale-x-100 pointer-events-none opacity-0"}`}
       >
         {options.map((o, i) => (
           <div

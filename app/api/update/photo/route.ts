@@ -8,7 +8,7 @@ export async function POST(req: NextRequest) {
   try {
     const formData = await req.formData();
 
-    const id = Number(formData.get("id"));
+    const id = String(formData.get("id"));
     const username = formData.get("username")!.toString();
     const name = formData.get("name")?.toString();
     const gender = handleGender(formData.get("gender")!.toString());

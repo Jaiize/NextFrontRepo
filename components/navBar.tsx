@@ -4,9 +4,12 @@ import Link from "next/link";
 import { IoHome } from "react-icons/io5";
 import ThemeToggle from "./themeToggle";
 import { useEffect, useState } from "react";
+import Profile from "./profile";
 
 const NavBar = () => {
   const [shrink, setShrink] = useState(false);
+  const [pop, setPop] = useState(false);
+  
 
   // NavBar height shrink Mechanism on scroll
   const handleHeightShrink = () => {
@@ -29,7 +32,10 @@ const NavBar = () => {
           <IoHome className="text-xl" />
         </div>
       </Link>
-      <ThemeToggle />
+      <div className="flex flex-row gap-2.5 items-center">
+        <ThemeToggle />
+        <Profile />
+      </div>
     </nav>
   );
 };

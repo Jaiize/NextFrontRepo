@@ -1,0 +1,37 @@
+// use prisma-8
+
+enum Gender {
+  @@type("pg/text@1")
+  MALE = "male"
+  FEMALE = "female"
+  OTHER = "other" 
+  PREFER_NOT_TO_SAY = "prefer_not_to_say"
+}
+
+model User {
+  id        String             @id @onCreate(uuid(7))
+  email     String             @unique
+  username  String             @unique
+  name      String
+  cover              String?
+  cover_pub_id       String?
+  avatar             String?
+  avatar_pub_id      String?
+  password           String
+  gender             Gender @default(PREFER_NOT_TO_SAY)
+  isAdmin            Boolean
+  posts     Post[]
+  createdAt DateTime           @default(now()) @onCreate(now())
+  updatedAt temporal.UpdatedAt
+}
+
+model Post {
+  id        String                @id @onCreate(uuid(7))
+  title     String
+  content   String?
+  published      Boolean
+  author    User               @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  authorId  String
+  createdAt DateTime           @default(now()) @onCreate(now())
+  updatedAt temporal.UpdatedAt
+}

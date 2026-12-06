@@ -1,3 +1,11 @@
+export interface UserReg {
+  id: string
+  username: string,
+  isAdmin: boolean,
+  name?: string,
+  email?: string,
+  avatar?: string,
+}
 
 export interface RawgResponse {
   count: number;

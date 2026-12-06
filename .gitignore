@@ -36,6 +36,16 @@ yarn-error.log*
 # vercel
 .vercel
 
+# Agent skills markdown to not be commited
+.agents/
+.claude/
+.devin/
+.cursor/
+
+# Prisma generated files from contract.prisma
+src/prisma/contract.d.ts
+src/prisma/contract.json
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
@@ -44,3 +54,6 @@ next-env.d.ts
 *.not.txt
 
 
+node_modules/
+dist/
+.env

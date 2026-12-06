@@ -1,6 +1,5 @@
 import { searchProps } from "@/app/page";
 import useTheme from "next-theme";
-import { useEffect } from "react";
 import { BiSearch } from "react-icons/bi";
 
 interface SearchBarProps {

@@ -44,7 +44,6 @@ yarn-error.log*
 
 # Prisma generated files from contract.prisma
 src/prisma/contract.d.ts
-src/prisma/contract.json
 
 # typescript
 *.tsbuildinfo

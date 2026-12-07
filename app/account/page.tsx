@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { CiEdit } from "react-icons/ci";
 import { HiCheck } from "react-icons/hi2";
+import { MdDelete } from "react-icons/md";
 import { GrCloudUpload } from "react-icons/gr";
 import { BsFillCalendarDateFill } from "react-icons/bs";
 
@@ -21,7 +22,11 @@ const Account = () => {
   const covRef = useRef<HTMLInputElement | null>(null);
   const [photo, setPhoto] = useState<{ name: string; size: string }>({});
   const [coverImage, setCover] = useState<{ name: string; size: string }>({});
-  
+  const [popDel, setPopDel] = useState<{
+    pop: boolean;
+    opt?: "avatar" | "cover";
+  }>({});
+  const [dialogInfo, setDialogInfo] = useState<string>("");
 
   const [dialog, setDialog] = useState(false);
   const [btn, setBtn] = useState(false);
@@ -32,7 +37,6 @@ const Account = () => {
       setDialog(false);
 
       if (user && (photo.name || coverImage.name)) {
-
         const formData = new FormData(s.currentTarget);
 
         formData.append("gender", gender);
@@ -45,7 +49,6 @@ const Account = () => {
         const updated = await res.json();
         update({ ...updated });
       } else {
-
         const res = await fetch(`${BASE_URL}/api/update/`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -56,6 +59,73 @@ const Account = () => {
       }
     } catch (error) {
       console.log("Error updating personal information", error);
+    }
+  };
+
+  useEffect(() => {
+    const execute = () => {
+      if (popDel.opt === "avatar") {
+        setDialogInfo(
+          "Are you sure you want to delete this profile picture, operation is irreversible",
+        );
+        return;
+      }
+
+      if (popDel.opt === "cover") {
+        setDialogInfo(
+          "Are you sure you want to delete this cover image, operation is irreversible?",
+        );
+        return;
+      }
+    };
+    execute();
+  }, [popDel]);
+
+  const deleteCover = async () => {
+    try {
+      setPopDel({ pop: false });
+
+      const res = await fetch(
+        `${BASE_URL}/api/image/delete/cover/${user?.id}`,
+        {
+          method: "DELETE",
+        },
+      );
+      const updated = await res.json();
+
+      update({ ...updated });
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  const deleteAvatar = async () => {
+    try {
+      setPopDel({ pop: false });
+
+      const res = await fetch(
+        `${BASE_URL}/api/image/delete/avatar/${user?.id}`,
+        {
+          method: "DELETE",
+        },
+      );
+      const updated = await res.json();
+
+      update({ ...updated });
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  const deleteController = () => {
+    if (popDel.opt === "avatar") {
+      deleteAvatar();
+      return;
+    }
+
+    if (popDel.opt === "cover") {
+      deleteCover();
+      return;
     }
   };
 
@@ -144,7 +214,7 @@ const Account = () => {
 
   return (
     <div className="flex flex-col">
-      <div className="w-auto max-sm:h-65 h-90">
+      <div className="w-auto max-sm:h-65 h-90 relative">
         <Image
           src={user?.cover || cover}
           width={1280}
@@ -152,9 +222,23 @@ const Account = () => {
           alt="cover_photo"
           className="object-cover h-full w-full"
         />
+        {user && user.cover && (
+          <div
+            className={`absolute ${dynamicBg} h-10 w-fit p-3 max-sm:p-2 rounded-2xl top-5 right-10 max-sm:right-5`}
+          >
+            <button
+              onClick={() => setPopDel({ pop: true, opt: "cover" })}
+              type="button"
+              className="flex justify-between cursor-pointer items-center gap-2 h-full w-full max-sm:gap-1 pr-1"
+            >
+              <MdDelete size={24} />
+              <span className="text-[11px] font-mont">Cover</span>
+            </button>
+          </div>
+        )}
       </div>
       <div className="relative min-h-screen w-auto rounded-t-3xl -mt-5 bg-zinc-600">
-        <div className="h-fit w-fit ml-10 -mt-25 max-sm:mx-auto max-sm:-mt-20">
+        <div className="h-fit w-fit ml-10 -mt-25 max-sm:mx-auto max-sm:-mt-20 relative">
           <div className="h-50 w-50 max-sm:h-35 max-sm:w-35 rounded-full bg-black outline-3 outline-black outline-offset-2">
             <Image
               src={user?.image || avatar}
@@ -164,6 +248,20 @@ const Account = () => {
               className="object-cover w-full h-full rounded-full"
             />
           </div>
+          {user && user.image && (
+            <div
+              className={`absolute bottom-0 -right-17 max-sm:-right-18 max-sm:-bottom-3 rounded-2xl ${dynamicBg} h-10 w-fit px-2`}
+            >
+              <button
+                type="button"
+                className="flex justify-between cursor-pointer items-center gap-2 h-full w-full max-sm:gap-1 pr-1"
+                onClick={() => setPopDel({ pop: true, opt: "avatar" })}
+              >
+                <MdDelete size={24} />
+                <span className="text-[11px] font-mont">Photo</span>
+              </button>
+            </div>
+          )}
         </div>
         <div className="ml-10 max-sm:ml-5 flex flex-col mt-5 font-grotesk space-y-1.5">
           <span>{"@" + user?.username}</span>
@@ -172,10 +270,12 @@ const Account = () => {
           <div className="flex items-center gap-2">
             <BsFillCalendarDateFill size={19} />
             <span className="font-rob text-md">Joined</span>
-            <div className="font-rob text-md">{new Date(user?.createdAt).toLocaleDateString("en-US", {
-              month: 'long',
-              year: "numeric"
-            })}</div>
+            <div className="font-rob text-md">
+              {new Date(user?.createdAt).toLocaleDateString("en-US", {
+                month: "long",
+                year: "numeric",
+              })}
+            </div>
           </div>
           <div
             className={`flex items-center w-fit py-2 px-3 justify-start -ml-1 gap-2 mt-2 cursor-pointer ${dynamicBg} hover:shadow-lg hover:shadow-zinc-700 rounded-lg`}
@@ -320,7 +420,7 @@ const Account = () => {
               <div className="font-rob">{coverImage.size}</div>
             </div>
           )}
-          <div className="flex justify-end gap-10 h-10 mx-5 mt-5">
+          <div className="flex justify-end gap-10 max-sm:gap-7 max-sm:mx-2 h-10 mx-5 mt-5">
             <button type="submit" className="cursor-pointer font-rob">
               Update
             </button>
@@ -333,6 +433,27 @@ const Account = () => {
             </button>
           </div>
         </form>
+      </div>
+      <div
+        className={`fixed inset-0 m-auto h-fit p-4 w-[50%] max-sm:w-[80%] rounded-xl bg-zinc-500 ${popDel.pop ? "scale-100 pointer-events-auto opacity-100" : "scale-125 pointer-events-none opacity-0"} transition-all duration-300`}
+      >
+        <div className="flex flex-col gap-10 items-start justify-center">
+          <span className="font-mont text-sm">{dialogInfo}</span>
+          <div className="flex w-full h-fit justify-end items-center gap-7 pr-2">
+            <span
+              className="font-mont text-sm cursor-pointer"
+              onClick={deleteController}
+            >
+              Delete
+            </span>
+            <span
+              className="font-mont text-sm cursor-pointer"
+              onClick={() => setPopDel({ pop: false })}
+            >
+              Close
+            </span>
+          </div>
+        </div>
       </div>
     </div>
   );

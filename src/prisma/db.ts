@@ -10,3 +10,6 @@ export const db = postgres({
   contract,
   url: process.env["DATABASE_URL"]!,
 });
+
+
+// process.env["DATABASE_URL"]! || process.env["LOCAL_DB"]

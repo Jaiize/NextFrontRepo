@@ -8,6 +8,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { Gender } from "@/lib/data/types";
 import { appToaster } from "@/components/apptoaster";
+import { CgPassword } from "react-icons/cg";
 
 const Register = () => {
   const [email, setEmail] = useState<string>("");
@@ -82,17 +83,17 @@ const Register = () => {
   useEffect(() => {
     const closeOnOutsidePoint = (e: PointerEvent) => {
       const el = refBut.current;
-      if(el && !el.contains(e.target as Node)) setVisual(false);
-    }
-    const controller  = new AbortController();
+      if (el && !el.contains(e.target as Node)) setVisual(false);
+    };
+    const controller = new AbortController();
     const { signal } = controller;
 
-    if(typeof document !== 'undefined'){
-      document.addEventListener("pointerdown", closeOnOutsidePoint, { signal })  
+    if (typeof document !== "undefined") {
+      document.addEventListener("pointerdown", closeOnOutsidePoint, { signal });
     }
 
     return () => controller.abort();
-  }, [])
+  }, []);
 
   const handleSubmit = async (e: React.SubmitEvent) => {
     e.preventDefault();
@@ -108,7 +109,7 @@ const Register = () => {
       if (res?.error) {
         setErrorMsg("Username or Email is already in use!");
       } else if (res?.ok) {
-        show(`Hello ${username}`, 'success')
+        show(`Hello ${username}`, "success");
         router.push("/");
       }
     }
@@ -140,16 +141,16 @@ const Register = () => {
             className={`text-[17px] font-rob h-10 px-3 ${dynamicBg} transition-all duration-200 outline-none rounded-lg focus:shadow-sm focus:shadow-blue-600`}
             type="text"
             value={username}
-            onChange={(e) => setUsername(e.target.value)}
+            onChange={(e) => setUsername(e.target.value.trim())}
             placeholder="Username"
             required
           />
-          <div className="font-mont text-[11px] mt-2 text-zinc-600">
+          <div className={`font-mont text-[11px] mt-2 ${theme === "light" ? "text-zinc-600" : "text-zinc-400"}`}>
             Username may only contain alphanumeric characters or single hyphen,
             and cannot begin or end with a hyphen.
           </div>
           <div
-            className={`${usernameErr ? "animate-in slide-in-from-top-70" : "animate-out slide-out-to-top-20"} h-5 mt-2 transition-all duration-200 text-[12px] text-red-700 font-mont`}
+            className={`${usernameErr ? "animate-in slide-in-from-top-70" : "animate-out slide-out-to-top-20"} h-fit mt-2 transition-all duration-200 text-[12px] text-red-700 font-mont`}
           >
             {usernameErr}
           </div>
@@ -253,7 +254,7 @@ const Register = () => {
               {eye ? <FaRegEye size={20} /> : <FaRegEyeSlash size={22} />}
             </div>
           </div>
-          <div className="font-mont text-[11px] mt-2 text-zinc-600">
+          <div className={`font-mont text-[11px] mt-2 ${theme === "light" ? "text-zinc-600" : "text-zinc-400"}`}>
             Password should be at least 8 characters including one uppercase and
             lowercase letter and a number.
           </div>
@@ -285,9 +286,9 @@ const Register = () => {
               {eyeSec ? <FaRegEye size={20} /> : <FaRegEyeSlash size={22} />}
             </div>
           </div>
-          <div className="font-mont text-[11px] mt-2 text-zinc-600">
-            Password should be at least 8 characters including a number and a
-            lowercase letter.
+          <div className={`font-mont text-[11px] mt-2 ${theme === "light" ? "text-zinc-600" : "text-zinc-400"}`}>
+            Password should be at least 8 characters including one uppercase and
+            lowercase letter and a number.
           </div>
         </div>
         <div className="self-center w-[70%] my-4 h-10 rounded-xl bg-green-600">

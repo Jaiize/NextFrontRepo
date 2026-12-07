@@ -1,17 +1,16 @@
 import { db } from "@/src/prisma/db";
-import { console } from "inspector";
 import { NextRequest, NextResponse } from "next/server";
 import { handleGender } from "../../auth/[...nextauth]/route";
-import { v2 as cloudiary, UploadApiResponse } from "cloudinary";
+import { v2 as cloudinary, UploadApiResponse } from "cloudinary";
 
 export async function POST(req: NextRequest) {
   try {
     const formData = await req.formData();
 
     const id = String(formData.get("id"));
-    const username = formData.get("username")!.toString();
-    const name = formData.get("name")?.toString();
-    const gender = handleGender(formData.get("gender")!.toString());
+    const username = String(formData.get("username"));
+    const name = String(formData.get("name"));
+    const gender = handleGender(String(formData.get("gender")));
     const avatar_file = formData.get("avatar") as File;
     const cover_file = formData.get("cover") as File;
 
@@ -19,56 +18,58 @@ export async function POST(req: NextRequest) {
 
     if (!user) return NextResponse.json({ message: "No user Found" });
 
-    if (avatar_file && user) {
+    if (avatar_file && avatar_file.name) {
       const arrayBuffer = await avatar_file.arrayBuffer();
       const avatar = Buffer.from(arrayBuffer);
 
       const res = await new Promise<UploadApiResponse>((resolve, reject) => {
-        const upload = cloudiary.uploader.upload_stream(
+        const upload = cloudinary.uploader.upload_stream(
           { resource_type: "image", folder: "profile" },
           (error, result) => {
-            if (error) reject(error || new Error("Upload failed!"));
-            if (result) resolve(result);
+            if (error) return reject(error);
+            if (!result) return reject(new Error("Upload failed!"));
+            resolve(result);
           },
         );
         upload.end(avatar);
       });
 
       if (user.avatar_pub_id) {
-        await cloudiary.uploader.destroy(user.avatar_pub_id, {
+        await cloudinary.uploader.destroy(user.avatar_pub_id, {
           invalidate: true,
           resource_type: "image",
         });
       }
 
-      user.avatar = (await res).secure_url;
-      user.avatar_pub_id = (await res).public_id;
+      user.avatar = res.secure_url;
+      user.avatar_pub_id = res.public_id;
     }
 
-    if (cover_file && user) {
+    if (cover_file && cover_file.name) {
       const arrayBuffer = await cover_file.arrayBuffer();
       const cover = Buffer.from(arrayBuffer);
 
       const res = await new Promise<UploadApiResponse>((resolve, reject) => {
-        const upload = cloudiary.uploader.upload_stream(
+        const upload = cloudinary.uploader.upload_stream(
           { resource_type: "image", folder: "profile" },
           (error, result) => {
-            if (error) reject(error || new Error("Upload failed!"));
-            if (result) resolve(result);
+            if (error) return reject(error);
+            if (!result) return reject(new Error("Upload failed!"));
+            resolve(result);
           },
         );
         upload.end(cover);
       });
 
       if (user.cover_pub_id) {
-        await cloudiary.uploader.destroy(user.cover_pub_id, {
+        await cloudinary.uploader.destroy(user.cover_pub_id, {
           invalidate: true,
           resource_type: "image",
         });
       }
 
-      user.cover = (await res).secure_url;
-      user.cover_pub_id = (await res).public_id;
+      user.cover = res.secure_url;
+      user.cover_pub_id = res.public_id;
     }
 
     if (user && name) user.name = name;
@@ -87,7 +88,7 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({ ...updated_user, password: undefined });
   } catch (error) {
-    console.log(error);
-    return NextResponse.json({ error, success: false });
+    console.error("UPLOAD ERROR", error);
+    return NextResponse.json({ message: error instanceof Error ? error.message : (error || "Upload failed!"), success: false }, { status: 500 });
   }
 }

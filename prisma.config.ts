@@ -10,3 +10,6 @@ export default definePrismaConfig({
     },
   }),
 });
+
+
+ // process.env["DIRECT_URL"]!, || process.env["LOCAL_DB"]

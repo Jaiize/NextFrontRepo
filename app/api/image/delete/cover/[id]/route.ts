@@ -17,21 +17,37 @@ export async function DELETE(
     if (!user.cover_pub_id)
       return NextResponse.json({ message: "No cover stored" }, { status: 401 });
 
-    await cloudinary.uploader.destroy(user.cover_pub_id, {
+    const del = await cloudinary.uploader.destroy(user.cover_pub_id, {
       invalidate: true,
       resource_type: "image",
     });
 
-    return NextResponse.json(
-      { message: "Cover deleted successfully" },
-      { status: 200 },
-    );
+    if (del.result === "ok" || del.result === "not found") {
+
+      const updated = await db.orm.public.User.where({ id }).update({
+        cover: "",
+        cover_pub_id: ""
+      })
+
+      return NextResponse.json(
+        { ...updated },
+      );
+    } else {
+      console.log("Error removing cover image");
+
+      return NextResponse.json(
+        { message: `An error has occurred: ${del}` },
+        { status: 200 },
+      );
+    }
   } catch (error) {
     console.error("RESOURCE DELETE ERROR", error);
     return NextResponse.json(
       {
         message:
-          error instanceof Error ? error.message : error || "Attempt to delete cover image failed!",
+          error instanceof Error
+            ? error.message
+            : error || "Attempt to delete cover image failed!",
         success: false,
       },
       { status: 500 },

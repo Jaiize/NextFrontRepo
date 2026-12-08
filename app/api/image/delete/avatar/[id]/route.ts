@@ -20,15 +20,26 @@ export async function DELETE(
         { status: 401 },
       );
 
-    await cloudinary.uploader.destroy(user.avatar_pub_id, {
+    const del = await cloudinary.uploader.destroy(user.avatar_pub_id, {
       invalidate: true,
       resource_type: "image",
     });
 
-    return NextResponse.json(
-      { message: "Avatar deleted successfully" },
-      { status: 200 },
-    );
+    if (del.result === "ok" || del.result === "not found") {
+      const updated = await db.orm.public.User.where({ id }).update({
+        avatar: "",
+        avatar_pub_id: "",
+      });
+
+      return NextResponse.json({ ...updated });
+    } else {
+      console.log("Error removing avatar image");
+
+      return NextResponse.json(
+        { message: `An error has occurred: ${del}` },
+        { status: 200 },
+      );
+    }
   } catch (error) {
     console.error("RESOURCE DELETE ERROR", error);
     return NextResponse.json(

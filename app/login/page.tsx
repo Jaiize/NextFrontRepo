@@ -1,68 +1,114 @@
-"use client"
-import { signIn } from 'next-auth/react'
-import React, { useState } from 'react'
-import { FaRegEye, FaRegEyeSlash } from 'react-icons/fa6'
-import useTheme  from 'next-theme'
+"use client";
+import { signIn, useSession } from "next-auth/react";
+import React, { useEffect, useState } from "react";
+import { FaRegEye, FaRegEyeSlash } from "react-icons/fa6";
+import useTheme from "next-theme";
 import Link from "next/link";
-import { useRouter } from 'next/navigation'
-import { appToaster } from '@/components/apptoaster'
+import { useRouter } from "next/navigation";
+import { appToaster } from "@/components/apptoaster";
 
 const Login = () => {
+  const { data } = useSession();
+  const user = data?.user;
 
-  const [email, setEmail] = useState<string>('')
-  const [password, setPassword] = useState<string>('')
-  const [eye, setEye] = useState<boolean>(true)
+  
+  const [email, setEmail] = useState<string>("");
+  const [password, setPassword] = useState<string>("");
+  const [eye, setEye] = useState<boolean>(true);
   const [errorMessage, setErrorMsg] = useState<string>("");
 
   const { theme } = useTheme();
   const router = useRouter();
-
   const { show } = appToaster();
 
-  const handleSubmit = async (e: React.SubmitEvent) => {
+  // Later should be moved to loading of this page
+  useEffect(() => {
+    if (user && user.email) {
+      router.push("/");
+    }
+  }, []);
 
+  const handleSubmit = async (e: React.SubmitEvent) => {
     e.preventDefault();
 
-    const res = await signIn('credentials', { email, password, redirect: false, })
+    const res = await signIn("credentials", {
+      email,
+      password,
+      redirect: false,
+    });
 
-    if(res?.error){
-      setErrorMsg("Email or Password is incorrect!")
+    if (res?.error) {
+      setErrorMsg("Email or Password is incorrect!");
     } else {
-      show(`Welcome back ${email}`, 'success')
-      router.push('/')
+      show(`Welcome back ${email}`, "success");
+      router.push("/");
     }
+  };
 
-  }
-
-  const dynamicBg = (`${theme === "light" ? "bg-gray-300" : "bg-[#323232]"}`)
+  const dynamicBg = `${theme === "light" ? "bg-gray-300" : "bg-[#323232]"}`;
 
   return (
-    <div className='flex flex-col min-h-full w-auto items-center mt-10 max-sm:mx-2'>
-      <form className='flex flex-col space-y-2 max-sm:w-full max-lg:p-4 max-lg:border max-lg:border-zinc-500 max-lg:rounded-2xl max-lg:w-[80%] lg:w-1/2 xl:w-1/3' onSubmit={handleSubmit}>
-       <div className='flex flex-col'>
-        <label className='text-sm my-2 font-mont'>Username or email address</label>
-        <input className={`text-[17px] font-rob h-10 px-3 ${dynamicBg} transition-all duration-200 outline-none rounded-lg focus:shadow-sm focus:shadow-blue-600`} type='text' value={email} onChange={(e) => setEmail(e.target.value)} placeholder='Username | Email'/>
-       </div>
-       <div className='flex flex-col group'>
-        <label className='text-sm my-2 font-mont'>Password</label>
-        <div className={`flex flex-row justify-between items-center ${dynamicBg} transition-all duration-200 outline-none rounded-lg group-focus-within:shadow-sm group-focus-within:shadow-blue-600`}>
-          <input className='text-[17px] font-rob h-10 px-3 border-none outline-none flex-1' value={password} onChange={(e) => setPassword(e.target.value)} placeholder='Password' type={`${ eye ? "password" : "text" }`}/>
-          <div onClick={() => setEye((e) => !e)} className='mx-5 h-full cursor-pointer'>
-            { eye ? <FaRegEye size={20} /> : <FaRegEyeSlash size={22} /> }
+    <div className="flex flex-col min-h-full w-auto items-center mt-10 max-sm:mx-2">
+      <form
+        className="flex flex-col space-y-2 max-sm:w-full max-lg:p-4 max-lg:border max-lg:border-zinc-500 max-lg:rounded-2xl max-lg:w-[80%] lg:w-1/2 xl:w-1/3"
+        onSubmit={handleSubmit}
+      >
+        <div className="flex flex-col">
+          <label className="text-sm my-2 font-mont">
+            Username or email address
+          </label>
+          <input
+            className={`text-[17px] font-rob h-10 px-3 ${dynamicBg} transition-all duration-200 outline-none rounded-lg focus:shadow-sm focus:shadow-blue-600`}
+            type="text"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="Username | Email"
+          />
+        </div>
+        <div className="flex flex-col group">
+          <label className="text-sm my-2 font-mont">Password</label>
+          <div
+            className={`flex flex-row justify-between items-center ${dynamicBg} transition-all duration-200 outline-none rounded-lg group-focus-within:shadow-sm group-focus-within:shadow-blue-600`}
+          >
+            <input
+              className="text-[17px] font-rob h-10 px-3 border-none outline-none flex-1"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="Password"
+              type={`${eye ? "password" : "text"}`}
+            />
+            <div
+              onClick={() => setEye((e) => !e)}
+              className="mx-5 h-full cursor-pointer"
+            >
+              {eye ? <FaRegEye size={20} /> : <FaRegEyeSlash size={22} />}
+            </div>
           </div>
         </div>
-       </div>
-       <div className={`${ errorMessage ? "animate-in slide-in-from-top-70 opacity-100" : "animate-out slide-out-to-top-70" } h-5 mt-2 transition-all duration-200 text-[12px] text-center text-red-700 font-mont`}>{errorMessage}</div>
-       <div className='self-center w-[70%] mb-4 mt-2 h-10 rounded-xl bg-green-600 cursor-pointer'>
-        <button className='w-full self-center h-full' type='submit'>Sign in</button>
-       </div>
-        <div className='flex flex-row items-center justify-end gap-3 w-full h-10'>
-          <span className='font-mont text-[15px]'>{"Don't have an account?"}</span>
-          <Link href={"/signup"} className='font-rob text-[19px] text-blue-800 cursor-pointer'>Create One</Link>
+        <div
+          className={`${errorMessage ? "animate-in slide-in-from-top-70 opacity-100" : "animate-out slide-out-to-top-70"} h-5 mt-2 transition-all duration-200 text-[12px] text-center text-red-700 font-mont`}
+        >
+          {errorMessage}
+        </div>
+        <div className="self-center w-[70%] mb-4 mt-2 h-10 rounded-xl bg-green-600 cursor-pointer">
+          <button className="w-full self-center h-full" type="submit">
+            Sign in
+          </button>
+        </div>
+        <div className="flex flex-row items-center justify-end gap-3 w-full h-10">
+          <span className="font-mont text-[15px]">
+            {"Don't have an account?"}
+          </span>
+          <Link
+            href={"/signup"}
+            className="font-rob text-[19px] text-blue-800 cursor-pointer"
+          >
+            Create One
+          </Link>
         </div>
       </form>
     </div>
-  )
-}
+  );
+};
 
-export default Login
+export default Login;

@@ -14,6 +14,7 @@ const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
 
 const Account = () => {
   const { data, update } = useSession();
+
   const user = data?.user;
   const [name, setName] = useState<string>("");
   const [gender, setGender] = useState<string>("");
@@ -69,7 +70,7 @@ const Account = () => {
     const execute = () => {
       if (popDel.opt === "avatar") {
         setDialogInfo(
-          "Are you sure you want to delete this profile picture, operation is irreversible",
+          "Are you sure you want to delete this profile picture, action cannot be undone?",
         );
         return;
       }

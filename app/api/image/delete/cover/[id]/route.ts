@@ -30,7 +30,7 @@ export async function DELETE(
       })
 
       return NextResponse.json(
-        { ...updated },
+        { ...updated, password: undefined },
       );
     } else {
       console.log("Error removing cover image");

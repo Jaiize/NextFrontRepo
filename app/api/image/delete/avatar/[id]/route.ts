@@ -31,7 +31,7 @@ export async function DELETE(
         avatar_pub_id: "",
       });
 
-      return NextResponse.json({ ...updated });
+      return NextResponse.json({ ...updated, password: undefined });
     } else {
       console.log("Error removing avatar image");
 

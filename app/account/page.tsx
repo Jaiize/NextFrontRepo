@@ -8,6 +8,7 @@ import { HiCheck } from "react-icons/hi2";
 import { MdDelete } from "react-icons/md";
 import { GrCloudUpload } from "react-icons/gr";
 import { BsFillCalendarDateFill } from "react-icons/bs";
+import { appToaster } from "@/components/apptoaster";
 
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
 
@@ -30,6 +31,8 @@ const Account = () => {
 
   const [dialog, setDialog] = useState(false);
   const [btn, setBtn] = useState(false);
+  const { show } = appToaster();
+
 
   const handleSubmit = async (s: React.SubmitEvent<HTMLFormElement>) => {
     s.preventDefault();
@@ -94,10 +97,12 @@ const Account = () => {
       const updated = await res.json();
 
       update({ ...updated });
+
     } catch (error) {
       console.log(error);
     }
   };
+
 
   const deleteAvatar = async () => {
     try {
@@ -112,6 +117,7 @@ const Account = () => {
       const updated = await res.json();
 
       update({ ...updated });
+
     } catch (error) {
       console.log(error);
     }

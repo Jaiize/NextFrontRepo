@@ -621,9 +621,12 @@ const GameDetail = ({ params }: { params: Promise<{ id: string }> }) => {
             <div className="flex flex-row justify-between">
               <div className="flex flex-row justify-between items-center gap-2">
                 <CgController size={24} className="text-amber-600" />
-                <span className="text-lg font-play">
-                  {genres.length > 1 ? "Genres" : "Genre"}
-                </span>
+                <div className="flex flex-col items-start justify-center">
+                  <span className="text-lg font-play">
+                    {genres.length > 1 ? "Genres" : "Genre"}
+                  </span>
+                  <span className="font-rob text-sm max-sm:text-[11px]">The game type or category.</span>
+                </div>
               </div>
               <div className="flex flex-col items-end">
                 {genres &&
@@ -863,7 +866,7 @@ const GameDetail = ({ params }: { params: Promise<{ id: string }> }) => {
                   >
                     <span
                       aria-label="Available on Xbox store"
-                      className="text-lg font-extrabold max-sm:text-sm"
+                      className="text-lg font-mont max-sm:text-sm"
                     >
                       Xbox Store
                     </span>
@@ -885,7 +888,7 @@ const GameDetail = ({ params }: { params: Promise<{ id: string }> }) => {
                   >
                     <span
                       aria-label="Available on Steam store"
-                      className="text-lg font-extrabold max-sm:text-sm"
+                      className="text-lg font-mont max-sm:text-sm"
                     >
                       Steam
                     </span>
@@ -908,7 +911,7 @@ const GameDetail = ({ params }: { params: Promise<{ id: string }> }) => {
                     >
                       <span
                         aria-label="Available on Epic-Games store"
-                        className="text-lg font-extrabold max-sm:text-sm"
+                        className="text-lg font-mont max-sm:text-sm"
                       >
                         Epic Games
                       </span>

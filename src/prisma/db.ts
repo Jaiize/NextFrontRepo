@@ -12,4 +12,4 @@ export const db = postgres({
 });
 
 
-// process.env["DATABASE_URL"]! || process.env["LOCAL_DB"]
+// process.env["DATABASE_URL"]! || process.env["LOCAL_DB"]!

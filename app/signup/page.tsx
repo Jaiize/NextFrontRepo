@@ -8,7 +8,6 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { Gender } from "@/lib/data/types";
 import { appToaster } from "@/components/apptoaster";
-import { CgPassword } from "react-icons/cg";
 
 const Register = () => {
   const [email, setEmail] = useState<string>("");

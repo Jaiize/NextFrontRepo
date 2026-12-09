@@ -118,7 +118,7 @@ export const authOptions: AuthOptions = {
       if(trigger === "update"){
         if(session?.name) token.name = session.name;
         if(session?.username) token.username = session.username;
-        if(session?.avatar) token.picture = session.avatar;
+        if(session?.avatar !== undefined) token.picture = session.avatar;
         if(session?.gender) token.gender = session.gender;
         if(session?.cover) token.cover = session.cover;
       }
@@ -127,7 +127,7 @@ export const authOptions: AuthOptions = {
     },
     async session({ session, token }) {
       session.user.isAdmin = token.isAdmin;
-      session.user.image = token.picture;
+      session.user.image = token.picture ?? null;
       session.user.username = token.username;
       session.user.id = token.sub!;
       session.user.gender = token.gender;

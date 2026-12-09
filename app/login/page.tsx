@@ -10,7 +10,6 @@ import { appToaster } from "@/components/apptoaster";
 const Login = () => {
   const { data } = useSession();
   const user = data?.user;
-
   
   const [email, setEmail] = useState<string>("");
   const [password, setPassword] = useState<string>("");

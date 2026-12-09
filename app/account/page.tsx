@@ -23,6 +23,7 @@ const Account = () => {
   const [gender, setGender] = useState<string>("");
   const [username, setUsername] = useState<string>("");
   const refBut = useRef<HTMLButtonElement | null>(null);
+  const refButDel = useRef<HTMLDivElement | null>(null);
   const profRef = useRef<HTMLInputElement | null>(null);
   const covRef = useRef<HTMLInputElement | null>(null);
   const [photo, setPhoto] = useState<{ name: string; size: string }>({});
@@ -150,6 +151,22 @@ const Account = () => {
     }
   };
 
+  useEffect(() => {
+    const hideDelBtnOnPointerOut = (e: PointerEvent) => {
+      const el = refButDel.current;
+      if (el && !el.contains(e.target as Node)) setDelBtn(false);
+    };
+    const controller = new AbortController();
+    const { signal } = controller;
+
+    if (typeof document !== "undefined") {
+      document.addEventListener("pointerdown", hideDelBtnOnPointerOut, { signal });
+    }
+
+    return () => controller.abort();
+  }, []);
+
+  
   useEffect(() => {
     const closeOnOutsidePoint = (e: PointerEvent) => {
       const el = refBut.current;
@@ -286,10 +303,11 @@ const Account = () => {
       </div>
       <div className="relative min-h-screen w-auto rounded-t-3xl -mt-5 bg-zinc-600">
         <div
+         ref={refButDel}
           className="h-fit w-fit ml-10 -mt-25 max-sm:mx-auto max-sm:-mt-20 relative"
           onClick={() => setDelBtn((b) => !b)}
         >
-          <div className="h-50 w-50 max-sm:h-35 max-sm:w-35 rounded-full bg-black outline-3 outline-black outline-offset-2">
+          <div className="h-50 w-50 max-sm:h-35 max-sm:w-35 rounded-full border-3 border-zinc-50 outline-0 outline-zinc-500 outline-offset-2">
             <Image
               src={user?.image || avatar}
               alt={`${user?.name}`}
@@ -351,7 +369,7 @@ const Account = () => {
               className={`text-[17px] mt-2 font-rob h-10 px-3 ${dynamicBg} transition-all duration-200 outline-none rounded-lg focus:shadow-sm focus:shadow-blue-600`}
             />
           </div>
-          <div className="flex flex-col w-full h-fit my-2">
+          <div className="flex flex-col w-full h-25 my-2">
             <label className="font-grotesk h-6">Username</label>
             <div
               className={`flex items-center mt-2 h-10 justify-between rounded-lg focus:shadow-sm focus:shadow-blue-600 ${dynamicBg} px-3 transition-all duration-200 outline-none `}

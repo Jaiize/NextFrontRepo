@@ -70,7 +70,7 @@ const Profile = () => {
         <MdAccountCircle size={34} className={`${theme === "dark" ? "bg-[#323232]" : "bg-zinc-400"} rounded-full`} />
       )}
       <div
-        className={`absolute py-1 shadow-xs shadow-blue-500 rounded-md ${dynamicBg} h-fit min-w-30 top-12 right-0 ${pop ? "scale-100 pointer-events-auto opacity-100" : "scale-50 opacity-0 pointer-events-none"} transition-all duration-200 origin-top-right`}
+        className={`absolute py-1 shadow-xs shadow-blue-500 rounded-md ${theme === "dark" ? "bg-[#323232]" : "bg-zinc-300"} h-fit min-w-30 top-12 right-0 ${pop ? "scale-100 pointer-events-auto opacity-100" : "scale-50 opacity-0 pointer-events-none"} transition-all duration-200 origin-top-right`}
       >
         {user ? (
           <div className="flex flex-col h-full w-full gap-2">

@@ -94,7 +94,7 @@ const GameDetail = ({ params }: { params: Promise<{ id: string }> }) => {
     pullShots();
   }, [params]);
 
-  // Element-revealing detection and implementation for screenshots (sliding-in) ------------------------------------------------------------------------------
+  // Element-revealing detection and implementation for screenshots (slide in from below) ------------------------------------------------------------------------------
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry], observer) => {

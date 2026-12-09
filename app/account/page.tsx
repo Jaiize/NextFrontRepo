@@ -9,6 +9,9 @@ import { MdDelete } from "react-icons/md";
 import { GrCloudUpload } from "react-icons/gr";
 import { BsFillCalendarDateFill } from "react-icons/bs";
 import { appToaster } from "@/components/apptoaster";
+import { useDebounce } from "react-use";
+import { BsInfoLg } from "react-icons/bs";
+import Spinner from "@/components/spinner";
 
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
 
@@ -32,11 +35,17 @@ const Account = () => {
 
   const [dialog, setDialog] = useState(false);
   const [btn, setBtn] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [debounce, setDebounce] = useState("");
+  const [check, setCheck] = useState<{ message: string; success: boolean }>({});
+  const [delBtn, setDelBtn] = useState(false);
   const { show } = appToaster();
-
 
   const handleSubmit = async (s: React.SubmitEvent<HTMLFormElement>) => {
     s.preventDefault();
+
+    if (username !== user?.username && !check.success) return;
+
     try {
       setDialog(false);
 
@@ -98,12 +107,10 @@ const Account = () => {
       const updated = await res.json();
 
       update({ ...updated });
-
     } catch (error) {
       console.log(error);
     }
   };
-
 
   const deleteAvatar = async () => {
     try {
@@ -118,7 +125,6 @@ const Account = () => {
       const updated = await res.json();
 
       update({ ...updated });
-
     } catch (error) {
       console.log(error);
     }
@@ -158,6 +164,40 @@ const Account = () => {
 
     return () => controller.abort();
   }, []);
+
+  useDebounce(() => setDebounce(username), 500, [username]);
+
+  useEffect(() => {
+    const confirm = async () => {
+      if (!debounce){
+        setCheck({ message: "Please input a valid username!", success: false });
+        return 
+      }
+      
+      if (debounce.length < 2){
+        setCheck({ message: "Username must be more than one character", success: false });
+        return 
+      }
+
+      try {
+        setLoading(true);
+        const params = new URLSearchParams({
+          username: debounce,
+        });
+        const res = await fetch(
+          `${BASE_URL}/api/update/username/${user?.id}?${params}`,
+        );
+        const output = await res.json();
+
+        setCheck({ message: output.message, success: output.success });
+
+        setLoading(false);
+      } catch (error) {
+        console.error(error);
+      }
+    };
+    confirm();
+  }, [debounce]);
 
   const profileCover = (int: "click" | "change") => {
     const el = covRef.current;
@@ -245,7 +285,10 @@ const Account = () => {
         )}
       </div>
       <div className="relative min-h-screen w-auto rounded-t-3xl -mt-5 bg-zinc-600">
-        <div className="h-fit w-fit ml-10 -mt-25 max-sm:mx-auto max-sm:-mt-20 relative">
+        <div
+          className="h-fit w-fit ml-10 -mt-25 max-sm:mx-auto max-sm:-mt-20 relative"
+          onClick={() => setDelBtn((b) => !b)}
+        >
           <div className="h-50 w-50 max-sm:h-35 max-sm:w-35 rounded-full bg-black outline-3 outline-black outline-offset-2">
             <Image
               src={user?.image || avatar}
@@ -255,25 +298,23 @@ const Account = () => {
               className="object-cover w-full h-full rounded-full"
             />
           </div>
-          {user && user.image && (
-            <div
-              className={`absolute bottom-0 -right-17 max-sm:-right-18 max-sm:-bottom-3 rounded-2xl ${dynamicBg} h-10 w-fit px-2`}
+          <div
+            className={`absolute bottom-0 -right-17 max-sm:-right-18 max-sm:-bottom-3 rounded-2xl ${dynamicBg} h-10 w-fit px-2 transition-all duration-200 origin-top-left ${user && user.image && delBtn ? "scale-100 pointer-events-auto opacity-100" : "scale-0 pointer-events-none opacity-0"}`}
+          >
+            <button
+              type="button"
+              className="flex justify-between cursor-pointer items-center gap-2 h-full w-full max-sm:gap-1 pr-1"
+              onClick={() => setPopDel({ pop: true, opt: "avatar" })}
             >
-              <button
-                type="button"
-                className="flex justify-between cursor-pointer items-center gap-2 h-full w-full max-sm:gap-1 pr-1"
-                onClick={() => setPopDel({ pop: true, opt: "avatar" })}
-              >
-                <MdDelete size={24} />
-                <span className="text-[11px] font-mont">Photo</span>
-              </button>
-            </div>
-          )}
+              <MdDelete size={24} />
+              <span className="text-[11px] font-mont">Photo</span>
+            </button>
+          </div>
         </div>
         <div className="ml-10 max-sm:ml-5 flex flex-col mt-5 font-grotesk space-y-1.5">
           <span>{"@" + user?.username}</span>
-          <span>{user?.name}</span>
           <span>{user?.email}</span>
+          <span>{user?.name}</span>
           <div className="flex items-center gap-2">
             <BsFillCalendarDateFill size={19} />
             <span className="font-rob text-md">Joined</span>
@@ -296,7 +337,7 @@ const Account = () => {
           </div>
         </div>
       </div>
-      {/* Profile Editing dialog */}
+      {/* Profile-editing dialog */}
       <div
         className={`fixed inset-0 m-auto h-fit w-[60%] max-sm:w-[80%] rounded-xl bg-zinc-500 py-4 ${dialog ? "scale-100 pointer-events-auto opacity-100" : "scale-125 pointer-events-none opacity-0"} transition-all duration-300`}
       >
@@ -311,13 +352,29 @@ const Account = () => {
             />
           </div>
           <div className="flex flex-col w-full h-fit my-2">
-            <label className="font-grotesk">Username</label>
-            <input
-              value={username}
-              onChange={(e) => setUsername(e.target.value)}
-              name="username"
-              className={`text-[17px] mt-2 font-rob h-10 px-3 ${dynamicBg} transition-all duration-200 outline-none rounded-lg focus:shadow-sm focus:shadow-blue-600`}
-            />
+            <label className="font-grotesk h-6">Username</label>
+            <div
+              className={`flex items-center mt-2 h-10 justify-between rounded-lg focus:shadow-sm focus:shadow-blue-600 ${dynamicBg} px-3 transition-all duration-200 outline-none `}
+            >
+              <input
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+                name="username"
+                className={`text-[17px] font-rob h-full flex-1 outline-none`}
+              />
+              {loading ? (
+                <Spinner width="5" height="5" />
+              ) : check.success ? (
+                <HiCheck className="text-green-500" size={24} />
+              ) : (
+                <BsInfoLg className="text-red-600" size={24} />
+              )}
+            </div>
+            <span
+              className={`${check.success ? "text-green-400" : "text-red-800"} ${!check.message ? "opacity-0" : "opacity-100"} text-sm font-mont mt-2`}
+            >
+              {check.message}
+            </span>
           </div>
           <div className="flex flex-col my-2">
             <label className="text-sm my-2 font-grotesk">Gender</label>
@@ -402,9 +459,9 @@ const Account = () => {
             />
           </div>
           {photo && (
-            <div className="flex flex-col font-rob items-start justify-center gap-2 mt-2 w-fit h-fit">
-              <div className="line-clamp-1">{photo.name}</div>
-              <div>{photo.size}</div>
+            <div className="flex flex-col font-rob items-start justify-center gap-2 mt-2 w-fit h-fit break-all">
+              <div className="font-rob line-clamp-1">{photo.name}</div>
+              <div className="font-rob">{photo.size}</div>
             </div>
           )}
           <div
@@ -422,8 +479,8 @@ const Account = () => {
             />
           </div>
           {coverImage && (
-            <div className="flex flex-col items-start justify-center gap-2 mt-2 w-fit h-fit">
-              <div className="line-clamp-1 font-rob">{coverImage.name}</div>
+            <div className="flex flex-col items-start justify-center gap-2 mt-2 w-fit h-fit break-all">
+              <div className="font-rob line-clamp-1">{coverImage.name}</div>
               <div className="font-rob">{coverImage.size}</div>
             </div>
           )}

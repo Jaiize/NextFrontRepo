@@ -22,8 +22,9 @@ const Account = () => {
   const [name, setName] = useState<string>("");
   const [gender, setGender] = useState<string>("");
   const [username, setUsername] = useState<string>("");
-  const refBut = useRef<HTMLButtonElement | null>(null);
-  const refButDel = useRef<HTMLDivElement | null>(null);
+  const refGenBtn = useRef<HTMLButtonElement | null>(null);
+  const refAvaDelBtn = useRef<HTMLDivElement | null>(null);
+  const refCovDelBtn = useRef<HTMLDivElement | null>(null);
   const profRef = useRef<HTMLInputElement | null>(null);
   const covRef = useRef<HTMLInputElement | null>(null);
   const [photo, setPhoto] = useState<{ name: string; size: string }>({});
@@ -39,7 +40,8 @@ const Account = () => {
   const [loading, setLoading] = useState(false);
   const [debounce, setDebounce] = useState("");
   const [check, setCheck] = useState<{ message: string; success: boolean }>({});
-  const [delBtn, setDelBtn] = useState(false);
+  const [avtDelBtn, setAvtDelBtn] = useState(false);
+  const [coverDelBtn, setCovDelBtn] = useState(false);
   const { show } = appToaster();
 
   const handleSubmit = async (s: React.SubmitEvent<HTMLFormElement>) => {
@@ -152,24 +154,40 @@ const Account = () => {
   };
 
   useEffect(() => {
-    const hideDelBtnOnPointerOut = (e: PointerEvent) => {
-      const el = refButDel.current;
-      if (el && !el.contains(e.target as Node)) setDelBtn(false);
+    const hideCoverDelbtn = (e: PointerEvent) => {
+      const el = refCovDelBtn.current;
+      if (el && !el.contains(e.target as Node)) setCovDelBtn(false);
     };
     const controller = new AbortController();
     const { signal } = controller;
 
     if (typeof document !== "undefined") {
-      document.addEventListener("pointerdown", hideDelBtnOnPointerOut, { signal });
+      document.addEventListener("pointerdown", hideCoverDelbtn, { signal });
     }
 
     return () => controller.abort();
   }, []);
 
-  
+  useEffect(() => {
+    const hideDelBtnOnPointerOut = (e: PointerEvent) => {
+      const el = refAvaDelBtn.current;
+      if (el && !el.contains(e.target as Node)) setAvtDelBtn(false);
+    };
+    const controller = new AbortController();
+    const { signal } = controller;
+
+    if (typeof document !== "undefined") {
+      document.addEventListener("pointerdown", hideDelBtnOnPointerOut, {
+        signal,
+      });
+    }
+
+    return () => controller.abort();
+  }, []);
+
   useEffect(() => {
     const closeOnOutsidePoint = (e: PointerEvent) => {
-      const el = refBut.current;
+      const el = refGenBtn.current;
       if (el && !el.contains(e.target as Node)) setBtn(false);
     };
     const controller = new AbortController();
@@ -186,14 +204,17 @@ const Account = () => {
 
   useEffect(() => {
     const confirm = async () => {
-      if (!debounce){
+      if (!debounce) {
         setCheck({ message: "Please input a valid username!", success: false });
-        return 
+        return;
       }
-      
-      if (debounce.length < 2){
-        setCheck({ message: "Username must be more than one character", success: false });
-        return 
+
+      if (debounce.length < 2) {
+        setCheck({
+          message: "Username must be more than one character",
+          success: false,
+        });
+        return;
       }
 
       try {
@@ -278,7 +299,11 @@ const Account = () => {
 
   return (
     <div className="flex flex-col">
-      <div className="w-auto max-sm:h-65 h-90 relative">
+      <div
+        ref={refCovDelBtn}
+        className="w-auto max-sm:h-65 h-90 relative"
+        onClick={() => setCovDelBtn((c) => !c)}
+      >
         <Image
           src={user?.cover || cover}
           width={1280}
@@ -286,28 +311,26 @@ const Account = () => {
           alt="cover_photo"
           className="object-cover h-full w-full"
         />
-        {user && user.cover && (
-          <div
-            className={`absolute ${dynamicBg} h-10 w-fit p-3 max-sm:p-2 rounded-2xl top-5 right-10 max-sm:right-5`}
-          >
-            <button
-              onClick={() => setPopDel({ pop: true, opt: "cover" })}
-              type="button"
-              className="flex justify-between cursor-pointer items-center gap-2 h-full w-full max-sm:gap-1 pr-1"
-            >
-              <MdDelete size={24} />
-              <span className="text-[11px] font-mont">Cover</span>
-            </button>
-          </div>
-        )}
-      </div>
-      <div className="relative min-h-screen w-auto rounded-t-3xl -mt-5 bg-zinc-600">
         <div
-         ref={refButDel}
-          className="h-fit w-fit ml-10 -mt-25 max-sm:mx-auto max-sm:-mt-20 relative"
-          onClick={() => setDelBtn((b) => !b)}
+          className={`absolute ${dynamicBg} h-10 w-fit p-3 max-sm:p-2 rounded-2xl top-5 right-10 max-sm:right-5 transition-all duration-200 ${user && user.cover && coverDelBtn ? "scale-100 opacity-100 pointer-events-auto" : "scale-50 opacity-0 pointer-events-none"}`}
         >
-          <div className="h-50 w-50 max-sm:h-35 max-sm:w-35 rounded-full border-3 border-zinc-50 outline-0 outline-zinc-500 outline-offset-2">
+          <button
+            onClick={() => setPopDel({ pop: true, opt: "cover" })}
+            type="button"
+            className="flex justify-between cursor-pointer items-center gap-2 h-full w-full max-sm:gap-1 pr-1"
+          >
+            <MdDelete size={24} />
+            <span className="text-[11px] font-mont">Cover</span>
+          </button>
+        </div>
+      </div>
+      <div className={`relative min-h-screen w-auto rounded-t-3xl -mt-5 ${theme === "light" ? "bg-zinc-500" : "bg-zinc-900"}`}>
+        <div
+          ref={refAvaDelBtn}
+          className="h-fit w-fit ml-10 max-sm:ml-8 -mt-20 max-sm:-mt-15 relative"
+          onClick={() => setAvtDelBtn((b) => !b)}
+        >
+          <div className="h-55 w-55 max-sm:h-40 max-sm:w-40 rounded-full border-3 border-zinc-50 bg-black outline-0 outline-zinc-500 outline-offset-2">
             <Image
               src={user?.image || avatar}
               alt={`${user?.name}`}
@@ -317,7 +340,7 @@ const Account = () => {
             />
           </div>
           <div
-            className={`absolute bottom-0 -right-17 max-sm:-right-18 max-sm:-bottom-3 rounded-2xl ${dynamicBg} h-10 w-fit px-2 transition-all duration-200 origin-top-left ${user && user.image && delBtn ? "scale-100 pointer-events-auto opacity-100" : "scale-0 pointer-events-none opacity-0"}`}
+            className={`absolute bottom-0 -right-17 max-sm:-right-18 max-sm:-bottom-3 rounded-2xl ${dynamicBg} h-10 w-fit px-2 transition-all duration-200 origin-top-left ${user && user.image && avtDelBtn ? "scale-100 pointer-events-auto opacity-100" : "scale-0 pointer-events-none opacity-0"}`}
           >
             <button
               type="button"
@@ -344,7 +367,7 @@ const Account = () => {
             </div>
           </div>
           <div
-            className={`flex items-center w-fit py-2 px-3 justify-start -ml-1 gap-2 mt-2 cursor-pointer ${dynamicBg} hover:shadow-lg hover:shadow-zinc-700 rounded-lg`}
+            className={`flex items-center w-fit py-2 px-3 justify-start -ml-1 gap-2 mt-2 cursor-pointer ${dynamicBg} hover:shadow-md hover:shadow-zinc-700 rounded-lg`}
             onClick={() => {
               fillUp();
               setDialog(true);
@@ -356,8 +379,9 @@ const Account = () => {
         </div>
       </div>
       {/* Profile-editing dialog */}
+      {/* ==================================================================================================================================== */}
       <div
-        className={`fixed inset-0 m-auto h-fit w-[60%] max-sm:w-[80%] rounded-xl bg-zinc-500 py-4 ${dialog ? "scale-100 pointer-events-auto opacity-100" : "scale-125 pointer-events-none opacity-0"} transition-all duration-300`}
+        className={`fixed inset-0 m-auto h-fit w-[60%] max-sm:w-[80%] rounded-xl ${theme === "light" ? "bg-[#8c8b8b]" : "bg-[#6a6969]"} shadow-md shadow-black py-4 ${dialog ? "scale-100 pointer-events-auto opacity-100" : "scale-125 pointer-events-none opacity-0"} transition-all duration-300`}
       >
         <form onSubmit={handleSubmit} className="px-5">
           <div className="flex flex-col w-full h-fit my-2">
@@ -369,10 +393,10 @@ const Account = () => {
               className={`text-[17px] mt-2 font-rob h-10 px-3 ${dynamicBg} transition-all duration-200 outline-none rounded-lg focus:shadow-sm focus:shadow-blue-600`}
             />
           </div>
-          <div className="flex flex-col w-full h-25 my-2">
+          <div className="flex flex-col w-full h-30 my-2">
             <label className="font-grotesk h-6">Username</label>
             <div
-              className={`flex items-center mt-2 h-10 justify-between rounded-lg focus:shadow-sm focus:shadow-blue-600 ${dynamicBg} px-3 transition-all duration-200 outline-none `}
+              className={`flex items-center mt-2 h-10 px-3 justify-between rounded-lg focus:shadow-sm focus:shadow-blue-600 ${dynamicBg} transition-all duration-200 outline-none `}
             >
               <input
                 value={username}
@@ -389,7 +413,7 @@ const Account = () => {
               )}
             </div>
             <span
-              className={`${check.success ? "text-green-400" : "text-red-800"} ${!check.message ? "opacity-0" : "opacity-100"} text-sm font-mont mt-2`}
+              className={`${check.success ? "text-green-400" : "text-red-800"} ${!check.message ? "opacity-0" : "opacity-100"} text-sm max-sm:h-8 font-mont mt-2`}
             >
               {check.message}
             </span>
@@ -397,7 +421,7 @@ const Account = () => {
           <div className="flex flex-col my-2">
             <label className="text-sm my-2 font-grotesk">Gender</label>
             <button
-              ref={refBut}
+              ref={refGenBtn}
               className={`flex items-center justify-between ${dynamicBg} relative w-full gap-1.5 hover:cursor-pointer h-10 px-3 transition-all duration-200 outline-none rounded-t-lg ${btn ? "rounded-b-none focus:shadow-none" : "rounded-b-lg focus:shadow-sm"} focus:shadow-blue-600`}
               type="button"
               onClick={() => setBtn((b) => !b)}

@@ -11,7 +11,11 @@ Game App for displaying and finding out latest games, ratings most popular and p
 **Framework**: Next.js 16 App Router, React 19, TypeScript, React-icons, React-use, React-hot-toast
 **Styling**: Tailwind CSS
 **State**: React Query
-**API**: REST + GraphQL client
+**API**: RESTful
+**Auth**: Next-auth
+**ORM**: Prisma
+**Image Handling**: Cloudinary
+**Database**: PostgreSQL (from Neon)
 
 ## Features
 - Server-side rendering
@@ -34,9 +38,3 @@ pnpm dev
 # or
 bun dev
 ```
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.

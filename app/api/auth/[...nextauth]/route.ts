@@ -107,31 +107,31 @@ export const authOptions: AuthOptions = {
     async jwt({ token, user, trigger, session }) {
       if (user) {
         token.isAdmin = user.isAdmin;
-        token.picture = user.image;
         token.username = user.username;
         token.gender = user.gender;
-        token.cover = user.cover;
         token.createdAt = user.createdAt;
+        token.picture = user.image;
+        token.cover = user.cover;
       }
 
       // if update({...}) is being called with arguments or [values: => session] passed to it
       if(trigger === "update"){
         if(session?.name) token.name = session.name;
         if(session?.username) token.username = session.username;
-        if(session?.avatar !== undefined) token.picture = session.avatar;
         if(session?.gender) token.gender = session.gender;
-        if(session?.cover) token.cover = session.cover;
+        if(session?.avatar !== undefined) token.picture = session.avatar;
+        if(session?.cover !== undefined) token.cover = session.cover;
       }
 
       return token;
     },
     async session({ session, token }) {
       session.user.isAdmin = token.isAdmin;
-      session.user.image = token.picture ?? null;
       session.user.username = token.username;
       session.user.id = token.sub!;
       session.user.gender = token.gender;
-      session.user.cover = token.cover;
+      session.user.image = token.picture ?? null;
+      session.user.cover = token.cover ?? null;
       session.user.createdAt = token.createdAt;
 
       return session;

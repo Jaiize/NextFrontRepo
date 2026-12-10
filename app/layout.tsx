@@ -16,6 +16,7 @@ import Providers from "@/components/providers";
 import Scroller from "@/components/scroller";
 import NavBar from "@/components/navBar";
 import SessProvide from "@/components/sessionProvide";
+import Footer from "@/components/footer";
 
 const schibsted_grotesk = Schibsted_Grotesk({
   variable: "--font-schibsted-grotesk",
@@ -142,6 +143,7 @@ export default function RootLayout({
           <SessProvide>
             <NavBar />
             <Scroller>{children}</Scroller>
+            <Footer />
             <Toaster position="bottom-center" />
           </SessProvide>
         </Providers>

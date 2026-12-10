@@ -7,9 +7,7 @@ import { useEffect, useState } from "react";
 import Profile from "./profile";
 
 const NavBar = () => {
-  const [shrink, setShrink] = useState(false);
-  const [pop, setPop] = useState(false);
-  
+  const [shrink, setShrink] = useState(false);  
 
   // NavBar height shrink Mechanism on scroll
   const handleHeightShrink = () => {
@@ -32,8 +30,7 @@ const NavBar = () => {
           <IoHome className="text-xl" />
         </div>
       </Link>
-      <div className="flex flex-row gap-2.5 items-center">
-        <ThemeToggle />
+      <div className="flex items-center">
         <Profile />
       </div>
     </nav>

@@ -327,10 +327,10 @@ const Account = () => {
       <div className={`relative min-h-screen w-auto rounded-t-3xl -mt-5 ${theme === "light" ? "bg-zinc-500" : "bg-zinc-900"}`}>
         <div
           ref={refAvaDelBtn}
-          className="h-fit w-fit ml-10 max-sm:ml-8 -mt-20 max-sm:-mt-15 relative"
+          className="h-fit w-fit ml-10 max-sm:ml-6 -mt-20 max-sm:-mt-10 relative"
           onClick={() => setAvtDelBtn((b) => !b)}
         >
-          <div className="h-55 w-55 max-sm:h-40 max-sm:w-40 rounded-full border-3 border-zinc-50 bg-black outline-0 outline-zinc-500 outline-offset-2">
+          <div className="h-55 w-55 max-sm:h-35 max-sm:w-35 rounded-full border-3 border-zinc-900 bg-black outline-0 outline-zinc-500 outline-offset-2">
             <Image
               src={user?.image || avatar}
               alt={`${user?.name}`}

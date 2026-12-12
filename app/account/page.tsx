@@ -352,10 +352,10 @@ const Account = () => {
             </button>
           </div>
         </div>
-        <div className="ml-10 max-sm:ml-5 flex flex-col mt-5 font-grotesk space-y-1.5">
-          <span>{"@" + user?.username}</span>
-          <span>{user?.email}</span>
-          <span>{user?.name}</span>
+        <div className="ml-10 max-sm:ml-5 flex flex-col mt-5 space-y-1.5">
+          <span className="text-sm font-mont mb-8">{"@" + user?.username}</span>
+          <span className="font-grotesk">{user?.email}</span>
+          <span className="font-grotesk">{user?.name}</span>
           <div className="flex items-center gap-2">
             <BsFillCalendarDateFill size={19} />
             <span className="font-rob text-md">Joined</span>
@@ -367,7 +367,7 @@ const Account = () => {
             </div>
           </div>
           <div
-            className={`flex items-center w-fit py-2 px-3 justify-start -ml-1 gap-2 mt-2 cursor-pointer ${dynamicBg} hover:shadow-md hover:shadow-zinc-700 rounded-lg`}
+            className={`flex items-center w-fit py-2 px-5 justify-start -ml-1 gap-2 mt-2 cursor-pointer border border-zinc-600 hover:shadow-md hover:shadow-zinc-700 rounded-3xl`}
             onClick={() => {
               fillUp();
               setDialog(true);

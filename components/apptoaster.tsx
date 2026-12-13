@@ -5,10 +5,6 @@ import { BiSolidError } from "react-icons/bi"
 import { BsInfoLg } from "react-icons/bs"
 import { MdDownloadDone } from "react-icons/md"
 
-/**
- * Couldn't use the name useAppToaster cause it won't let me use it inside download function: Try to resolve this ASAP
- * 
- */
 export const appToaster = () => {
     const show = (message: string, type: 'success' | 'error' | 'downloaded' | 'info' = 'info', id?: string): string => {
         return toast.custom((t) => (

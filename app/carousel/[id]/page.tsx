@@ -6,7 +6,7 @@ import {
   RawgScreenshotsResponse,
   Screenshots,
 } from "@/rawg.games.type";
-import useTheme from "next-theme";
+import { useNextThemes } from "@/hooks/use-theme-toggle";
 import Image from "next/image";
 import Link from "next/link";
 import React, { useEffect, useRef, useState } from "react";
@@ -61,7 +61,8 @@ const GameDetail = ({ params }: { params: Promise<{ id: string }> }) => {
   const shotRef = useRef<HTMLDivElement | null>(null);
   const shotsRefMaster = useRef<HTMLDivElement | null>(null);
   const [popOut, setPopOut] = useState(false);
-  const { theme } = useTheme();
+
+  const { theme } = useNextThemes();
 
   useEffect(() => {
     const pullOne = async () => {
@@ -866,7 +867,7 @@ const GameDetail = ({ params }: { params: Promise<{ id: string }> }) => {
                   >
                     <span
                       aria-label="Available on Xbox store"
-                      className="text-lg font-mont max-sm:text-sm"
+                      className="text-lg font-extrabold max-sm:text-sm"
                     >
                       Xbox Store
                     </span>
@@ -888,7 +889,7 @@ const GameDetail = ({ params }: { params: Promise<{ id: string }> }) => {
                   >
                     <span
                       aria-label="Available on Steam store"
-                      className="text-lg font-mont max-sm:text-sm"
+                      className="text-lg font-extrabold max-sm:text-sm"
                     >
                       Steam
                     </span>
@@ -911,7 +912,7 @@ const GameDetail = ({ params }: { params: Promise<{ id: string }> }) => {
                     >
                       <span
                         aria-label="Available on Epic-Games store"
-                        className="text-lg font-mont max-sm:text-sm"
+                        className="text-lg font-extrabold max-sm:text-sm"
                       >
                         Epic Games
                       </span>

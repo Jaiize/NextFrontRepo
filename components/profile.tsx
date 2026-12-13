@@ -1,7 +1,7 @@
 "use client";
 
 import { signOut, useSession } from "next-auth/react";
-import useTheme from "next-theme";
+import { useNextThemes } from "../hooks/use-theme-toggle";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -17,7 +17,8 @@ const Profile = () => {
 
   const user = data?.user;
   const router = useRouter();
-  const { theme } = useTheme();
+
+  const { theme } = useNextThemes()!;
 
   const path = usePathname();
 
@@ -104,7 +105,7 @@ const Profile = () => {
               <Link href={"/login"}>
                 <div className="flex flex-row items-center gap-2 h-full w-full p-2 hover:bg-zinc-600 font-grotesk">
                   <PiSignInFill size={24} />
-                  <span className="text-[12px]">Sign in</span>
+                  <span className="text-[12px]">Log in</span>
                 </div>
               </Link>
             }

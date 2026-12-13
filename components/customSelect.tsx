@@ -1,4 +1,4 @@
-import useTheme from "next-theme";
+import { useNextThemes } from "../hooks/use-theme-toggle";
 import React, { useEffect, useRef, useState } from "react";
 // import { BiChevronDown } from 'react-icons/bi'
 import { HiCheck } from "react-icons/hi2";
@@ -26,7 +26,9 @@ const CustomSelect = ({
   const buttonref = useRef<HTMLButtonElement | null>(null);
   const listref = useRef<HTMLDivElement | null>(null);
   const optionRefs = useRef<HTMLDivElement[]>([]);
-  const { theme } = useTheme();
+
+  const { theme } = useNextThemes()!;
+  
   const [activeIndex, setActiveIndex] = useState(0);
 
   const handleOutside = (e: MouseEvent) => {

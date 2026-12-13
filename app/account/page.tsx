@@ -1,6 +1,7 @@
 "use client";
+
 import { useSession } from "next-auth/react";
-import useTheme from "next-theme";
+import { useNextThemes } from "@/hooks/use-theme-toggle";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { CiEdit } from "react-icons/ci";
@@ -44,6 +45,8 @@ const Account = () => {
   const [coverDelBtn, setCovDelBtn] = useState(false);
   const { show } = appToaster();
 
+  const { theme } = useNextThemes();
+
   const handleSubmit = async (s: React.SubmitEvent<HTMLFormElement>) => {
     s.preventDefault();
 
@@ -64,6 +67,16 @@ const Account = () => {
         });
         const updated = await res.json();
         update({ ...updated });
+
+        // if((formData.get("avatar") as File).name && (formData.get("cover") as File).name){
+        //   show("Avatar and Cover Uploaded")
+        //   return
+        // }
+
+        // if((formData.get("cover") as File).name) show("Cover uploaded")
+
+        // if((formData.get("avatar") as File).name) show("Avatar uploaded")
+      
       } else {
         const res = await fetch(`${BASE_URL}/api/update/`, {
           method: "POST",
@@ -72,6 +85,8 @@ const Account = () => {
         });
         const updated = await res.json();
         update({ ...updated });
+
+        // show("Profile updated")
       }
     } catch (error) {
       console.log("Error updating personal information", error);
@@ -228,6 +243,7 @@ const Account = () => {
         const output = await res.json();
 
         setCheck({ message: output.message, success: output.success });
+        // console.log("Here....", res.ok, output)
 
         setLoading(false);
       } catch (error) {
@@ -285,8 +301,6 @@ const Account = () => {
     }
   }, [dialog]);
 
-  const { theme } = useTheme();
-
   const dynamicBg = `${theme === "light" ? "bg-gray-300" : "bg-[#323232]"}`;
 
   const avatar =
@@ -301,18 +315,18 @@ const Account = () => {
     <div className="flex flex-col">
       <div
         ref={refCovDelBtn}
-        className="w-auto max-sm:h-65 h-90 relative"
+        className={`w-auto max-sm:h-65 h-120 relative ${user && user.cover ? "hover:cursor-pointer" : "cursor-auto"}`}
         onClick={() => setCovDelBtn((c) => !c)}
       >
         <Image
-          src={user?.cover || cover}
+          src={cover}
           width={1280}
           height={720}
           alt="cover_photo"
           className="object-cover h-full w-full"
         />
         <div
-          className={`absolute ${dynamicBg} h-10 w-fit p-3 max-sm:p-2 rounded-2xl top-5 right-10 max-sm:right-5 transition-all duration-200 ${user && user.cover && coverDelBtn ? "scale-100 opacity-100 pointer-events-auto" : "scale-50 opacity-0 pointer-events-none"}`}
+          className={`absolute ${theme === "light" ? "bg-gray-300/50" : "bg-[#323232]/70"} h-10 w-fit p-3 max-sm:p-2 rounded-2xl top-5 right-10 max-sm:right-5 transition-all duration-200 ${user && user.cover && coverDelBtn ? "scale-100 opacity-100 pointer-events-auto" : "scale-50 opacity-0 pointer-events-none"}`}
         >
           <button
             onClick={() => setPopDel({ pop: true, opt: "cover" })}
@@ -324,10 +338,10 @@ const Account = () => {
           </button>
         </div>
       </div>
-      <div className={`relative min-h-screen w-auto rounded-t-3xl -mt-5 ${theme === "light" ? "bg-zinc-500" : "bg-zinc-900"}`}>
+      <div className={`relative min-h-screen w-auto rounded-t-3xl -mt-5 ${theme === "light" ? "bg-[#f4f4f4]" : "bg-zinc-900"}`}>
         <div
           ref={refAvaDelBtn}
-          className="h-fit w-fit ml-10 max-sm:ml-6 -mt-20 max-sm:-mt-10 relative"
+          className={`h-fit w-fit ml-10 max-sm:ml-6 -mt-20 max-sm:-mt-10 relative ${user && user.image ? "hover:cursor-pointer" : "cursor-auto"}`}
           onClick={() => setAvtDelBtn((b) => !b)}
         >
           <div className="h-55 w-55 max-sm:h-35 max-sm:w-35 rounded-full border-3 border-zinc-900 bg-black outline-0 outline-zinc-500 outline-offset-2">
@@ -352,8 +366,8 @@ const Account = () => {
             </button>
           </div>
         </div>
-        <div className="ml-10 max-sm:ml-5 flex flex-col mt-5 space-y-1.5">
-          <span className="text-sm font-mont mb-8">{"@" + user?.username}</span>
+        <div className="ml-10 max-sm:ml-5 flex flex-col mt-4 space-y-1.5">
+          <span className="text-sm font-mont mb-5">{"@" + user?.username}</span>
           <span className="font-grotesk">{user?.email}</span>
           <span className="font-grotesk">{user?.name}</span>
           <div className="flex items-center gap-2">
@@ -381,7 +395,7 @@ const Account = () => {
       {/* Profile-editing dialog */}
       {/* ==================================================================================================================================== */}
       <div
-        className={`fixed inset-0 m-auto h-fit w-[60%] max-sm:w-[80%] rounded-xl ${theme === "light" ? "bg-[#8c8b8b]" : "bg-[#6a6969]"} shadow-md shadow-black py-4 ${dialog ? "scale-100 pointer-events-auto opacity-100" : "scale-125 pointer-events-none opacity-0"} transition-all duration-300`}
+        className={`fixed inset-0 m-auto h-fit w-[60%] max-sm:w-[80%] rounded-xl ${theme === "light" ? "bg-[#faf4f4]" : "bg-[#131313]"} shadow-md shadow-black py-4 ${dialog ? "scale-100 pointer-events-auto opacity-100" : "scale-125 pointer-events-none opacity-0"} transition-all duration-300`}
       >
         <form onSubmit={handleSubmit} className="px-5">
           <div className="flex flex-col w-full h-fit my-2">
@@ -540,8 +554,10 @@ const Account = () => {
           </div>
         </form>
       </div>
+      {/* ================================================================================================================================================================== */}
+      {/* Dialog frame */}
       <div
-        className={`fixed inset-0 m-auto h-fit p-4 w-[50%] max-sm:w-[80%] rounded-xl bg-zinc-500 ${popDel.pop ? "scale-100 pointer-events-auto opacity-100" : "scale-125 pointer-events-none opacity-0"} transition-all duration-300`}
+        className={`fixed inset-0 m-auto h-fit p-4 w-[50%] max-sm:w-[80%] rounded-xl ${theme === "light" ? "bg-[#cac9c9]" : "bg-[#131313]"} shadow-md shadow-black ${popDel.pop ? "scale-100 pointer-events-auto opacity-100" : "scale-125 pointer-events-none opacity-0"} transition-all duration-300`}
       >
         <div className="flex flex-col gap-10 items-start justify-center">
           <span className="font-mont text-sm">{dialogInfo}</span>

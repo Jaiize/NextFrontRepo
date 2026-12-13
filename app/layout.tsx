@@ -12,7 +12,7 @@ import {
   Supermercado_One,
 } from "next/font/google";
 import "./globals.css";
-import Providers from "@/components/providers";
+import Provider from "@/components/provider";
 import Scroller from "@/components/scroller";
 import NavBar from "@/components/navBar";
 import SessProvide from "@/components/sessionProvide";
@@ -139,14 +139,14 @@ export default function RootLayout({
         <meta name="theme-color" content="ffffff" />
       </head>
       <body className="min-h-screen flex flex-col">
-        <Providers>
+        <Provider attribute="class" defaultTheme="system" enableSystem>
           <SessProvide>
             <NavBar />
             <Scroller>{children}</Scroller>
             <Footer />
             <Toaster position="bottom-center" />
           </SessProvide>
-        </Providers>
+        </Provider>
       </body>
     </html>
   );

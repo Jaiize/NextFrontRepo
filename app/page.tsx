@@ -321,7 +321,7 @@ const LandingPage = () => {
         </div>
         {/* Grid view */}
         <ul
-          className={`min-h-screen grid grid-cols-1 sm:grid-cols-2 justify-items-center ${sideNav ? "2xl:grid-cols-5 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" : "2xl:grid-cols-6 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5"} gap-2.5 p-2`}
+          className={`min-h-screen grid grid-cols-1 mb-20 sm:grid-cols-2 justify-items-center ${sideNav ? "2xl:grid-cols-5 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" : "2xl:grid-cols-6 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5"} gap-2.5 p-2`}
         >
           {games &&
             games.length > 0 &&

@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { IoHome } from "react-icons/io5";
-import ThemeToggle from "./themeToggle";
 import { useEffect, useState } from "react";
 import Profile from "./profile";
 

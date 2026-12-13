@@ -2,7 +2,7 @@
 import { signIn, useSession } from "next-auth/react";
 import React, { useEffect, useState } from "react";
 import { FaRegEye, FaRegEyeSlash } from "react-icons/fa6";
-import useTheme from "next-theme";
+import { useNextThemes } from "@/hooks/use-theme-toggle";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { appToaster } from "@/components/apptoaster";
@@ -16,7 +16,8 @@ const Login = () => {
   const [eye, setEye] = useState<boolean>(true);
   const [errorMessage, setErrorMsg] = useState<string>("");
 
-  const { theme } = useTheme();
+  
+  const { theme } = useNextThemes();
   const router = useRouter();
   const { show } = appToaster();
 
@@ -57,7 +58,7 @@ const Login = () => {
             Username or email address
           </label>
           <input
-            className={`text-[17px] font-rob h-10 px-3 ${dynamicBg} transition-all duration-200 outline-none rounded-lg focus:shadow-sm focus:shadow-blue-600`}
+            className={`text-[17px] font-rob h-10 px-3 ${dynamicBg} transition-shadow duration-200 outline-none rounded-lg focus:shadow-sm focus:shadow-blue-600`}
             type="text"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
@@ -67,7 +68,7 @@ const Login = () => {
         <div className="flex flex-col group">
           <label className="text-sm my-2 font-mont">Password</label>
           <div
-            className={`flex flex-row justify-between items-center ${dynamicBg} transition-all duration-200 outline-none rounded-lg group-focus-within:shadow-sm group-focus-within:shadow-blue-600`}
+            className={`flex flex-row justify-between items-center ${dynamicBg} transition-shadow duration-200 outline-none rounded-lg group-focus-within:shadow-sm group-focus-within:shadow-blue-600`}
           >
             <input
               className="text-[17px] font-rob h-10 px-3 border-none outline-none flex-1"

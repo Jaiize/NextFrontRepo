@@ -1,5 +1,5 @@
 import { searchProps } from "@/app/page";
-import useTheme from "next-theme";
+import { useNextThemes } from "../hooks/use-theme-toggle";
 import { BiSearch } from "react-icons/bi";
 
 interface SearchBarProps {
@@ -19,7 +19,8 @@ const Searchbar = ({
   debounceSearch,
   cleanUpSearch,
 }: SearchBarProps) => {
-  const { theme } = useTheme();
+  
+  const { theme } = useNextThemes()!;
 
   // Scroll to top when user touches the search field
   const scrollForSearch = () => {

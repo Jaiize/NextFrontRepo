@@ -20,7 +20,7 @@ import { IoLogoAppleAppstore } from "react-icons/io5";
 import { SiGogdotcom } from "react-icons/si";
 import { TbDeviceNintendo } from "react-icons/tb";
 import Link from "next/link";
-import useTheme from "next-theme";
+import { useNextThemes } from "../hooks/use-theme-toggle";
 
 export type CardProps = {
   background_image: string;
@@ -53,7 +53,7 @@ const Card = ({
 }: CardProps) => {
   const [show, setShow] = useState(false);
   const divRef = useRef<HTMLDivElement | null>(null);
-  const { theme } = useTheme();
+  const { theme } = useNextThemes()!;
 
   // Close opened card when outside click is detected
   useEffect(() => {
@@ -122,7 +122,7 @@ const Card = ({
               )}
             {platforms &&
               platforms.some((p) => p.platform.slug.includes("linux")) && (
-                <FcLinux aria-label="Available on Linux" size={19} className={``} />
+                <FcLinux aria-label="Available on Linux" className={``} />
               )}
             {platforms &&
               platforms.some((p) => p.platform.slug.includes("macos")) && (
@@ -151,7 +151,7 @@ const Card = ({
             <span
               className={`${theme === "dark" ? "text-zinc-500" : "text-zinc-900"} text-sm font-rob cursor-default`}
             >
-              Rating:
+              Rating
             </span>
             <span className="flex items-center cursor-default text-xs text-white-600">
               <FaStar size={12} className="text-yellow-300 mx-1 mb-0.5" />
@@ -175,7 +175,7 @@ const Card = ({
                       <span
                         className={`text-sm font-rob cursor-default ${theme === "dark" ? "text-zinc-500" : "text-zinc-900"}`}
                       >
-                        {genres.length > 1 ? "Genres:" : "Genre:"}
+                        {genres.length > 1 ? "Genres" : "Genre"}
                       </span>
                       <div className="flex flex-col items-end justify-center">
                         {genres &&
@@ -198,7 +198,7 @@ const Card = ({
                       <span
                         className={`text-sm font-rob ${theme === "dark" ? "text-zinc-500" : "text-zinc-900"} cursor-default `}
                       >
-                        {stores.length > 1 ? "Stores:" : "Store:"}
+                        {stores.length > 1 ? "Stores" : "Store"}
                       </span>
                       <div className={`flex flex-row items-center duration-500 ${show ? 'animate-in fade-in-0 slide-in-from-right-30' : 'animate-out fade-out-100 slide-out-to-right-5'}`}>
                         {stores &&
@@ -251,7 +251,7 @@ const Card = ({
                   <span
                     className={`text-sm font-rob ${theme === "dark" ? "text-zinc-500" : "text-zinc-900"} cursor-default`}
                   >
-                    Release:
+                    Release
                   </span>
                   <span
                     className={`text-xs font-rob ${theme === "dark" ? "text-zinc-300" : "text-zinc-900"} cursor-default`}

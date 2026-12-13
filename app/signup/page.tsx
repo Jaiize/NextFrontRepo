@@ -3,7 +3,7 @@ import { signIn } from "next-auth/react";
 import React, { useEffect, useRef, useState } from "react";
 import { FaRegEye, FaRegEyeSlash } from "react-icons/fa6";
 import { HiCheck } from "react-icons/hi2";
-import useTheme from "next-theme";
+import { useNextThemes } from "@/hooks/use-theme-toggle";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { Gender } from "@/lib/data/types";
@@ -24,7 +24,8 @@ const Register = () => {
   const [visual, setVisual] = useState<boolean>(false);
   const refBut = useRef<HTMLButtonElement | null>(null);
 
-  const { theme } = useTheme();
+  const { theme } = useNextThemes();
+  
   const router = useRouter();
   const { show } = appToaster();
 
@@ -126,7 +127,7 @@ const Register = () => {
         <div className="flex flex-col">
           <label className="text-sm my-2 font-mont">Email</label>
           <input
-            className={`text-[17px] font-rob h-10 px-3 ${dynamicBg} focus:shadow-sm focus:shadow-blue-600 outline-none transition-all duration-200 rounded-lg`}
+            className={`text-[17px] font-rob h-10 px-3 ${dynamicBg} focus:shadow-sm focus:shadow-blue-600 outline-none transition-shadow duration-200 rounded-lg`}
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
@@ -137,7 +138,7 @@ const Register = () => {
         <div className="flex flex-col">
           <label className="text-sm my-2 font-mont">Username</label>
           <input
-            className={`text-[17px] font-rob h-10 px-3 ${dynamicBg} transition-all duration-200 outline-none rounded-lg focus:shadow-sm focus:shadow-blue-600`}
+            className={`text-[17px] font-rob h-10 px-3 ${dynamicBg} transition-shadow duration-200 outline-none rounded-lg focus:shadow-sm focus:shadow-blue-600`}
             type="text"
             value={username}
             onChange={(e) => setUsername(e.target.value.trim())}
@@ -157,7 +158,7 @@ const Register = () => {
         <div className="flex flex-col">
           <label className="text-sm my-2 font-mont">Full Name</label>
           <input
-            className={`text-[17px] font-rob h-10 px-3 ${dynamicBg} transition-all duration-200 outline-none rounded-lg focus:shadow-sm focus:shadow-blue-600`}
+            className={`text-[17px] font-rob h-10 px-3 ${dynamicBg} transition-shadow duration-200 outline-none rounded-lg focus:shadow-sm focus:shadow-blue-600`}
             type="text"
             value={name}
             onChange={(e) => setName(e.target.value)}
@@ -169,7 +170,7 @@ const Register = () => {
           <label className="text-sm my-2 font-mont">Gender</label>
           <button
             ref={refBut}
-            className={`flex items-center justify-between relative w-full gap-1.5 hover:cursor-pointer h-10 px-3 ${dynamicBg} transition-all duration-200 outline-none rounded-t-lg ${visual ? "rounded-b-none focus:shadow-none" : "rounded-b-lg focus:shadow-sm"} focus:shadow-blue-600`}
+            className={`flex items-center justify-between relative w-full gap-1.5 hover:cursor-pointer h-10 px-3 ${dynamicBg} transition-shadow duration-200 outline-none rounded-t-lg ${visual ? "rounded-b-none focus:shadow-none" : "rounded-b-lg focus:shadow-sm"} focus:shadow-blue-600`}
             onClick={() => setVisual((s) => !s)}
             type="button"
           >
@@ -236,7 +237,7 @@ const Register = () => {
         <div className="flex flex-col group">
           <label className="text-sm my-2 font-mont">Password</label>
           <div
-            className={`flex flex-row justify-between items-center ${dynamicBg} transition-all duration-200 outline-none rounded-lg group-focus-within:shadow-sm group-focus-within:shadow-blue-600`}
+            className={`flex flex-row justify-between items-center ${dynamicBg} transition-shadow duration-200 outline-none rounded-lg group-focus-within:shadow-sm group-focus-within:shadow-blue-600`}
           >
             <input
               className="text-[17px] font-rob h-10 px-3 border-none outline-none flex-1"
@@ -268,7 +269,7 @@ const Register = () => {
             Confirmation Password
           </label>
           <div
-            className={`flex flex-row justify-between items-center ${dynamicBg} transition-all duration-200 outline-none rounded-lg group-focus-within:shadow-sm group-focus-within:shadow-blue-600`}
+            className={`flex flex-row justify-between items-center ${dynamicBg} transition-shadow duration-200 outline-none rounded-lg group-focus-within:shadow-sm group-focus-within:shadow-blue-600`}
           >
             <input
               className="text-[17px] font-rob h-10 px-3 border-none outline-none flex-1"

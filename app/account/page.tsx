@@ -43,6 +43,8 @@ const Account = () => {
   const [check, setCheck] = useState<{ message: string; success: boolean }>({});
   const [avtDelBtn, setAvtDelBtn] = useState(false);
   const [coverDelBtn, setCovDelBtn] = useState(false);
+  const [coverLoad, setCovLoad] = useState(false);
+  const [avtLoad, setAvtLoad] = useState(false);
   const { show } = appToaster();
 
   const { theme } = useNextThemes();
@@ -56,6 +58,10 @@ const Account = () => {
       setDialog(false);
 
       if (user && (photo.name || coverImage.name)) {
+
+        if (coverImage.name) setCovLoad(true);
+        if (photo.name) setAvtLoad(true);
+
         const formData = new FormData(s.currentTarget);
 
         formData.append("gender", gender);
@@ -65,8 +71,13 @@ const Account = () => {
           method: "POST",
           body: formData,
         });
+
         const updated = await res.json();
+
         update({ ...updated });
+
+        if (coverImage.name) setCovLoad(false);
+        if (photo.name) setAvtLoad(false);
 
         // if((formData.get("avatar") as File).name && (formData.get("cover") as File).name){
         //   show("Avatar and Cover Uploaded")
@@ -114,8 +125,9 @@ const Account = () => {
 
   const deleteCover = async () => {
     try {
+      setCovLoad(true);
       setPopDel({ pop: false });
-
+      
       const res = await fetch(
         `${BASE_URL}/api/image/delete/cover/${user?.id}`,
         {
@@ -123,8 +135,9 @@ const Account = () => {
         },
       );
       const updated = await res.json();
-
+      
       update({ ...updated });
+      setCovLoad(false);
     } catch (error) {
       console.log(error);
     }
@@ -132,8 +145,10 @@ const Account = () => {
 
   const deleteAvatar = async () => {
     try {
+      setAvtLoad(true);
+      
       setPopDel({ pop: false });
-
+      
       const res = await fetch(
         `${BASE_URL}/api/image/delete/avatar/${user?.id}`,
         {
@@ -141,8 +156,10 @@ const Account = () => {
         },
       );
       const updated = await res.json();
-
+      
       update({ ...updated });
+
+      setAvtLoad(false);
     } catch (error) {
       console.log(error);
     }
@@ -337,6 +354,9 @@ const Account = () => {
             <span className="text-[11px] font-mont">Cover</span>
           </button>
         </div>
+        <div className={`absolute top-1/2 h-full w-full ${coverLoad ? "scale-100 opacity-100 pointer-events-auto" : "scale-0 opacity-0 pointer-events-none"}`}>
+          <Spinner width="10" height="10" border="border-t-blue-500" />
+        </div>
       </div>
       <div className={`relative min-h-screen w-auto rounded-t-3xl -mt-5 ${theme === "light" ? "bg-[#f4f4f4]" : "bg-zinc-900"}`}>
         <div
@@ -365,8 +385,11 @@ const Account = () => {
               <span className="text-[11px] font-mont">Photo</span>
             </button>
           </div>
+          <div className={`absolute top-[40%] max-sm:top-[35%] h-full w-full ${avtLoad ? "scale-100 opacity-100 pointer-events-auto" : "scale-0 opacity-0 pointer-events-none"}`}>
+            <Spinner width="10" height="10" border="border-t-blue-500" />
+          </div>
         </div>
-        <div className="ml-10 max-sm:ml-5 flex flex-col mt-4 space-y-1.5">
+        <div className="ml-5 max-sm:ml-3 flex flex-col mt-4 space-y-1.5">
           <span className="text-sm font-mont mb-5">{"@" + user?.username}</span>
           <span className="font-grotesk">{user?.email}</span>
           <span className="font-grotesk">{user?.name}</span>

@@ -9,7 +9,6 @@ if (!BASE_URL) {
 
 export async function download(url: string, filename: string, index?: number) {
     const { show, error } = appToaster();
-    let id: string = ''
     // const response = await fetch(`${BASE_URL}/api/games/download/${url}`); // make [url] in backend
     const response = await fetch(url);
     if (!response.ok) {
@@ -23,7 +22,7 @@ export async function download(url: string, filename: string, index?: number) {
     }
     
     const name = filename.replace(/[^a-zA-Z0-9.:]/g, '_') + `_[${index! + 1}]` || `_${Date.now().toString()}`;
-    id = show("Downloading...", 'info')
+    const id = show("Downloading...", 'info')
 
     const blob = await response.blob()
     if(typeof document !== 'undefined' && typeof window !== 'undefined'){
@@ -42,7 +41,7 @@ export async function download(url: string, filename: string, index?: number) {
 
 } 
 
-export async function downloadLarge(url: string, filename: string, onProgress?: (data: { loaded: number, total: number, percent: number }) => void ): Promise<void> {
+export async function downloadWithProgress(url: string, filename: string, onProgress?: (data: { loaded: number, total: number, percent: number }) => void ): Promise<void> {
     const response = await fetch(`${BASE_URL}/api/games/download/${url}`); // make [url] in backend
     if (!response.ok) {
         console.error("Download Failed!")

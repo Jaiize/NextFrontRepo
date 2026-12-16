@@ -288,6 +288,8 @@ const GameDetail = ({ params }: { params: Promise<{ id: string }> }) => {
   }`;
 
   const dynamicBg = `${theme === "dark" ? "bg-[#323232]/55" : "bg-[#323232]/25"}`;
+  const second_stats = (movies_count && movies_count >= 1) || (playtime && playtime >= 1) || (metacritic && metacritic >= 1) || (achievements_count && achievements_count >= 1) || esrb_rating;
+  const first_stats = ( background_image || (added && added >= 1) || (genres && genres.length >= 1) || released);
 
   return (
     <>
@@ -323,247 +325,249 @@ const GameDetail = ({ params }: { params: Promise<{ id: string }> }) => {
       </div>
 
       {/* Platforms */}
-      <div
-        ref={platRef}
-        className="w-auto relative flex flex-col items-start justify-start space-y-5 mx-3 mt-10 h-auto border-l-3 max-sm:bg-linear-to-r from-[#323232]/10 via-[#323232]/5 to-[#323232]/0 border-blue-500 rounded-2xl p-5"
-        aria-label="Platforms"
-        onClick={() => bubbleUp()}
-      >
+      { platforms && 
         <div
-          className={`absolute w-fit -top-5 left-10 origin-bottom-left duration-200 ${info ? "opacity-100 pointer-events-auto scale-100" : "opacity-0 pointer-events-none scale-0"}`}
+          ref={platRef}
+          className="w-auto relative flex flex-col items-start justify-start space-y-5 mx-3 mt-10 h-auto border-l-3 max-sm:bg-linear-to-r from-[#323232]/10 via-[#323232]/5 to-[#323232]/0 border-blue-500 rounded-2xl p-5"
+          aria-label="Platforms"
+          onClick={() => bubbleUp()}
         >
-          <div className={`flex flex-col`}>
-            <span
-              className={`${dynamicBg} h-7 w-fit text-xs ml-25 rounded-xl pt-1.5 px-2 font-rob -mb-1`}
-            >
-              Supported Engines
-            </span>
-            <span className={`h-4 w-4 ml-20 rounded-full ${dynamicBg}`}></span>
-            <span className={`h-2 w-2 rounded-sm ml-17 ${dynamicBg}`}></span>
+          <div
+            className={`absolute w-fit -top-5 left-10 origin-bottom-left duration-200 ${info ? "opacity-100 pointer-events-auto scale-100" : "opacity-0 pointer-events-none scale-0"}`}
+          >
+            <div className={`flex flex-col`}>
+              <span
+                className={`${dynamicBg} h-7 w-fit text-xs ml-25 rounded-xl pt-1.5 px-2 font-rob -mb-1`}
+              >
+                Supported Engines
+              </span>
+              <span className={`h-4 w-4 ml-20 rounded-full ${dynamicBg}`}></span>
+              <span className={`h-2 w-2 rounded-sm ml-17 ${dynamicBg}`}></span>
+            </div>
+          </div>
+          {/* {description_raw && <div className="text-blue-600 font-cause text-2xl">{description_raw.length}</div>} */}
+          {/* {name && <div className="text-blue-600 font-cause text-2xl">{name.length}</div>} */}
+          <div className="font-play text-xl max-sm:text-md">
+            Platforms
+          </div>
+          <div className="flex flex-row items-center justify-start gap-4 flex-wrap">
+            {platforms &&
+              platforms.some((p) => p.platform.slug.includes("playstation")) && (
+                // border border-zinc-600
+                <div
+                  className={`${dynamicBg} rounded-2xl w-auto px-3 h-auto flex flex-col items-start justify-center max-sm:h-20`}
+                >
+                  <div className={`flex flex-row h-4 w-fit mt-2.5 mb-0.5`}>
+                    <IoTriangleOutline
+                      className={`text-blue-600 text-xl max-sm:text-lg drop-shadow-lg drop-shadow-blue-500`}
+                    />
+                    <FaRegCircle
+                      className={`text-blue-600 text-xl max-sm:text-lg drop-shadow-md drop-shadow-blue-500`}
+                    />
+                    <RxCross1
+                      className={`text-blue-600 text-xl max-sm:text-lg drop-shadow-lg drop-shadow-blue-500`}
+                    />
+                    <FaRegSquare
+                      className={`text-blue-600 text-xl max-sm:text-lg drop-shadow-md drop-shadow-blue-500`}
+                    />
+                  </div>
+                  <div className="flex flex-row flex-wrap items-center gap-3">
+                    {platforms &&
+                      platforms.some((p) =>
+                        p.platform.slug.includes("playstation2"),
+                      ) && (
+                        <div className="flex flex-row w-fit items-center gap-2 border border-zinc-500 rounded-md h-6 px-1 my-3">
+                          <FaPlaystation className="text-blue-600" />
+                          <SiPlaystation2
+                            aria-label="PlayStation Icon"
+                            className="text-blue-500 text-6xl max-sm:text-5xl"
+                          />
+                        </div>
+                      )}
+                    {platforms &&
+                      platforms.some((p) =>
+                        p.platform.slug.includes("playstation3"),
+                      ) && (
+                        <div className="flex flex-row w-fit items-center gap-2 border border-zinc-500 rounded-md h-6 px-1 my-3">
+                          <FaPlaystation className="text-blue-600" />
+                          <SiPlaystation3
+                            aria-label="PlayStation Icon"
+                            className="text-blue-500 text-5xl max-sm:text-4xl"
+                          />
+                        </div>
+                      )}
+                    {platforms &&
+                      platforms.some((p) =>
+                        p.platform.slug.includes("playstation4"),
+                      ) && (
+                        <div className="flex flex-row w-fit items-center gap-2 border border-zinc-500 rounded-md h-6 px-1 my-3">
+                          <FaPlaystation className="text-blue-600" />
+                          <SiPlaystation4
+                            aria-label="PlayStation Icon"
+                            className="text-blue-500 text-5xl max-sm:text-4xl"
+                          />
+                        </div>
+                      )}
+                    {platforms &&
+                      platforms.some((p) =>
+                        p.platform.slug.includes("playstation5"),
+                      ) && (
+                        <div className="flex flex-row w-fit items-center gap-2 border border-zinc-500 rounded-md h-6 px-1 my-3">
+                          <FaPlaystation className="text-blue-600" />
+                          <SiPlaystation5
+                            aria-label="PlayStation Icon"
+                            className="text-blue-500 text-5xl max-sm:text-4xl"
+                          />
+                        </div>
+                      )}
+                  </div>
+                </div>
+              )}
+            {platforms &&
+              platforms.some((p) => p.platform.slug.includes("pc")) && (
+                <div
+                  className={`border border-zinc-500 rounded-2xl w-auto px-3 h-18 flex flex-row gap-4 items-center justify-between max-sm:w-25 max-sm:h-14`}
+                >
+                  <PiDesktopTowerThin
+                    aria-label="Available on windows"
+                    className="text-5xl max-sm:text-4xl"
+                  />
+                  <FaWindows
+                    className="text-white-500 text-5xl max-sm:text-4xl"
+                    aria-label="Windows Icon"
+                  />
+                </div>
+              )}
+            {platforms &&
+              platforms.some((p) => p.platform.slug.includes("linux")) && (
+                <div
+                  className={`border border-zinc-500 rounded-2xl w-auto px-2.5 h-18 flex flex-row gap-4 items-center justify-between max-sm:w-30 max-sm:h-14`}
+                >
+                  <span
+                    aria-label="Available on Linux"
+                    className="text-lg font-extrabold max-sm:text-sm"
+                  >
+                    Linux
+                  </span>
+                  <FcLinux
+                    aria-label="Linux Icon"
+                    className={`text-5xl max-sm:text-4xl`}
+                  />
+                </div>
+              )}
+            {platforms &&
+              platforms.some((p) => p.platform.slug.includes("macos")) && (
+                <div
+                  className={`border border-zinc-500 rounded-2xl w-auto px-2.5 h-18 flex flex-row gap-4 items-center justify-between max-sm:w-25 max-sm:h-14`}
+                >
+                  <PiDesktopThin
+                    aria-label="Available on MacOS"
+                    className="text-5xl max-sm:text-4xl"
+                  />
+                  <FaApple
+                    aria-label="MacOS Icon"
+                    className="text-5xl max-sm:text-4xl"
+                  />
+                </div>
+              )}
+            {platforms &&
+              platforms.some((p) =>
+                p.platform.slug.includes("nintendo-switch"),
+              ) && (
+                <div
+                  className={`border border-zinc-500 rounded-2xl w-auto px-2.5 h-18 flex flex-row gap-4 items-center justify-between max-sm:w-40 max-sm:h-14`}
+                >
+                  <span
+                    aria-label="Available on Nintendo Switch"
+                    className="text-lg font-extrabold max-sm:text-sm"
+                  >
+                    Nintendo
+                  </span>
+                  <BsNintendoSwitch
+                    aria-label="Nintendo Switch Icon"
+                    className="text-5xl max-sm:text-4xl"
+                  />
+                </div>
+              )}
+            {platforms &&
+              platforms.some((p) => p.platform.slug.includes("android")) && (
+                <div
+                  className={`${dynamicBg} rounded-2xl w-auto px-2.5 h-18 flex flex-row gap-4 items-center justify-between max-sm:w-40 max-sm:h-14`}
+                >
+                  <span
+                    aria-label="Available on Android"
+                    className="text-lg font-extrabold max-sm:text-sm"
+                  >
+                    Android
+                  </span>
+                  <DiAndroid
+                    aria-label="Android icon"
+                    className={`${theme === "dark" ? "text-green-500" : "text-green-700"} text-5xl max-sm:text-4xl`}
+                  />
+                </div>
+              )}
+            {platforms &&
+              platforms.some((p) => p.platform.slug.includes("xbox")) && (
+                <div
+                  className={`rounded-2xl w-auto h-15 flex flex-row gap-4 items-center justify-between`}
+                >
+                  {platforms.some((p) => p.platform.slug.includes("xbox360")) && (
+                    <div
+                      className={`flex flex-row items-center justify-center gap-2 h-max border ${theme == "dark" ? "border-green-700" : "border-green-500"} rounded-2xl p-2`}
+                    >
+                      <span
+                        aria-label="Available on Xbox"
+                        className="text-lg font-extrabold max-sm:text-sm"
+                      >
+                        Xbox 360
+                      </span>
+                      <FaXbox
+                        aria-label="Xbox Icon"
+                        className={`${theme === "dark" ? "text-green-500" : "text-green-700"} text-4xl`}
+                      />
+                    </div>
+                  )}
+                  {platforms.some((p) =>
+                    p.platform.slug.includes("xbox-one"),
+                  ) && (
+                    <div
+                      className={`flex flex-row items-center justify-center gap-2 h-max border ${theme == "dark" ? "border-green-700" : "border-green-500"} rounded-2xl p-2`}
+                    >
+                      <span
+                        aria-label="Available on Xbox"
+                        className="text-lg font-extrabold max-sm:text-sm"
+                      >
+                        Xbox One
+                      </span>
+                      <FaXbox
+                        aria-label="Xbox Icon"
+                        className={`${theme === "dark" ? "text-green-500" : "text-green-700"} text-4xl`}
+                      />
+                    </div>
+                  )}
+                  {platforms.some((p) =>
+                    p.platform.slug.includes("xbox-series-x"),
+                  ) && (
+                    <div
+                      className={`flex flex-row items-center justify-center gap-2 h-max border ${theme == "dark" ? "border-green-700" : "border-green-500"} rounded-2xl p-2`}
+                    >
+                      <span
+                        aria-label="Available on Xbox"
+                        className="text-lg font-extrabold max-sm:text-sm"
+                      >
+                        Xbox Series X
+                      </span>
+                      <FaXbox
+                        aria-label="Xbox Icon"
+                        className={`${theme === "dark" ? "text-green-500" : "text-green-700"} text-4xl`}
+                      />
+                    </div>
+                  )}
+                </div>
+              )}
           </div>
         </div>
-        {/* {description_raw && <div className="text-blue-600 font-cause text-2xl">{description_raw.length}</div>} */}
-        {/* {name && <div className="text-blue-600 font-cause text-2xl">{name.length}</div>} */}
-        <div className="font-play text-xl max-sm:text-md">
-          {platforms && "Platforms"}
-        </div>
-        <div className="flex flex-row items-center justify-start gap-4 flex-wrap">
-          {platforms &&
-            platforms.some((p) => p.platform.slug.includes("playstation")) && (
-              // border border-zinc-600
-              <div
-                className={`${dynamicBg} rounded-2xl w-auto px-3 h-auto flex flex-col items-start justify-center max-sm:h-20`}
-              >
-                <div className={`flex flex-row h-4 w-fit mt-2.5 mb-0.5`}>
-                  <IoTriangleOutline
-                    className={`text-blue-600 text-xl max-sm:text-lg drop-shadow-lg drop-shadow-blue-500`}
-                  />
-                  <FaRegCircle
-                    className={`text-blue-600 text-xl max-sm:text-lg drop-shadow-md drop-shadow-blue-500`}
-                  />
-                  <RxCross1
-                    className={`text-blue-600 text-xl max-sm:text-lg drop-shadow-lg drop-shadow-blue-500`}
-                  />
-                  <FaRegSquare
-                    className={`text-blue-600 text-xl max-sm:text-lg drop-shadow-md drop-shadow-blue-500`}
-                  />
-                </div>
-                <div className="flex flex-row flex-wrap items-center gap-3">
-                  {platforms &&
-                    platforms.some((p) =>
-                      p.platform.slug.includes("playstation2"),
-                    ) && (
-                      <div className="flex flex-row w-fit items-center gap-2 border border-zinc-500 rounded-md h-6 px-1 my-3">
-                        <FaPlaystation className="text-blue-600" />
-                        <SiPlaystation2
-                          aria-label="PlayStation Icon"
-                          className="text-blue-500 text-6xl max-sm:text-5xl"
-                        />
-                      </div>
-                    )}
-                  {platforms &&
-                    platforms.some((p) =>
-                      p.platform.slug.includes("playstation3"),
-                    ) && (
-                      <div className="flex flex-row w-fit items-center gap-2 border border-zinc-500 rounded-md h-6 px-1 my-3">
-                        <FaPlaystation className="text-blue-600" />
-                        <SiPlaystation3
-                          aria-label="PlayStation Icon"
-                          className="text-blue-500 text-5xl max-sm:text-4xl"
-                        />
-                      </div>
-                    )}
-                  {platforms &&
-                    platforms.some((p) =>
-                      p.platform.slug.includes("playstation4"),
-                    ) && (
-                      <div className="flex flex-row w-fit items-center gap-2 border border-zinc-500 rounded-md h-6 px-1 my-3">
-                        <FaPlaystation className="text-blue-600" />
-                        <SiPlaystation4
-                          aria-label="PlayStation Icon"
-                          className="text-blue-500 text-5xl max-sm:text-4xl"
-                        />
-                      </div>
-                    )}
-                  {platforms &&
-                    platforms.some((p) =>
-                      p.platform.slug.includes("playstation5"),
-                    ) && (
-                      <div className="flex flex-row w-fit items-center gap-2 border border-zinc-500 rounded-md h-6 px-1 my-3">
-                        <FaPlaystation className="text-blue-600" />
-                        <SiPlaystation5
-                          aria-label="PlayStation Icon"
-                          className="text-blue-500 text-5xl max-sm:text-4xl"
-                        />
-                      </div>
-                    )}
-                </div>
-              </div>
-            )}
-          {platforms &&
-            platforms.some((p) => p.platform.slug.includes("pc")) && (
-              <div
-                className={`border border-zinc-500 rounded-2xl w-auto px-3 h-18 flex flex-row gap-4 items-center justify-between max-sm:w-25 max-sm:h-14`}
-              >
-                <PiDesktopTowerThin
-                  aria-label="Available on windows"
-                  className="text-5xl max-sm:text-4xl"
-                />
-                <FaWindows
-                  className="text-white-500 text-5xl max-sm:text-4xl"
-                  aria-label="Windows Icon"
-                />
-              </div>
-            )}
-          {platforms &&
-            platforms.some((p) => p.platform.slug.includes("linux")) && (
-              <div
-                className={`border border-zinc-500 rounded-2xl w-auto px-2.5 h-18 flex flex-row gap-4 items-center justify-between max-sm:w-30 max-sm:h-14`}
-              >
-                <span
-                  aria-label="Available on Linux"
-                  className="text-lg font-extrabold max-sm:text-sm"
-                >
-                  Linux
-                </span>
-                <FcLinux
-                  aria-label="Linux Icon"
-                  className={`text-5xl max-sm:text-4xl`}
-                />
-              </div>
-            )}
-          {platforms &&
-            platforms.some((p) => p.platform.slug.includes("macos")) && (
-              <div
-                className={`border border-zinc-500 rounded-2xl w-auto px-2.5 h-18 flex flex-row gap-4 items-center justify-between max-sm:w-25 max-sm:h-14`}
-              >
-                <PiDesktopThin
-                  aria-label="Available on MacOS"
-                  className="text-5xl max-sm:text-4xl"
-                />
-                <FaApple
-                  aria-label="MacOS Icon"
-                  className="text-5xl max-sm:text-4xl"
-                />
-              </div>
-            )}
-          {platforms &&
-            platforms.some((p) =>
-              p.platform.slug.includes("nintendo-switch"),
-            ) && (
-              <div
-                className={`border border-zinc-500 rounded-2xl w-auto px-2.5 h-18 flex flex-row gap-4 items-center justify-between max-sm:w-40 max-sm:h-14`}
-              >
-                <span
-                  aria-label="Available on Nintendo Switch"
-                  className="text-lg font-extrabold max-sm:text-sm"
-                >
-                  Nintendo
-                </span>
-                <BsNintendoSwitch
-                  aria-label="Nintendo Switch Icon"
-                  className="text-5xl max-sm:text-4xl"
-                />
-              </div>
-            )}
-          {platforms &&
-            platforms.some((p) => p.platform.slug.includes("android")) && (
-              <div
-                className={`${dynamicBg} rounded-2xl w-auto px-2.5 h-18 flex flex-row gap-4 items-center justify-between max-sm:w-40 max-sm:h-14`}
-              >
-                <span
-                  aria-label="Available on Android"
-                  className="text-lg font-extrabold max-sm:text-sm"
-                >
-                  Android
-                </span>
-                <DiAndroid
-                  aria-label="Android icon"
-                  className={`${theme === "dark" ? "text-green-500" : "text-green-700"} text-5xl max-sm:text-4xl`}
-                />
-              </div>
-            )}
-          {platforms &&
-            platforms.some((p) => p.platform.slug.includes("xbox")) && (
-              <div
-                className={`rounded-2xl w-auto h-15 flex flex-row gap-4 items-center justify-between`}
-              >
-                {platforms.some((p) => p.platform.slug.includes("xbox360")) && (
-                  <div
-                    className={`flex flex-row items-center justify-center gap-2 h-max border ${theme == "dark" ? "border-green-700" : "border-green-500"} rounded-2xl p-2`}
-                  >
-                    <span
-                      aria-label="Available on Xbox"
-                      className="text-lg font-extrabold max-sm:text-sm"
-                    >
-                      Xbox 360
-                    </span>
-                    <FaXbox
-                      aria-label="Xbox Icon"
-                      className={`${theme === "dark" ? "text-green-500" : "text-green-700"} text-4xl`}
-                    />
-                  </div>
-                )}
-                {platforms.some((p) =>
-                  p.platform.slug.includes("xbox-one"),
-                ) && (
-                  <div
-                    className={`flex flex-row items-center justify-center gap-2 h-max border ${theme == "dark" ? "border-green-700" : "border-green-500"} rounded-2xl p-2`}
-                  >
-                    <span
-                      aria-label="Available on Xbox"
-                      className="text-lg font-extrabold max-sm:text-sm"
-                    >
-                      Xbox One
-                    </span>
-                    <FaXbox
-                      aria-label="Xbox Icon"
-                      className={`${theme === "dark" ? "text-green-500" : "text-green-700"} text-4xl`}
-                    />
-                  </div>
-                )}
-                {platforms.some((p) =>
-                  p.platform.slug.includes("xbox-series-x"),
-                ) && (
-                  <div
-                    className={`flex flex-row items-center justify-center gap-2 h-max border ${theme == "dark" ? "border-green-700" : "border-green-500"} rounded-2xl p-2`}
-                  >
-                    <span
-                      aria-label="Available on Xbox"
-                      className="text-lg font-extrabold max-sm:text-sm"
-                    >
-                      Xbox Series X
-                    </span>
-                    <FaXbox
-                      aria-label="Xbox Icon"
-                      className={`${theme === "dark" ? "text-green-500" : "text-green-700"} text-4xl`}
-                    />
-                  </div>
-                )}
-              </div>
-            )}
-        </div>
-      </div>
+      }
 
       {/* Working on the difference between inline and  block */}
       {/* <div className="w-auto h-80 bg-amber-950 inline-flex gap-4 p-4">
@@ -587,7 +591,7 @@ const GameDetail = ({ params }: { params: Promise<{ id: string }> }) => {
       {/* Stats  */}
       <div className="w-auto flex flex-row max-sm:flex-col gap-4 h-auto my-7 mx-3">
         <div
-          className={`w-1/2 flex flex-col space-y-7 h-auto max-sm:w-full max-sm:space-y-5 ${dynamicBg} rounded-xl p-4`}
+          className={`w-1/2 flex flex-col space-y-7 h-auto max-sm:w-full max-sm:space-y-5 ${ first_stats ? `${dynamicBg}` : 'bg-none'} rounded-xl p-4`}
         >
           {background_image && (
             <div className="flex flex-row justify-between items-center">
@@ -604,7 +608,7 @@ const GameDetail = ({ params }: { params: Promise<{ id: string }> }) => {
               </div>
             </div>
           )}
-          {added && (
+          {added && added >= 1 && (
             <div className="flex flex-row justify-between items-center">
               <div className="flex flex-row justify-between items-center gap-2">
                 <VscDiffAdded size={24} />
@@ -614,7 +618,7 @@ const GameDetail = ({ params }: { params: Promise<{ id: string }> }) => {
                 </div>
               </div>
               <span className="text-lg text-white-600 font-grotesk">
-                {added}
+                {String(added).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}
               </span>
             </div>
           )}
@@ -660,80 +664,82 @@ const GameDetail = ({ params }: { params: Promise<{ id: string }> }) => {
             </div>
           )}
         </div>
-        <div
-          className={`w-1/2 flex flex-col space-y-7 h-auto max-sm:w-full max-sm:space-y-5 ${dynamicBg} rounded-xl p-4`}
-        >
-          {movies_count >= 1 && (
-            <div className="flex flex-row justify-between items-center gap-2">
-              <div className="flex flex-row justify-between items-center gap-3">
-                <SiCountingworkspro size={20} />
-                <div className="flex flex-col items-start justify-center">
-                  <span className="font-play text-lg">Movies Count</span>
-                  <span className="font-rob text-sm max-sm:text-[11px]">Number of trailers RAWG has for this game.</span>
-                </div>
-              </div>
-              <span className="text-lg text-white-600 font-grotesk">
-                {movies_count}
-              </span>
-            </div>
-          )}
-          {metacritic >= 1 && (
-            <div className="flex flex-row justify-between items-center">
+        {second_stats &&
+          <div
+            className={`w-1/2 flex flex-col space-y-7 h-auto max-sm:w-full max-sm:space-y-5 ${ second_stats ? `${dynamicBg}` :  "bg-none"} rounded-xl p-4`}
+          >
+            {movies_count >= 1 && (
               <div className="flex flex-row justify-between items-center gap-2">
-                <SiMetacritic size={24} className="text-red-500" />
-                <div className="flex flex-col items-start justify-center">
-                  <span className="font-play text-lg">Metacritic</span>
-                  <span className="font-rob text-sm max-sm:text-[11px]">Critic score: press reviews, not user reviews.</span>
+                <div className="flex flex-row justify-between items-center gap-3">
+                  <SiCountingworkspro size={20} />
+                  <div className="flex flex-col items-start justify-center">
+                    <span className="font-play text-lg">Movies Count</span>
+                    <span className="font-rob text-sm max-sm:text-[11px]">Number of trailers RAWG has for this game.</span>
+                  </div>
                 </div>
+                <span className="text-lg text-white-600 font-grotesk">
+                  {movies_count}
+                </span>
               </div>
-              <span className="text-lg text-white-600 font-grotesk">
-                {metacritic}
-              </span>
-            </div>
-          )}
-          {playtime >= 1 && (
-            <div className="flex flex-row justify-between items-center">
-              <div className="flex flex-row justify-center items-center gap-2">
-                <GiConsoleController size={26} />
-                <div className="flex flex-col items-start justify-center">
-                  <span className="font-play text-lg">Playtime</span>
-                  <span className="font-rob text-sm max-sm:text-[11px]">Average hours spent on this game by players.</span>
+            )}
+            {metacritic >= 1 && (
+              <div className="flex flex-row justify-between items-center">
+                <div className="flex flex-row justify-between items-center gap-2">
+                  <SiMetacritic size={24} className="text-red-500" />
+                  <div className="flex flex-col items-start justify-center">
+                    <span className="font-play text-lg">Metacritic</span>
+                    <span className="font-rob text-sm max-sm:text-[11px]">Critic score: press reviews, not user reviews.</span>
+                  </div>
                 </div>
+                <span className="text-lg text-white-600 font-grotesk">
+                  {metacritic}
+                </span>
               </div>
-              <span className="text-lg text-white-600 font-grotesk">
-                {playtime}
-              </span>
-            </div>
-          )}
-          {achievements_count >= 1 && (
-            <div className="flex flex-row justify-between items-center">
-              <div className="flex flex-row justify-between items-center gap-3">
-                <GrAchievement size={20} className="text-yellow-600" />
-                <div className="flex flex-col items-start justify-center">
-                  <span className="font-play text-lg">Achievements Count</span>
-                  <span className="font-rob text-sm max-sm:text-[11px]">Total number of trophies this game has.</span>
+            )}
+            {playtime >= 1 && (
+              <div className="flex flex-row justify-between items-center">
+                <div className="flex flex-row justify-center items-center gap-2">
+                  <GiConsoleController size={26} />
+                  <div className="flex flex-col items-start justify-center">
+                    <span className="font-play text-lg">Playtime</span>
+                    <span className="font-rob text-sm max-sm:text-[11px]">Average hours spent on this game by players.</span>
+                  </div>
                 </div>
+                <span className="text-lg text-white-600 font-grotesk">
+                  {playtime}
+                </span>
               </div>
-              <span className="text-lg text-white-600 font-grotesk">
-                {achievements_count}
-              </span>
-            </div>
-          )}
-          {esrb_rating && (
-            <div className="flex flex-row justify-between items-center">
-              <div className="flex flex-row justify-between items-center gap-2">
-                <MdTipsAndUpdates size={24} className="text-blue-600" />
-                <div className="flex flex-col items-start justify-center">
-                  <span className="font-play text-lg">ESRB Rating</span>
-                  <span className="font-rob text-sm max-sm:text-[11px]">Rating from ESRB: E(Everyone), T(Teen 13+), M(Mature 17+).</span>
+            )}
+            {achievements_count >= 1 && (
+              <div className="flex flex-row justify-between items-center">
+                <div className="flex flex-row justify-between items-center gap-3">
+                  <GrAchievement size={20} className="text-yellow-600" />
+                  <div className="flex flex-col items-start justify-center">
+                    <span className="font-play text-lg">Achievements Count</span>
+                    <span className="font-rob text-sm max-sm:text-[11px]">Total number of trophies this game has.</span>
+                  </div>
                 </div>
+                <span className="text-lg text-white-600 font-grotesk">
+                  {achievements_count}
+                </span>
               </div>
-              <span className="text-lg text-white-600 font-grotesk">
-                {esrb_rating.name}
-              </span>
-            </div>
-          )}
-        </div>
+            )}
+            {esrb_rating && (
+              <div className="flex flex-row justify-between items-center">
+                <div className="flex flex-row justify-between items-center gap-2">
+                  <MdTipsAndUpdates size={24} className="text-blue-600" />
+                  <div className="flex flex-col items-start justify-center">
+                    <span className="font-play text-lg">ESRB Rating</span>
+                    <span className="font-rob text-sm max-sm:text-[11px]">Rating from ESRB: E(Everyone), T(Teen 13+), M(Mature 17+).</span>
+                  </div>
+                </div>
+                <span className="text-lg text-white-600 font-grotesk">
+                  {esrb_rating.name}
+                </span>
+              </div>
+            )}
+          </div>
+        }
       </div>
       {/* Requirements  */}
       {platforms && platforms.some((r) => r.requirements?.minimum) && (

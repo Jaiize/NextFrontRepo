@@ -79,14 +79,18 @@ const Account = () => {
         if (coverImage.name) setCovLoad(false);
         if (photo.name) setAvtLoad(false);
 
-        // if((formData.get("avatar") as File).name && (formData.get("cover") as File).name){
-        //   show("Avatar and Cover Uploaded")
-        //   return
-        // }
+        if(res.ok){
+          if((formData.get("avatar") as File).name && (formData.get("cover") as File).name){
+            show("Avatar and Cover Uploaded", "success")
+            return
+          }
+  
+          if((formData.get("cover") as File).name) show("Cover uploaded", "success")
+  
+          if((formData.get("avatar") as File).name) show("Avatar uploaded", "success")
 
-        // if((formData.get("cover") as File).name) show("Cover uploaded")
+        }
 
-        // if((formData.get("avatar") as File).name) show("Avatar uploaded")
       
       } else {
         const res = await fetch(`${BASE_URL}/api/update/`, {
@@ -97,7 +101,7 @@ const Account = () => {
         const updated = await res.json();
         update({ ...updated });
 
-        // show("Profile updated")
+        if(res.ok) show("Profile updated", "success")
       }
     } catch (error) {
       console.log("Error updating personal information", error);
@@ -137,6 +141,9 @@ const Account = () => {
       const updated = await res.json();
       
       update({ ...updated });
+
+      if(res.ok) show("Cover image deleted", "success")
+
       setCovLoad(false);
     } catch (error) {
       console.log(error);
@@ -158,6 +165,8 @@ const Account = () => {
       const updated = await res.json();
       
       update({ ...updated });
+
+      if(res.ok) show("Avatar image deleted", "success")
 
       setAvtLoad(false);
     } catch (error) {
@@ -260,7 +269,6 @@ const Account = () => {
         const output = await res.json();
 
         setCheck({ message: output.message, success: output.success });
-        // console.log("Here....", res.ok, output)
 
         setLoading(false);
       } catch (error) {
@@ -524,7 +532,7 @@ const Account = () => {
             </button>
           </div>
           <div
-            className="flex items-center gap-2 cursor-pointer mt-5 h-fit w-fit border p-2 rounded-xl hover:shadow-sm hover:shadow-zinc-800 active:shadow-none"
+            className="flex items-center gap-2 cursor-pointer mt-5 h-fit w-fit border p-2 rounded-xl transition-shadow duration-200 hover:shadow-md hover:shadow-blue-700 active:shadow-none"
             onClick={() => profilePhoto("click")}
           >
             <GrCloudUpload size={40} className="text-blue-300" />
@@ -544,7 +552,7 @@ const Account = () => {
             </div>
           )}
           <div
-            className="flex items-center gap-2 cursor-pointer mt-5 h-fit w-fit border p-2 rounded-xl hover:shadow-sm hover:shadow-zinc-800 active:shadow-none"
+            className="flex items-center gap-2 cursor-pointer mt-5 h-fit w-fit border p-2 rounded-xl transition-shadow duration-200 hover:shadow-md hover:shadow-blue-700 active:shadow-none"
             onClick={() => profileCover("click")}
           >
             <GrCloudUpload size={40} className="text-blue-300" />

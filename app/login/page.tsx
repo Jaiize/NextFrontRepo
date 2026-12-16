@@ -1,6 +1,6 @@
 "use client";
-import { signIn, useSession } from "next-auth/react";
-import React, { useEffect, useState } from "react";
+import { signIn, } from "next-auth/react";
+import React, { useState } from "react";
 import { FaRegEye, FaRegEyeSlash } from "react-icons/fa6";
 import { useNextThemes } from "@/hooks/use-theme-toggle";
 import Link from "next/link";
@@ -8,8 +8,6 @@ import { useRouter } from "next/navigation";
 import { appToaster } from "@/components/apptoaster";
 
 const Login = () => {
-  const { data } = useSession();
-  const user = data?.user;
   
   const [email, setEmail] = useState<string>("");
   const [password, setPassword] = useState<string>("");
@@ -21,12 +19,6 @@ const Login = () => {
   const router = useRouter();
   const { show } = appToaster();
 
-  // Later should be moved to loading of this page
-  useEffect(() => {
-    if (user && user.email) {
-      router.push("/");
-    }
-  }, []);
 
   const handleSubmit = async (e: React.SubmitEvent) => {
     e.preventDefault();

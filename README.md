@@ -15,7 +15,7 @@ Game App for displaying and finding out latest games, ratings most popular and p
 **Auth**: Next-auth
 **ORM**: Prisma
 **Image Handling**: Cloudinary
-**Database**: PostgreSQL (from Neon)
+**Database**: PostgreSQL (from Neon: Direct connection string and connection pooling string)
 
 ## Features
 - Server-side rendering

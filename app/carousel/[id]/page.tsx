@@ -273,6 +273,7 @@ const GameDetail = ({ params }: { params: Promise<{ id: string }> }) => {
     playtime,
   } = game;
 
+
   const bg_height = `${
     description_raw &&
     description_raw.length > 1400 &&
@@ -288,8 +289,8 @@ const GameDetail = ({ params }: { params: Promise<{ id: string }> }) => {
   }`;
 
   const dynamicBg = `${theme === "dark" ? "bg-[#323232]/55" : "bg-[#323232]/25"}`;
-  const second_stats = (movies_count && movies_count >= 1) || (playtime && playtime >= 1) || (metacritic && metacritic >= 1) || (achievements_count && achievements_count >= 1) || esrb_rating;
-  const first_stats = ( background_image || (added && added >= 1) || (genres && genres.length >= 1) || released);
+  const second_stats = (!!movies_count && movies_count >= 1) || (!!playtime && playtime >= 1) || (!!metacritic && metacritic >= 1) || (!!achievements_count && achievements_count >= 1) || esrb_rating;
+  const first_stats = (background_image || (!!added && added >= 1) || (!!genres && genres.length >= 1) || released);
 
   return (
     <>
@@ -325,7 +326,7 @@ const GameDetail = ({ params }: { params: Promise<{ id: string }> }) => {
       </div>
 
       {/* Platforms */}
-      { platforms && 
+      { platforms &&
         <div
           ref={platRef}
           className="w-auto relative flex flex-col items-start justify-start space-y-5 mx-3 mt-10 h-auto border-l-3 max-sm:bg-linear-to-r from-[#323232]/10 via-[#323232]/5 to-[#323232]/0 border-blue-500 rounded-2xl p-5"
@@ -608,7 +609,7 @@ const GameDetail = ({ params }: { params: Promise<{ id: string }> }) => {
               </div>
             </div>
           )}
-          {added && added >= 1 && (
+          {added >= 1 && (
             <div className="flex flex-row justify-between items-center">
               <div className="flex flex-row justify-between items-center gap-2">
                 <VscDiffAdded size={24} />

@@ -45,8 +45,8 @@ import { getToken } from "next-auth/jwt";
 import { NextRequest } from "next/server";
 export { NextResponse } from "next/server";
 
-export default function proxy(req: NextRequest){
-  const token = getToken({ req, secret: process.env.NEXTAUTH_SECRET });
+export default async function proxy(req: NextRequest){
+  const token = await getToken({ req, secret: process.env.NEXTAUTH_SECRET });
   const path = req.nextUrl.pathname;
 
 

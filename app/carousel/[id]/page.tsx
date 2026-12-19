@@ -309,7 +309,8 @@ const GameDetail = ({ params }: { params: Promise<{ id: string }> }) => {
         )}
         {/* add inset-x-0 max-md:text-2xl */}
         <div
-          className={`font-rob 2xl:text-7xl xl:text-6xl lg:text-5xl md:text-4xl text-3xl ${name && name.length > 33 && name.length < 37 ? "max-sm:text-[20px]" : name && name.length >= 37 ? "max-sm:text-[16px]" : "max-sm:text-2xl"} w-full absolute top-10 lg:top-20 flex flex-row justify-center max-sm:top-5 max-sm:px-3 hover:cursor-default`}
+          className={`font-rob 2xl:text-7xl xl:text-6xl lg:text-5xl md:text-4xl text-3xl ${name && name.length > 33 && name.length < 37 ? "max-sm:text-[20px]" : name && name.length >= 37 ? "max-sm:text-[16px]" : "max-sm:text-2xl"} 
+          w-full absolute top-10 lg:top-20 flex flex-row justify-center max-sm:top-5 max-sm:px-3 hover:cursor-default`}
         >
           {name}
         </div>

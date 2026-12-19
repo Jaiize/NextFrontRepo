@@ -10,7 +10,11 @@ export default withAuth(
     const path = req.nextUrl.pathname;
 
     if(token && path.startsWith('/login')){
-        return NextResponse.redirect(new URL('/account', req.url))
+      return NextResponse.redirect(new URL('/account', req.url))
+    }
+    
+    if(token && path.startsWith('/signup')){
+      return NextResponse.redirect(new URL('/', req.url))
     }
 
     return NextResponse.next();
@@ -34,7 +38,7 @@ export default withAuth(
 );
 
 export const config = {
-  matcher: ["/account:path*", "/login"],
+  matcher: ["/account:path*", "/login", "/signup"],
 };
 
 

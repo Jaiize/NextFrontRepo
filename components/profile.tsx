@@ -54,7 +54,7 @@ const Profile = () => {
     >
       {user?.username && (
         <span
-          className={`py-1 px-5 w-fit -z-10 rounded-lg -mr-3.5 ${dynamicBg} text-sm h-full font-rob`}
+          className={`py-1 px-5 w-fit -z-10 rounded-l-full -mr-3.5 ${dynamicBg} text-sm h-full font-rob`}
         >
           {user?.username}
         </span>

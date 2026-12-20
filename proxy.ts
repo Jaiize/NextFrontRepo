@@ -14,7 +14,7 @@ export default withAuth(
     }
     
     if(token && path.startsWith('/signup')){
-      return NextResponse.redirect(new URL('/', req.url))
+      return NextResponse.redirect(new URL('/account', req.url))
     }
 
     return NextResponse.next();
@@ -25,6 +25,10 @@ export default withAuth(
         const path = req.nextUrl.pathname;
 
         if(!token && path.startsWith("/login")){
+          return true;
+        }
+        
+        if(!token && path.startsWith("/signup")){
           return true;
         }
         

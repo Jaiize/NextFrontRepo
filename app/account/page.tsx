@@ -426,7 +426,7 @@ const Account = () => {
       {/* Profile-editing dialog */}
       {/* ==================================================================================================================================== */}
       <div
-        className={`fixed inset-0 m-auto h-fit w-[60%] max-sm:w-[80%] rounded-xl ${theme === "light" ? "bg-[#faf4f4]" : "bg-[#131313]"} shadow-md shadow-black py-4 ${dialog ? "scale-100 pointer-events-auto opacity-100" : "scale-125 pointer-events-none opacity-0"} transition-all duration-300`}
+        className={`fixed inset-0 m-auto h-fit w-[60%] max-sm:w-[80%] rounded-xl ${theme === "light" ? "bg-zinc-400" : "bg-[#131313]"} shadow-md shadow-black py-4 ${dialog ? "scale-100 pointer-events-auto opacity-100" : "scale-125 pointer-events-none opacity-0"} transition-all duration-300`}
       >
         <form onSubmit={handleSubmit} className="px-5">
           <div className="flex flex-col w-full h-fit my-2">
@@ -450,7 +450,7 @@ const Account = () => {
                 className={`text-[17px] font-rob h-full flex-1 outline-none`}
               />
               {loading ? (
-                <Spinner width="5" height="5" />
+                <Spinner width="5" height="5" border={`${theme === "dark" ? "border-t-zinc-50" : "border-t-blue-500"}`} />
               ) : check.success ? (
                 <HiCheck className="text-green-500" size={24} />
               ) : (

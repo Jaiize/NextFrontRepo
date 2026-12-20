@@ -1,6 +1,6 @@
 "use client";
-import { signIn, } from "next-auth/react";
-import React, { useState } from "react";
+import { signIn, useSession, } from "next-auth/react";
+import React, { useEffect, useState } from "react";
 import { FaRegEye, FaRegEyeSlash } from "react-icons/fa6";
 import { useNextThemes } from "@/hooks/use-theme-toggle";
 import Link from "next/link";
@@ -16,8 +16,19 @@ const Login = () => {
 
   
   const { theme } = useNextThemes();
+  const { data } = useSession();
+  const user = data?.user;
   const router = useRouter();
   const { show } = appToaster();
+
+  useEffect(() => {
+    const pushFront = () => {
+      if(user){
+        router.push("/account")
+      }
+    }
+    pushFront();
+  }, [])
 
 
   const handleSubmit = async (e: React.SubmitEvent) => {

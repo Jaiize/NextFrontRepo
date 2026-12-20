@@ -94,7 +94,7 @@ const Profile = () => {
         ) : (
           <div className="flex flex-col h-full w-full gap-2">
             {path !== "/signup" && 
-              <Link href={"/signup"}>
+              <Link href="/signup">
                 <div className="flex flex-row items-center gap-2 h-full w-full p-2 hover:bg-zinc-600 font-grotesk">
                   <IoCreateOutline size={24} />
                   <span className="text-[12px]">Sign up</span>

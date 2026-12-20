@@ -289,8 +289,17 @@ const GameDetail = ({ params }: { params: Promise<{ id: string }> }) => {
   }`;
 
   const dynamicBg = `${theme === "dark" ? "bg-[#323232]/55" : "bg-[#323232]/25"}`;
-  const second_stats = (!!movies_count && movies_count >= 1) || (!!playtime && playtime >= 1) || (!!metacritic && metacritic >= 1) || (!!achievements_count && achievements_count >= 1) || esrb_rating;
-  const first_stats = (background_image || (!!added && added >= 1) || (!!genres && genres.length >= 1) || released);
+  const second_stats =
+    (!!movies_count && movies_count >= 1) ||
+    (!!playtime && playtime >= 1) ||
+    (!!metacritic && metacritic >= 1) ||
+    (!!achievements_count && achievements_count >= 1) ||
+    esrb_rating;
+  const first_stats =
+    background_image ||
+    (!!added && added >= 1) ||
+    (!!genres && genres.length >= 1) ||
+    released;
 
   return (
     <>
@@ -327,7 +336,7 @@ const GameDetail = ({ params }: { params: Promise<{ id: string }> }) => {
       </div>
 
       {/* Platforms */}
-      { !!platforms && platforms.length >= 1 && 
+      {!!platforms && platforms.length >= 1 && (
         <div
           ref={platRef}
           className="w-auto relative flex flex-col items-start justify-start space-y-5 mx-3 mt-10 h-auto border-l-3 max-sm:bg-linear-to-r from-[#323232]/10 via-[#323232]/5 to-[#323232]/0 border-blue-500 rounded-2xl p-5"
@@ -343,18 +352,20 @@ const GameDetail = ({ params }: { params: Promise<{ id: string }> }) => {
               >
                 Supported Engines
               </span>
-              <span className={`h-4 w-4 ml-20 rounded-full ${dynamicBg}`}></span>
+              <span
+                className={`h-4 w-4 ml-20 rounded-full ${dynamicBg}`}
+              ></span>
               <span className={`h-2 w-2 rounded-sm ml-17 ${dynamicBg}`}></span>
             </div>
           </div>
           {/* {description_raw && <div className="text-blue-600 font-cause text-2xl">{description_raw.length}</div>} */}
           {/* {name && <div className="text-blue-600 font-cause text-2xl">{name.length}</div>} */}
-          <div className="font-play text-xl max-sm:text-md">
-            Platforms
-          </div>
+          <div className="font-play text-xl max-sm:text-md">Platforms</div>
           <div className="flex flex-row items-center justify-start gap-4 flex-wrap">
             {platforms &&
-              platforms.some((p) => p.platform.slug.includes("playstation")) && (
+              platforms.some((p) =>
+                p.platform.slug.includes("playstation"),
+              ) && (
                 // border border-zinc-600
                 <div
                   className={`${dynamicBg} rounded-2xl w-auto px-3 h-auto flex flex-col items-start justify-center max-sm:h-20`}
@@ -513,7 +524,9 @@ const GameDetail = ({ params }: { params: Promise<{ id: string }> }) => {
                 <div
                   className={`rounded-2xl w-auto h-15 flex flex-row gap-4 items-center justify-between`}
                 >
-                  {platforms.some((p) => p.platform.slug.includes("xbox360")) && (
+                  {platforms.some((p) =>
+                    p.platform.slug.includes("xbox360"),
+                  ) && (
                     <div
                       className={`flex flex-row items-center justify-center gap-2 h-max border ${theme == "dark" ? "border-green-700" : "border-green-500"} rounded-2xl p-2`}
                     >
@@ -569,7 +582,7 @@ const GameDetail = ({ params }: { params: Promise<{ id: string }> }) => {
               )}
           </div>
         </div>
-      }
+      )}
 
       {/* Working on the difference between inline and  block */}
       {/* <div className="w-auto h-80 bg-amber-950 inline-flex gap-4 p-4">
@@ -593,7 +606,7 @@ const GameDetail = ({ params }: { params: Promise<{ id: string }> }) => {
       {/* Stats  */}
       <div className="w-auto flex flex-row max-sm:flex-col gap-4 h-auto my-7 mx-3">
         <div
-          className={`w-1/2 flex flex-col space-y-7 h-auto max-sm:w-full max-sm:space-y-5 ${ first_stats ? `${dynamicBg}` : 'bg-none'} rounded-xl p-4`}
+          className={`w-1/2 flex flex-col space-y-7 h-auto max-sm:w-full max-sm:space-y-5 ${first_stats ? `${dynamicBg}` : "bg-none"} rounded-xl p-4`}
         >
           {background_image && (
             <div className="flex flex-row justify-between items-center">
@@ -601,7 +614,9 @@ const GameDetail = ({ params }: { params: Promise<{ id: string }> }) => {
                 <FcRating size={24} />
                 <div className="flex flex-col items-start justify-center">
                   <span className="font-play text-lg">Rating</span>
-                  <span className="font-rob text-sm max-sm:text-[11px]">Rating based on how players rated the game.</span>
+                  <span className="font-rob text-sm max-sm:text-[11px]">
+                    Rating based on how players rated the game.
+                  </span>
                 </div>
               </div>
               <div className="flex items-center justify-between gap-2">
@@ -616,23 +631,29 @@ const GameDetail = ({ params }: { params: Promise<{ id: string }> }) => {
                 <VscDiffAdded size={24} />
                 <div className="flex flex-col items-start justify-center">
                   <span className="font-play text-lg">Added</span>
-                  <span className="font-rob text-sm max-sm:text-[11px]">Amount of RAWG users who added this to their library.</span>
+                  <span className="font-rob text-sm max-sm:text-[11px]">
+                    Amount of RAWG users who added this to their library.
+                  </span>
                 </div>
               </div>
               <span className="text-lg text-white-600 font-grotesk">
-                {String(added).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}
+                {String(added).replace(/\B(?=(\d{3})+(?!\d))/g, ",")}
               </span>
             </div>
           )}
           {genres && (
             <div className="flex flex-row justify-between">
-              <div className="flex flex-row justify-between items-center gap-2">
-                <CgController size={24} className="text-amber-600" />
+              <div
+                className={`flex flex-row justify-between gap-2 items-center ${genres.length >= 3 ? "self-start" : "self-center"}`}
+              >
+                <CgController size={24} className={`text-amber-600`} />
                 <div className="flex flex-col items-start justify-center">
-                  <span className="text-lg font-play">
+                  <span className={`text-lg font-play`}>
                     {genres.length > 1 ? "Genres" : "Genre"}
                   </span>
-                  <span className="font-rob text-sm max-sm:text-[11px]">The game type or category.</span>
+                  <span className="font-rob text-sm max-sm:text-[11px]">
+                    The game type or category.
+                  </span>
                 </div>
               </div>
               <div className="flex flex-col items-end">
@@ -650,8 +671,12 @@ const GameDetail = ({ params }: { params: Promise<{ id: string }> }) => {
               <div className="flex flex-row justify-between items-center gap-3">
                 <BsFillCalendarDateFill size={19} />
                 <div className="flex flex-col items-start justify-center">
-                  <span className="text-lg justify-start font-play">Release</span>
-                  <span className="font-rob text-sm max-sm:text-[11px]">Release date of this game.</span>
+                  <span className="text-lg justify-start font-play">
+                    Release
+                  </span>
+                  <span className="font-rob text-sm max-sm:text-[11px]">
+                    Release date of this game.
+                  </span>
                 </div>
               </div>
               <span
@@ -666,9 +691,9 @@ const GameDetail = ({ params }: { params: Promise<{ id: string }> }) => {
             </div>
           )}
         </div>
-        {second_stats &&
+        {second_stats && (
           <div
-            className={`w-1/2 flex flex-col space-y-7 h-auto max-sm:w-full max-sm:space-y-5 ${ second_stats ? `${dynamicBg}` :  "bg-none"} rounded-xl p-4`}
+            className={`w-1/2 flex flex-col space-y-7 h-auto max-sm:w-full max-sm:space-y-5 ${second_stats ? `${dynamicBg}` : "bg-none"} rounded-xl p-4`}
           >
             {movies_count >= 1 && (
               <div className="flex flex-row justify-between items-center gap-2">
@@ -676,7 +701,9 @@ const GameDetail = ({ params }: { params: Promise<{ id: string }> }) => {
                   <SiCountingworkspro size={20} />
                   <div className="flex flex-col items-start justify-center">
                     <span className="font-play text-lg">Movies Count</span>
-                    <span className="font-rob text-sm max-sm:text-[11px]">Number of trailers RAWG has for this game.</span>
+                    <span className="font-rob text-sm max-sm:text-[11px]">
+                      Number of trailers RAWG has for this game.
+                    </span>
                   </div>
                 </div>
                 <span className="text-lg text-white-600 font-grotesk">
@@ -690,7 +717,9 @@ const GameDetail = ({ params }: { params: Promise<{ id: string }> }) => {
                   <SiMetacritic size={24} className="text-red-500" />
                   <div className="flex flex-col items-start justify-center">
                     <span className="font-play text-lg">Metacritic</span>
-                    <span className="font-rob text-sm max-sm:text-[11px]">Critic score: press reviews, not user reviews.</span>
+                    <span className="font-rob text-sm max-sm:text-[11px]">
+                      Critic score: press reviews, not user reviews.
+                    </span>
                   </div>
                 </div>
                 <span className="text-lg text-white-600 font-grotesk">
@@ -704,7 +733,9 @@ const GameDetail = ({ params }: { params: Promise<{ id: string }> }) => {
                   <GiConsoleController size={26} />
                   <div className="flex flex-col items-start justify-center">
                     <span className="font-play text-lg">Playtime</span>
-                    <span className="font-rob text-sm max-sm:text-[11px]">Average hours spent on this game by players.</span>
+                    <span className="font-rob text-sm max-sm:text-[11px]">
+                      Average hours spent on this game by players.
+                    </span>
                   </div>
                 </div>
                 <span className="text-lg text-white-600 font-grotesk">
@@ -717,8 +748,12 @@ const GameDetail = ({ params }: { params: Promise<{ id: string }> }) => {
                 <div className="flex flex-row justify-between items-center gap-3">
                   <GrAchievement size={20} className="text-yellow-600" />
                   <div className="flex flex-col items-start justify-center">
-                    <span className="font-play text-lg">Achievements Count</span>
-                    <span className="font-rob text-sm max-sm:text-[11px]">Total number of trophies this game has.</span>
+                    <span className="font-play text-lg">
+                      Achievements Count
+                    </span>
+                    <span className="font-rob text-sm max-sm:text-[11px]">
+                      Total number of trophies this game has.
+                    </span>
                   </div>
                 </div>
                 <span className="text-lg text-white-600 font-grotesk">
@@ -732,7 +767,9 @@ const GameDetail = ({ params }: { params: Promise<{ id: string }> }) => {
                   <MdTipsAndUpdates size={24} className="text-blue-600" />
                   <div className="flex flex-col items-start justify-center">
                     <span className="font-play text-lg">ESRB Rating</span>
-                    <span className="font-rob text-sm max-sm:text-[11px]">Rating from ESRB: E(Everyone), T(Teen 13+), M(Mature 17+).</span>
+                    <span className="font-rob text-sm max-sm:text-[11px]">
+                      Rating from ESRB: E(Everyone), T(Teen 13+), M(Mature 17+).
+                    </span>
                   </div>
                 </div>
                 <span className="text-lg text-white-600 font-grotesk">
@@ -741,7 +778,7 @@ const GameDetail = ({ params }: { params: Promise<{ id: string }> }) => {
               </div>
             )}
           </div>
-        }
+        )}
       </div>
       {/* Requirements  */}
       {platforms && platforms.some((r) => r.requirements?.minimum) && (

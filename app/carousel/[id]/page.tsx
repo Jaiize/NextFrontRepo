@@ -488,7 +488,7 @@ const GameDetail = ({ params }: { params: Promise<{ id: string }> }) => {
                 p.platform.slug.includes("nintendo-switch"),
               ) && (
                 <div
-                  className={`border border-zinc-500 rounded-2xl w-auto px-2.5 h-18 flex flex-row gap-4 items-center justify-between max-sm:w-40 max-sm:h-14`}
+                  className={`border border-zinc-500 rounded-2xl w-auto px-2.5 h-18 flex flex-row gap-4 max-sm:gap-2 items-center justify-between max-sm:w-auto max-sm:h-14`}
                 >
                   <span
                     aria-label="Available on Nintendo Switch"
@@ -505,7 +505,7 @@ const GameDetail = ({ params }: { params: Promise<{ id: string }> }) => {
             {platforms &&
               platforms.some((p) => p.platform.slug.includes("android")) && (
                 <div
-                  className={`${dynamicBg} rounded-2xl w-auto px-2.5 h-18 flex flex-row gap-4 items-center justify-between max-sm:w-40 max-sm:h-14`}
+                  className={`border border-zinc-500 rounded-2xl w-auto px-2.5 h-18 flex flex-row gap-4 items-center justify-between max-sm:h-14`}
                 >
                   <span
                     aria-label="Available on Android"
@@ -522,13 +522,13 @@ const GameDetail = ({ params }: { params: Promise<{ id: string }> }) => {
             {platforms &&
               platforms.some((p) => p.platform.slug.includes("xbox")) && (
                 <div
-                  className={`rounded-2xl w-auto h-15 flex flex-row gap-4 items-center justify-between`}
+                  className={`rounded-2xl w-auto h-18 max-sm:h-14 flex flex-row gap-4 items-center justify-between`}
                 >
                   {platforms.some((p) =>
                     p.platform.slug.includes("xbox360"),
                   ) && (
                     <div
-                      className={`flex flex-row items-center justify-center gap-2 h-max border ${theme == "dark" ? "border-green-700" : "border-green-500"} rounded-2xl p-2`}
+                      className={`flex flex-row items-center justify-center gap-2 h-full border ${theme == "dark" ? "border-green-700" : "border-green-500"} rounded-2xl p-2`}
                     >
                       <span
                         aria-label="Available on Xbox"
@@ -546,7 +546,7 @@ const GameDetail = ({ params }: { params: Promise<{ id: string }> }) => {
                     p.platform.slug.includes("xbox-one"),
                   ) && (
                     <div
-                      className={`flex flex-row items-center justify-center gap-2 h-max border ${theme == "dark" ? "border-green-700" : "border-green-500"} rounded-2xl p-2`}
+                      className={`flex flex-row items-center justify-center gap-2 h-full border ${theme == "dark" ? "border-green-700" : "border-green-500"} rounded-2xl p-2`}
                     >
                       <span
                         aria-label="Available on Xbox"
@@ -564,7 +564,7 @@ const GameDetail = ({ params }: { params: Promise<{ id: string }> }) => {
                     p.platform.slug.includes("xbox-series-x"),
                   ) && (
                     <div
-                      className={`flex flex-row items-center justify-center gap-2 h-max border ${theme == "dark" ? "border-green-700" : "border-green-500"} rounded-2xl p-2`}
+                      className={`flex flex-row items-center justify-center gap-2 h-full border ${theme == "dark" ? "border-green-700" : "border-green-500"} rounded-2xl p-2`}
                     >
                       <span
                         aria-label="Available on Xbox"

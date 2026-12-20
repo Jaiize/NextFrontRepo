@@ -1,5 +1,5 @@
 "use client";
-import { signIn } from "next-auth/react";
+import { signIn, useSession } from "next-auth/react";
 import React, { useEffect, useRef, useState } from "react";
 import { FaRegEye, FaRegEyeSlash } from "react-icons/fa6";
 import { HiCheck } from "react-icons/hi2";
@@ -25,9 +25,20 @@ const Register = () => {
   const refBut = useRef<HTMLButtonElement | null>(null);
 
   const { theme } = useNextThemes();
-  
+
   const router = useRouter();
   const { show } = appToaster();
+  const { data } = useSession();
+  const user = data?.user;
+
+  useEffect(() => {
+    const pushFront = () => {
+      if (user) {
+        router.push("/account");
+      }
+    };
+    pushFront();
+  }, []);
 
   const strainPass = () => {
     if (!password) {
@@ -145,7 +156,9 @@ const Register = () => {
             placeholder="Username"
             required
           />
-          <div className={`font-mont text-[11px] mt-2 ${theme === "light" ? "text-zinc-600" : "text-zinc-400"}`}>
+          <div
+            className={`font-mont text-[11px] mt-2 ${theme === "light" ? "text-zinc-600" : "text-zinc-400"}`}
+          >
             Username may only contain alphanumeric characters or single hyphen,
             and cannot begin or end with a hyphen.
           </div>
@@ -254,7 +267,9 @@ const Register = () => {
               {eye ? <FaRegEye size={20} /> : <FaRegEyeSlash size={22} />}
             </div>
           </div>
-          <div className={`font-mont text-[11px] mt-2 ${theme === "light" ? "text-zinc-600" : "text-zinc-400"}`}>
+          <div
+            className={`font-mont text-[11px] mt-2 ${theme === "light" ? "text-zinc-600" : "text-zinc-400"}`}
+          >
             Password should be at least 8 characters including one uppercase and
             lowercase letter and a number.
           </div>
@@ -286,7 +301,9 @@ const Register = () => {
               {eyeSec ? <FaRegEye size={20} /> : <FaRegEyeSlash size={22} />}
             </div>
           </div>
-          <div className={`font-mont text-[11px] mt-2 ${theme === "light" ? "text-zinc-600" : "text-zinc-400"}`}>
+          <div
+            className={`font-mont text-[11px] mt-2 ${theme === "light" ? "text-zinc-600" : "text-zinc-400"}`}
+          >
             Password should be at least 8 characters including one uppercase and
             lowercase letter and a number.
           </div>

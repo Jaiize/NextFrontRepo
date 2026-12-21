@@ -3,6 +3,7 @@ import { signIn, useSession } from "next-auth/react";
 import React, { useEffect, useRef, useState } from "react";
 import { FaRegEye, FaRegEyeSlash } from "react-icons/fa6";
 import { HiCheck } from "react-icons/hi2";
+import { SlGameController } from "react-icons/sl"
 import { useNextThemes } from "@/hooks/use-theme-toggle";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -18,8 +19,8 @@ const Register = () => {
   const [secPassword, setSecpassword] = useState<string>("");
   const [eye, setEye] = useState<boolean>(true);
   const [eyeSec, setEyeSec] = useState<boolean>(true);
-  const [usernameErr, setuserNameRrr] = useState<string>("");
-  const [passErr, setPassRrr] = useState<string>("");
+  const [usernameErr, setuserNameErr] = useState<{error: string, status: boolean}>({ error: "", status: false });
+  const [passErr, setPassErr] = useState<{error: string, status: boolean}>({ error: "", status: false });
   const [error, setErrorMsg] = useState<string>("");
   const [visual, setVisual] = useState<boolean>(false);
   const refBut = useRef<HTMLButtonElement | null>(null);
@@ -41,55 +42,52 @@ const Register = () => {
   }, []);
 
   const strainPass = () => {
-    if (!password) {
-      setPassRrr("Password field cannot be empty!");
+    if (password !== secPassword && password.length >= 8 && secPassword.length > 3) {
+      setPassErr({ error: "Passwords do not match!", status: false });
       return;
     }
-    if (password !== secPassword) {
-      setPassRrr("Passwords do not match!");
+    if (password.length > 3 && password.length < 8) {
+      setPassErr({ error: "Password must be 8 characters", status: false });
       return;
     }
-    if (password.length < 8) {
-      setPassRrr("Password must be 8 characters");
+    
+    if (password.length > 3 && !/^(?=.*[a-z]+)(?=.*[A-Z]+)(?=.*\d{1}).*$/g.test(password)) {
+      setPassErr({ error: "Password must have at least one uppercase, one lowercase and one digit or number", status: false });
       return;
     }
-
-    if (!/^(?=.*[a-z]+)(?=.*[A-Z]+)(?=.*\d{1}).*$/g.test(password)) {
-      setPassRrr(
-        "Password must have at least one uppercase, one lowercase and one digit or number",
-      );
-      return;
-    }
-
-    return true;
+  
+    setPassErr({ ...passErr, status: true });
   };
 
   const strainName = () => {
-    if (!username) {
-      setuserNameRrr("Username field cannot be empty!");
-      return;
-    }
 
-    if (username.length < 2) {
-      setuserNameRrr("Username must be more than one character");
+    if (username.length >= 2 && username.length < 3) {
+      setuserNameErr({ error: "Username must be more than two character", status: false});
       return;
     }
     if (!/^(?!-)[a-zA-Z0-9]*-*_*[a-zA-Z0-9]*(?<!-)$/g.test(username)) {
-      setuserNameRrr(
-        "Username may only contain alphanumeric characters or single hyphen, and cannot begin or end with a hyphen",
+      setuserNameErr(
+        { error: "Username may only contain alphanumeric characters or single hyphen, and cannot begin or end with a hyphen", status: false },
       );
       return;
     }
-    return true;
+   
+    setuserNameErr({ ...usernameErr, status: true})
   };
 
   useEffect(() => {
-    const clearError = () => {
-      if (username.length > 1 && username.length < 3) setuserNameRrr("");
-      if (password.length > 1 && password.length < 3) setPassRrr("");
+    const liveChecking = () => {
+      strainName();
     };
-    clearError();
-  }, [username, password]);
+    liveChecking();
+  }, [username]);
+
+  useEffect(() => {
+    const liveChecking = () => {
+      strainPass();
+    };
+    liveChecking();
+  }, [password, secPassword]);
 
   useEffect(() => {
     const closeOnOutsidePoint = (e: PointerEvent) => {
@@ -108,7 +106,7 @@ const Register = () => {
 
   const handleSubmit = async (e: React.SubmitEvent) => {
     e.preventDefault();
-    if (strainPass() && strainName()) {
+    if (usernameErr.status && passErr.status) {
       const res = await signIn("regcred", {
         email,
         password,
@@ -121,7 +119,7 @@ const Register = () => {
         setErrorMsg("Username or Email is already in use!");
       } else if (res?.ok) {
         show(`Hello ${username}`, "success");
-        router.push("/");
+        router.replace("/");
       }
     }
   };
@@ -130,6 +128,10 @@ const Register = () => {
 
   return (
     <div className="flex flex-col min-h-full w-auto items-center mt-10 mb-8">
+      <div className="flex items-start gap-5 max-sm:min-h-10 min-h-15">
+        <span className="max-sm:text-2xl text-3xl font-fr-trad text-transparent bg-clip-text bg-origin-content bg-linear-to-r from-red-600 to-blue-600 via-green-500">Keakstein</span>
+        <SlGameController size={30} className="text-blue-700"/>
+      </div>
       <div className="self-center text-red-500 text-sm">{error}</div>
       <form
         className="flex flex-col space-y-3 max-sm:w-auto max-md:w-[80%] w-1/2 max-sm:p-4"
@@ -163,9 +165,9 @@ const Register = () => {
             and cannot begin or end with a hyphen.
           </div>
           <div
-            className={`${usernameErr ? "animate-in slide-in-from-top-70" : "animate-out slide-out-to-top-20"} h-fit mt-2 transition-all duration-200 text-[12px] text-red-700 font-mont`}
+            className={`${usernameErr.error && !usernameErr.status ? "translate-y-0 opacity-100" : "-translate-y-5 opacity-0"} max-sm:h-11 h-7 mt-2 transition-all duration-200 text-[12px] text-red-700 font-mont`}
           >
-            {usernameErr}
+            {usernameErr.error}
           </div>
         </div>
         <div className="flex flex-col">
@@ -212,7 +214,7 @@ const Register = () => {
               </svg>
             </div>
             <div
-              className={`absolute h-fit w-full rounded-b-2xl origin-top ${dynamicBg} py-2 top-10 left-0 transition-all duration-300 ${visual ? "opacity-100 pointer-events-auto scale-y-100" : "scale-y-0 scale-x-100 pointer-events-none opacity-0"}`}
+              className={`absolute z-10 h-fit w-full rounded-b-2xl origin-top ${dynamicBg} py-2 top-10 left-0 transition-all duration-300 ${visual ? "opacity-100 pointer-events-auto scale-y-100" : "scale-y-0 scale-x-100 pointer-events-none opacity-0"}`}
             >
               <div className="flex flex-col h-full w-full">
                 <div
@@ -274,9 +276,9 @@ const Register = () => {
             lowercase letter and a number.
           </div>
           <div
-            className={`${passErr ? "animate-in slide-in-from-top-70 opacity-100" : "animate-out slide-out-to-top-70"} h-5 mt-2 transition-all duration-200 text-[12px] text-red-700 font-mont`}
+            className={`${passErr.error && !passErr.status ? "translate-y-0 opacity-100" : "-translate-y-5 opacity-0"} transition-all duration-200 h-5 mt-2 text-[12px] text-red-700 font-mont`}
           >
-            {passErr}
+            {passErr.error}
           </div>
         </div>
         <div className="flex flex-col group">

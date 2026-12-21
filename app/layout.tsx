@@ -7,6 +7,7 @@ import {
   Schibsted_Grotesk,
   Montserrat,
   Playfair_Display,
+  Playwrite_FR_Trad,
   Cause,
   Roboto_Condensed,
   Supermercado_One,
@@ -33,6 +34,12 @@ const roboto_condensed = Roboto_Condensed({
 const cause = Cause({
   variable: "--font-cause",
   subsets: ["latin"],
+  display: "swap",
+});
+
+const playwrite_Fr_Trad = Playwrite_FR_Trad({
+  variable: "--font-playwrite-fr-trad",
+  weight: ["400"],
   display: "swap",
 });
 
@@ -125,7 +132,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${supermercado_one.variable} ${roboto_condensed.variable} ${cause.variable} ${geistMono.variable} ${playfair_display.variable} ${montserrat.variable}  ${inter.variable} ${schibsted_grotesk.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${playwrite_Fr_Trad.variable} ${supermercado_one.variable} ${roboto_condensed.variable} ${cause.variable} ${geistMono.variable} ${playfair_display.variable} ${montserrat.variable}  ${inter.variable} ${schibsted_grotesk.variable} h-full antialiased`}
     >
       <body className="min-h-screen flex flex-col">
         <Provider attribute="class" defaultTheme="system" enableSystem>

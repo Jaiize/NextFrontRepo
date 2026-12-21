@@ -153,7 +153,7 @@ const Card = ({
             >
               Rating
             </span>
-            <span className="flex items-center cursor-default text-xs text-white-600">
+            <span className="flex items-center cursor-default text-xs">
               <FaStar size={12} className="text-yellow-300 mx-1 mb-0.5" />
               {rating}
             </span>

@@ -4,7 +4,8 @@
 @tailwind components;
 @tailwind utilities;
 
-@custom-variant dark (&:where(.dark, .dark *));
+/* Works fine */
+@custom-variant dark (&:where(.dark, .dark *)); 
 
 @layer utilities {
   .pretty-focus:focus-visible {
@@ -61,6 +62,7 @@ input[type="search"]::-ms-check {
   --font-grotesk: var(--font-schibsted-grotesk);
   --font-mont: var(--font-montserrat);
   --font-play: var(--font-playfair-display);
+  --font-fr-trad: var(--font-playwrite-fr-trad);
   --font-cause: var(--font-cause);
   --font-rob: var(--font-roboto-condensed);
   --font-super: var(--font-supermercado-one);

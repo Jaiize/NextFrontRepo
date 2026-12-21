@@ -273,7 +273,7 @@ const LandingPage = () => {
           />
         </svg>
         <div
-          className={`${sideNav ? "translate-x-0 opacity-100" : "-translate-x-20 opacity-0 top-0 pointer-events-none absolute z-0"} transition-all duration-300`}
+          className={`${sideNav ? "translate-x-0 opacity-100" : "-translate-x-25 opacity-0 top-0 pointer-events-none absolute z-0"} transition-all duration-300`}
         >
           <SideNav
             setGenre={setGenre}

@@ -62,7 +62,7 @@ export const authOptions: AuthOptions = {
       },
       async authorize(credentials, req) {
 
-        if (!credentials) return null;
+        if (!credentials ) return null;
 
         const user = await db.orm.public.User.where((u) =>
           or(u.email.eq(credentials.email), u.username.eq(credentials.username)),

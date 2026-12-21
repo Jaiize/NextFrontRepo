@@ -606,7 +606,7 @@ const GameDetail = ({ params }: { params: Promise<{ id: string }> }) => {
       {/* Stats  */}
       <div className="w-auto flex flex-row max-sm:flex-col gap-4 h-auto my-7 mx-3">
         <div
-          className={`w-1/2 flex flex-col space-y-7 h-auto max-sm:w-full max-sm:space-y-5 ${first_stats ? `${dynamicBg}` : "bg-none"} rounded-xl p-4`}
+          className={`w-1/2 flex flex-col space-y-7 h-fit max-sm:w-full max-sm:space-y-5 ${first_stats ? `${dynamicBg}` : "bg-none"} rounded-xl p-4`}
         >
           {background_image && (
             <div className="flex flex-row justify-between items-center">

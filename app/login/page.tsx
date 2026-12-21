@@ -1,20 +1,19 @@
 "use client";
-import { signIn, useSession, } from "next-auth/react";
+import { signIn, useSession } from "next-auth/react";
 import React, { useEffect, useState } from "react";
 import { FaRegEye, FaRegEyeSlash } from "react-icons/fa6";
 import { useNextThemes } from "@/hooks/use-theme-toggle";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { appToaster } from "@/components/apptoaster";
+import { SlGameController } from "react-icons/sl";
 
 const Login = () => {
-  
   const [email, setEmail] = useState<string>("");
   const [password, setPassword] = useState<string>("");
   const [eye, setEye] = useState<boolean>(true);
   const [errorMessage, setErrorMsg] = useState<string>("");
 
-  
   const { theme } = useNextThemes();
   const { data } = useSession();
   const user = data?.user;
@@ -23,13 +22,12 @@ const Login = () => {
 
   useEffect(() => {
     const pushFront = () => {
-      if(user){
-        router.push("/account")
+      if (user) {
+        router.push("/account");
       }
-    }
+    };
     pushFront();
-  }, [])
-
+  }, []);
 
   const handleSubmit = async (e: React.SubmitEvent) => {
     e.preventDefault();
@@ -44,7 +42,7 @@ const Login = () => {
       setErrorMsg("Email or Password is incorrect!");
     } else {
       show(`Welcome back ${email}`, "success");
-      router.push("/");
+      router.replace("/");
     }
   };
 
@@ -52,6 +50,12 @@ const Login = () => {
 
   return (
     <div className="flex flex-col min-h-screen w-auto items-center mt-10 max-sm:mx-2">
+      <div className="flex items-start gap-5 max-sm:min-h-15 min-h-20">
+        <span className="max-sm:text-2xl text-3xl font-fr-trad text-transparent bg-clip-text bg-origin-content bg-linear-to-r from-red-600 to-blue-600 via-green-500">
+          Keakstein
+        </span>
+        <SlGameController size={30} className="text-blue-700" />
+      </div>
       <form
         className="flex flex-col space-y-2 max-sm:w-full max-lg:p-4 max-lg:border max-lg:border-zinc-500 max-lg:rounded-2xl max-lg:w-[80%] lg:w-1/2 xl:w-1/3"
         onSubmit={handleSubmit}
@@ -98,7 +102,7 @@ const Login = () => {
             Sign in
           </button>
         </div>
-        <div className="flex flex-row items-center justify-center sm:justify-start gap-3 w-full h-10">
+        <div className="flex flex-row items-center justify-center sm:justify-start gap-3 max-sm:gap-1 w-full h-10">
           <span className="font-mont text-[15px]">
             {"Don't have an account?"}
           </span>

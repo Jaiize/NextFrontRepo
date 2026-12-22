@@ -205,7 +205,7 @@ const Card = ({
                           stores.some((p) =>
                             p.store.slug.includes("google-play"),
                           ) && (
-                            <BiLogoPlayStore aria-label="Available on Google Play store" className={`text-white-500 ${!sideNav && stores.length > 7 ? 'lg:ml-1 ml-1.5' : 'ml-1.5'} text-lg`} />
+                            <BiLogoPlayStore aria-label="Available on Google-Play store" className={`text-white-500 ${!sideNav && stores.length > 7 ? 'lg:ml-1 ml-1.5' : 'ml-1.5'} text-lg`} />
                           )}
                         {stores &&
                           stores.some((p) =>

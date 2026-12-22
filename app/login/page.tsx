@@ -50,7 +50,7 @@ const Login = () => {
 
   return (
     <div className="flex flex-col min-h-screen w-auto items-center mt-10 max-sm:mx-2">
-      <div className="flex items-start gap-5 max-sm:min-h-15 min-h-20">
+      <div className="flex items-start gap-2 h-fit mb-7">
         <span className="max-sm:text-2xl text-3xl font-fr-trad text-transparent bg-clip-text bg-origin-content bg-linear-to-r from-red-600 to-blue-600 via-green-500">
           Keakstein
         </span>

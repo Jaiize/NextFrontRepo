@@ -128,9 +128,9 @@ const Register = () => {
 
   return (
     <div className="flex flex-col min-h-full w-auto items-center mt-10 mb-8">
-      <div className="flex items-start gap-2 h-fit mb-7">
-        <span className="max-sm:text-2xl text-3xl font-fr-trad text-transparent bg-clip-text bg-origin-content bg-linear-to-r from-red-600 to-blue-600 via-green-500">Keakstein</span>
-        <SlGameController size={30} className="text-blue-700"/>
+      <div className="flex items-start gap-2 h-fit mb-7 select-none">
+        <span className="max-sm:text-2xl text-3xl font-fr-trad text-transparent bg-clip-text bg-linear-to-r from-red-600 to-blue-600 via-green-500 pt-3">Keakstein</span>
+        <SlGameController size={30} className="text-blue-700 pt-3 h-fit"/>
       </div>
       <div className="self-center text-red-500 text-sm">{error}</div>
       <form

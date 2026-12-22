@@ -22,12 +22,13 @@ import {
 } from "react-icons/fa6";
 import {
   SiEpicgames,
+  SiGogdotcom,
   SiPlaystation2,
   SiPlaystation3,
   SiPlaystation4,
   SiPlaystation5,
 } from "react-icons/si";
-import { IoTriangleOutline } from "react-icons/io5";
+import { IoLogoAppleAppstore, IoTriangleOutline } from "react-icons/io5";
 import { FaRegCircle, FaRegSquare } from "react-icons/fa";
 import { RxCross1 } from "react-icons/rx";
 import { PiDesktopTowerThin, PiDesktopThin } from "react-icons/pi";
@@ -41,6 +42,7 @@ import { FcLinux } from "react-icons/fc"; // New Linux
 import { VscDiffAdded } from "react-icons/vsc";
 import { MdTipsAndUpdates } from "react-icons/md";
 import { CgController } from "react-icons/cg";
+import { BiLogoPlayStore } from "react-icons/bi";
 
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
 
@@ -964,6 +966,73 @@ const GameDetail = ({ params }: { params: Promise<{ id: string }> }) => {
                       <SiEpicgames
                         aria-label="Epic-Games Icon"
                         className="text-gray-500 text-5xl max-sm:text-4xl"
+                      />
+                    </div>
+                  </Link>
+               )}
+              {stores &&
+                stores.some((p) => p.store.slug.includes("gog")) && (
+                  <Link
+                    href={`https://www.gog.com/en/games?query=${name.replace(/\s+/g, "%20")}`}
+                    target="_blank"
+                    aria-label="Gogdotcom store link"
+                  >
+                    <div
+                      className={`${dynamicBg} cursor-pointer rounded-2xl w-auto px-4 h-18 transition-shadow duration-300 active:shadow-none shadow-md hover:shadow-gray-600 flex flex-row gap-4 items-center justify-between max-sm:h-13 max-sm:px-2.5`}
+                    >
+                      <span
+                        aria-label="Available on Gogdotcom"
+                        className="text-lg font-extrabold max-sm:text-sm"
+                      >
+                        Gog
+                      </span>
+                      <SiGogdotcom
+                        aria-label="Gogdotcom Icon"
+                        className="text-gray-100 text-5xl max-sm:text-4xl"
+                      />
+                    </div>
+                  </Link>
+                )}
+              {stores &&
+                stores.some((p) => p.store.slug.includes("apple-appstore")) && (
+                  <Link
+                    href={`https://www.apple.com/us/search/${name.replace(/\s+/g, "-").replace(/[:]/g, "%3A")}?src=globalnav`}
+                    target="_blank"
+                    aria-label="App-Store link"
+                  >
+                    <div
+                      className={`${dynamicBg} cursor-pointer rounded-2xl w-auto px-4 h-18 transition-shadow duration-300 active:shadow-none shadow-md hover:shadow-gray-600 flex flex-row gap-4 items-center justify-between max-sm:h-13 max-sm:px-2.5`}
+                    >
+                      <span
+                        aria-label="Available on App Store"
+                        className="text-lg font-extrabold max-sm:text-sm"
+                      >
+                        AppleStore
+                      </span>
+                      <IoLogoAppleAppstore aria-label="Available on App Store"
+                        className="text-gray-100 text-5xl max-sm:text-4xl"
+                      />
+                    </div>
+                  </Link>
+                )}
+              {stores &&
+                stores.some((p) => p.store.slug.includes("google-play")) && (
+                  <Link
+                    href={`https://play.google.com/store/search?q=${name.replace(/\s+/g, "%20").replace(/[:]/g, "%3A")}&c=apps`}
+                    target="_blank"
+                    aria-label="Google-Play store link"
+                  >
+                    <div
+                      className={`${dynamicBg} cursor-pointer rounded-2xl w-auto px-4 h-18 transition-shadow duration-300 active:shadow-none shadow-md hover:shadow-gray-600 flex flex-row gap-4 items-center justify-between max-sm:h-13 max-sm:px-2.5`}
+                    >
+                      <span
+                        aria-label="Available on Google-Play store"
+                        className="text-lg font-extrabold max-sm:text-sm"
+                      >
+                        Gog
+                      </span>
+                      <BiLogoPlayStore aria-label="Available on Google-Play store"
+                        className="text-gray-100 text-5xl max-sm:text-4xl"
                       />
                     </div>
                   </Link>

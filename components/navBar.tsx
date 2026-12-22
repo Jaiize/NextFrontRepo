@@ -35,7 +35,7 @@ const NavBar = () => {
         href="/"
         className="border-2 border-transparent focus-visible:outline-0 focus-visible:border-2 focus-visible:border-blue-500 focus-visible:rounded-xl"
       >
-        <div className="flex flex-row gap-2 cursor-pointer items-center w-fit p-1">
+        <div className="flex flex-row gap-2 max-sm:gap-1 cursor-pointer items-center w-fit p-1">
           <IoHome className="text-xl" />
           <div className="flex items-center justify-between gap-1">
             <span className="font-fr-trad">

@@ -51,10 +51,10 @@ const Login = () => {
   return (
     <div className="flex flex-col min-h-screen w-auto items-center mt-10 max-sm:mx-2">
       <div className="flex items-start gap-2 h-fit mb-7">
-        <span className="max-sm:text-2xl text-3xl font-fr-trad text-transparent bg-clip-text bg-origin-content bg-linear-to-r from-red-600 to-blue-600 via-green-500">
+        <span className="max-sm:text-2xl text-3xl font-fr-trad text-transparent bg-clip-text bg-origin-content bg-linear-to-r from-red-600 to-blue-600 via-green-500 pt-3 select-none">
           Keakstein
         </span>
-        <SlGameController size={30} className="text-blue-700" />
+        <SlGameController size={30} className="text-blue-700 pt-3 h-fit" />
       </div>
       <form
         className="flex flex-col space-y-2 max-sm:w-full max-lg:p-4 max-lg:border max-lg:border-zinc-500 max-lg:rounded-2xl max-lg:w-[80%] lg:w-1/2 xl:w-1/3"
@@ -98,7 +98,7 @@ const Login = () => {
           {errorMessage}
         </div>
         <div className="self-center w-[70%] mb-4 mt-2 h-10 rounded-xl bg-green-600 cursor-pointer">
-          <button className="w-full self-center h-full" type="submit">
+          <button className="w-full self-center pretty-focus h-full" type="submit">
             Sign in
           </button>
         </div>
@@ -108,7 +108,7 @@ const Login = () => {
           </span>
           <Link
             href={"/signup"}
-            className="font-rob text-[19px] text-blue-800 cursor-pointer"
+            className="font-rob text-[19px] text-blue-800 cursor-pointer pretty-focus"
           >
             Create One
           </Link>

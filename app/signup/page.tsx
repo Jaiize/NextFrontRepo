@@ -43,7 +43,7 @@ const Register = () => {
 
   const strainPass = () => {
     if (password !== secPassword && password.length >= 8 && secPassword.length > 3) {
-      setPassErr({ error: "Passwords do not match!", status: false });
+      setPassErr({ error: "Password do not match!", status: false });
       return;
     }
     if (password.length > 3 && password.length < 8) {
@@ -128,7 +128,7 @@ const Register = () => {
 
   return (
     <div className="flex flex-col min-h-full w-auto items-center mt-10 mb-8">
-      <div className="flex items-start gap-5 max-sm:min-h-10 min-h-15">
+      <div className="flex items-start gap-2 h-fit mb-7">
         <span className="max-sm:text-2xl text-3xl font-fr-trad text-transparent bg-clip-text bg-origin-content bg-linear-to-r from-red-600 to-blue-600 via-green-500">Keakstein</span>
         <SlGameController size={30} className="text-blue-700"/>
       </div>

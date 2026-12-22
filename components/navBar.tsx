@@ -35,13 +35,13 @@ const NavBar = () => {
         href="/"
         className="border-2 border-transparent focus-visible:outline-0 focus-visible:border-2 focus-visible:border-blue-500 focus-visible:rounded-xl"
       >
-        <div className="flex flex-row gap-3 cursor-pointer items-center w-fit p-1">
+        <div className="flex flex-row gap-2 cursor-pointer items-center w-fit p-1">
           <IoHome className="text-xl" />
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center justify-between gap-1">
             <span className="font-fr-trad">
               Keakstein
             </span>
-            <SlGameController size={20} className="dark:text-blue-700" />
+            <SlGameController size={20} />
           </div>
         </div>
       </Link>

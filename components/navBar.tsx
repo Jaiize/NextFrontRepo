@@ -32,10 +32,11 @@ const NavBar = () => {
       className={`${shrink ? "h-10" : "h-13"} transition-all duration-300 ease-in-out w-full flex flex-row items-center justify-between gap-3 px-2 backdrop-blur-sm bg-[#343434]/30 sticky top-0 z-50`}
     >
       <Link
+       draggable={false}
         href="/"
-        className="border-2 border-transparent focus-visible:outline-0 focus-visible:border-2 focus-visible:border-blue-500 focus-visible:rounded-xl"
+        className="border-2 border-transparent focus-visible:outline-0 focus-visible:border-2 focus-visible:border-blue-500 focus-visible:rounded-xl select-none"
       >
-        <div className="flex flex-row gap-2 max-sm:gap-1 cursor-pointer items-center w-fit p-1">
+        <div draggable={false} className="flex flex-row gap-2 max-sm:gap-1 cursor-pointer items-center w-fit p-1">
           <IoHome className="text-xl" />
           <div className="flex items-center justify-between gap-1">
             <span className="font-fr-trad">

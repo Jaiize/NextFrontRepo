@@ -310,9 +310,9 @@ const Register = () => {
             lowercase letter and a number.
           </div>
         </div>
-        <div className="self-center w-[70%] my-4 h-10 rounded-xl bg-green-600">
+        <div className="self-center w-[70%] my-4 h-10 rounded-3xl bg-green-600 hover:shadow-sm dark:hover:shadow-zinc-400 active:shadow-none hover:shadow-black transition-shadow duration-200">
           <button
-            className="w-full self-center h-full cursor-pointer"
+            className="w-full self-center h-full hover:cursor-pointer"
             type="submit"
           >
             Sign me up

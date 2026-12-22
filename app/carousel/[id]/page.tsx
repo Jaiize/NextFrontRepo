@@ -821,7 +821,7 @@ const GameDetail = ({ params }: { params: Promise<{ id: string }> }) => {
         <div
           ref={shotsRefMaster}
           data-observer="unseen"
-          className={`w-auto h-60 max-sm:h-50 mx-3 mb-6 opacity-0 translate-y-15 data-[observer=seen]:opacity-100 data-[observer=seen]:translate-y-0 duration-300`}
+          className={`w-auto h-60 max-sm:h-50 mx-3 mb-6 opacity-0 translate-y-15 data-[observer=seen]:opacity-100 data-[observer=seen]:translate-y-0 duration-300 select-none`}
         >
           <div
             ref={shotRef}

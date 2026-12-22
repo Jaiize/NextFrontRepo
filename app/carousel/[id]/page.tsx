@@ -1007,7 +1007,7 @@ const GameDetail = ({ params }: { params: Promise<{ id: string }> }) => {
                         aria-label="Available on App Store"
                         className="text-lg font-extrabold max-sm:text-sm"
                       >
-                        AppleStore
+                        Apple Store
                       </span>
                       <IoLogoAppleAppstore aria-label="Available on App Store"
                         className="text-gray-100 text-5xl max-sm:text-4xl"
@@ -1029,7 +1029,7 @@ const GameDetail = ({ params }: { params: Promise<{ id: string }> }) => {
                         aria-label="Available on Google-Play store"
                         className="text-lg font-extrabold max-sm:text-sm"
                       >
-                        Gog
+                        Google-Play store
                       </span>
                       <BiLogoPlayStore aria-label="Available on Google-Play store"
                         className="text-gray-100 text-5xl max-sm:text-4xl"

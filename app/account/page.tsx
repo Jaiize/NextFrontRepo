@@ -356,14 +356,14 @@ const Account = () => {
           <button
             onClick={() => setPopDel({ pop: true, opt: "cover" })}
             type="button"
-            className="flex justify-between cursor-pointer items-center gap-2 h-full w-full max-sm:gap-1 pr-1"
+            className="flex justify-between cursor-pointer items-center gap-2 h-full w-full max-sm:gap-1 pr-1 pretty-focus"
           >
             <MdDelete size={24} />
             <span className="text-[11px] font-mont">Cover</span>
           </button>
         </div>
         <div className={`absolute top-1/2 h-full w-full ${coverLoad ? "scale-100 opacity-100 pointer-events-auto" : "scale-0 opacity-0 pointer-events-none"}`}>
-          <Spinner width="10" height="10" border="border-t-blue-500" />
+          <Spinner width="10" height="10" className="border-t-blue-500" />
         </div>
       </div>
       <div className={`relative min-h-screen w-auto rounded-t-3xl -mt-5 ${theme === "light" ? "bg-[#f4f4f4]" : "bg-zinc-900"}`}>
@@ -386,7 +386,7 @@ const Account = () => {
           >
             <button
               type="button"
-              className="flex justify-between cursor-pointer items-center gap-2 h-full w-full max-sm:gap-1 pr-1"
+              className="flex justify-between cursor-pointer items-center gap-2 h-full w-full max-sm:gap-1 pr-1 pretty-focus"
               onClick={() => setPopDel({ pop: true, opt: "avatar" })}
             >
               <MdDelete size={24} />
@@ -394,7 +394,7 @@ const Account = () => {
             </button>
           </div>
           <div className={`absolute top-[40%] max-sm:top-[35%] h-full w-full ${avtLoad ? "scale-100 opacity-100 pointer-events-auto" : "scale-0 opacity-0 pointer-events-none"}`}>
-            <Spinner width="10" height="10" border="border-t-blue-500" />
+            <Spinner width="10" height="10" className="border-t-blue-500" />
           </div>
         </div>
         <div className="ml-5 max-sm:ml-3 flex flex-col mt-4 space-y-1.5">
@@ -411,8 +411,8 @@ const Account = () => {
               })}
             </div>
           </div>
-          <div
-            className={`flex items-center w-fit py-2 px-5 justify-start -ml-1 gap-2 mt-2 cursor-pointer border border-zinc-600 hover:shadow-md hover:shadow-zinc-700 rounded-3xl`}
+          <button
+            className={`flex items-center pretty-focus w-fit py-2 px-5 justify-start -ml-1 gap-2 mt-2 cursor-pointer border border-zinc-600 hover:shadow-md hover:shadow-zinc-700 rounded-3xl`}
             onClick={() => {
               fillUp();
               setDialog(true);
@@ -420,7 +420,7 @@ const Account = () => {
           >
             <CiEdit size={24} />
             <span className="cursor-pointer">Edit profile</span>
-          </div>
+          </button>
         </div>
       </div>
       {/* Profile-editing dialog */}
@@ -450,7 +450,7 @@ const Account = () => {
                 className={`text-[17px] font-rob h-full flex-1 outline-none`}
               />
               {loading ? (
-                <Spinner width="5" height="5" border={`${theme === "dark" ? "border-t-zinc-50" : "border-t-blue-500"}`} />
+                <Spinner width="5" height="5" className={`${theme === "dark" ? "border-t-zinc-50" : "border-t-blue-500"}`} />
               ) : check.success ? (
                 <HiCheck className="text-green-500" size={24} />
               ) : (
@@ -572,12 +572,12 @@ const Account = () => {
             </div>
           )}
           <div className="flex justify-end gap-10 max-sm:gap-7 max-sm:mx-2 h-10 mx-5 mt-5">
-            <button type="submit" className="cursor-pointer font-rob">
+            <button type="submit" className="cursor-pointer font-rob pretty-focus">
               Update
             </button>
             <button
               type="button"
-              className="cursor-pointer font-rob"
+              className="cursor-pointer font-rob pretty-focus"
               onClick={() => setDialog(false)}
             >
               Close
@@ -593,18 +593,18 @@ const Account = () => {
         <div className="flex flex-col gap-10 items-start justify-center">
           <span className="font-mont text-sm">{dialogInfo}</span>
           <div className="flex w-full h-fit justify-end items-center gap-7 pr-2">
-            <span
-              className="font-mont text-sm cursor-pointer"
+            <button
+              className="pretty-focus font-mont text-sm cursor-pointer"
               onClick={deleteController}
             >
               Delete
-            </span>
-            <span
-              className="font-mont text-sm cursor-pointer"
+            </button>
+            <button
+              className="pretty-focus font-mont text-sm cursor-pointer"
               onClick={() => setPopDel({ pop: false })}
             >
               Close
-            </span>
+            </button>
           </div>
         </div>
       </div>

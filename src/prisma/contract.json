@@ -248,6 +248,13 @@
                   "codecId": "pg/text@1",
                   "kind": "scalar"
                 }
+              },
+              "version": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
               }
             },
             "relations": {
@@ -307,6 +314,9 @@
                 },
                 "username": {
                   "column": "username"
+                },
+                "version": {
+                  "column": "version"
                 }
               },
               "namespaceId": "public",
@@ -478,6 +488,10 @@
                 "isAdmin": {
                   "codecId": "pg/bool@1",
                   "dataType": "pg/bool",
+                  "default": {
+                    "kind": "literal",
+                    "value": false
+                  },
                   "nullable": false
                 },
                 "name": {
@@ -501,6 +515,15 @@
                 "username": {
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
+                  "nullable": false
+                },
+                "version": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "default": {
+                    "kind": "literal",
+                    "value": 1
+                  },
                   "nullable": false
                 }
               },
@@ -541,7 +564,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "e54d38cd28918c05bd5b3cb1a23a1405e1e2c5677d15a015f45a4a8ed70332a5"
+    "storageHash": "abb5565fddc69946a7f6125e34c4746fb9a04c3914ac782dcf5c00f23c1a62a0"
   },
   "execution": {
     "executionHash": "c478b201602051bfaeddbe71eb44664a34764bf959a3d00c206e7dcf71393533",

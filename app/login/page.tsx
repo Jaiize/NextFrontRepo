@@ -97,8 +97,8 @@ const Login = () => {
         >
           {errorMessage}
         </div>
-        <div className="self-center w-[70%] mb-4 mt-2 h-10 rounded-xl bg-green-600 cursor-pointer">
-          <button className="w-full self-center pretty-focus h-full" type="submit">
+        <div className="self-center w-[70%] mb-4 mt-2 h-10 rounded-3xl bg-green-600 cursor-pointer hover:shadow-sm dark:hover:shadow-zinc-400 active:shadow-none hover:shadow-black transition-shadow duration-200">
+          <button className="w-full self-center pretty-focus h-full hover:cursor-pointer" type="submit">
             Sign in
           </button>
         </div>

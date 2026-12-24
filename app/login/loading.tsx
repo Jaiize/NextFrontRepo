@@ -16,7 +16,9 @@ const Loading = () => {
           <Skeleton className="h-10 w-full rounded-lg" />
         </div>
         <Skeleton className="self-center w-[70%] mb-4 mt-2 h-10 rounded-3xl" />
-        <Skeleton className="flex flex-row items-center justify-center sm:justify-start gap-3 max-sm:gap-1 w-1/2 h-5 rounded-lg" />
+        <div className="flex flex-row items-center justify-center sm:justify-start">
+          <Skeleton className="w-1/2 h-5 rounded-lg" />
+        </div>
       </div>
     </section>
   );

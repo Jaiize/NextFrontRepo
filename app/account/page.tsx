@@ -17,7 +17,8 @@ import Spinner from "@/components/spinner";
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
 
 const Account = () => {
-  const { data, update } = useSession();
+  const { data, update, status } = useSession();
+
 
   const user = data?.user;
   const [name, setName] = useState<string>("");
@@ -45,20 +46,38 @@ const Account = () => {
   const [coverDelBtn, setCovDelBtn] = useState(false);
   const [coverLoad, setCovLoad] = useState(false);
   const [avtLoad, setAvtLoad] = useState(false);
+
+  const [avtErr, seAvtErr] = useState<{ error: string; status: boolean }>(
+    {},
+  );
+
+  const [coverErr, setCoverErr] = useState<{ error: string; status: boolean }>(
+    {},
+  );
+
   const { show } = appToaster();
 
   const { theme } = useNextThemes();
+
+  useEffect(() => {
+    const pushFront = () => {
+      if (status === "unauthenticated" && !user && typeof document !== "undefined") {
+        window.location.href = "/login";
+      }
+    };
+    pushFront();
+  });
 
   const handleSubmit = async (s: React.SubmitEvent<HTMLFormElement>) => {
     s.preventDefault();
 
     if (username !== user?.username && !check.success) return;
+    if ((avtErr.error && !avtErr.status) || (coverErr.error && !coverErr.status)) return;
 
     try {
       setDialog(false);
 
       if (user && (photo.name || coverImage.name)) {
-
         if (coverImage.name) setCovLoad(true);
         if (photo.name) setAvtLoad(true);
 
@@ -76,22 +95,26 @@ const Account = () => {
 
         update({ ...updated });
 
+        let id: string = "";
+
         if (coverImage.name) setCovLoad(false);
         if (photo.name) setAvtLoad(false);
 
-        if(res.ok){
-          if((formData.get("avatar") as File).name && (formData.get("cover") as File).name){
-            show("Avatar and Cover Uploaded", "success")
-            return
+        if (res.ok) {
+          if (
+            (formData.get("avatar") as File).name &&
+            (formData.get("cover") as File).name
+          ) {
+            show("Avatar and Cover Uploaded", "success");
+            return;
           }
-  
-          if((formData.get("cover") as File).name) show("Cover uploaded", "success")
-  
-          if((formData.get("avatar") as File).name) show("Avatar uploaded", "success")
 
+          if ((formData.get("cover") as File).name)
+            id = show("Cover uploaded", "success");
+
+          if ((formData.get("avatar") as File).name)
+            show("Avatar uploaded", "success", id);
         }
-
-      
       } else {
         const res = await fetch(`${BASE_URL}/api/update/`, {
           method: "POST",
@@ -101,7 +124,7 @@ const Account = () => {
         const updated = await res.json();
         update({ ...updated });
 
-        if(res.ok) show("Profile updated", "success")
+        if (res.ok) show("Profile updated", "success");
       }
     } catch (error) {
       console.log("Error updating personal information", error);
@@ -131,7 +154,7 @@ const Account = () => {
     try {
       setCovLoad(true);
       setPopDel({ pop: false });
-      
+
       const res = await fetch(
         `${BASE_URL}/api/image/delete/cover/${user?.id}`,
         {
@@ -139,10 +162,10 @@ const Account = () => {
         },
       );
       const updated = await res.json();
-      
+
       update({ ...updated });
 
-      if(res.ok) show("Cover image deleted", "success")
+      if (res.ok) show("Cover image deleted", "success");
 
       setCovLoad(false);
     } catch (error) {
@@ -153,9 +176,9 @@ const Account = () => {
   const deleteAvatar = async () => {
     try {
       setAvtLoad(true);
-      
+
       setPopDel({ pop: false });
-      
+
       const res = await fetch(
         `${BASE_URL}/api/image/delete/avatar/${user?.id}`,
         {
@@ -163,10 +186,10 @@ const Account = () => {
         },
       );
       const updated = await res.json();
-      
+
       update({ ...updated });
 
-      if(res.ok) show("Avatar image deleted", "success")
+      if (res.ok) show("Avatar image deleted", "success");
 
       setAvtLoad(false);
     } catch (error) {
@@ -266,9 +289,9 @@ const Account = () => {
         const res = await fetch(
           `${BASE_URL}/api/update/username/${user?.id}?${params}`,
         );
-        const output = await res.json();
+        const { message, success } = await res.json();
 
-        setCheck({ message: output.message, success: output.success });
+        setCheck({ message, success });
 
         setLoading(false);
       } catch (error) {
@@ -285,15 +308,30 @@ const Account = () => {
       return;
     } else if (int === "change") {
       if (el && el.files) {
-        const kilo = (el.files[0].size / 1024).toFixed(0) + "KB";
-        const mega = (el.files[0].size / 1024 / 1024).toFixed(2) + "MB";
+        const file = el.files[0];
+        const [type, extension] = file.type.split("/")
 
-        const size = el.files[0].size / 1024 <= 999 ? kilo : mega;
+        const kilo = (file.size / 1024).toFixed(0) + "KB";
+        const mega = (file.size / 1024 / 1024).toFixed(2) + "MB";
+
+        const size = file.size / 1024 <= 999 ? kilo : mega;
 
         setCover({
-          name: el.files[0].name,
+          name: file.name,
           size,
         });
+
+        if(type !== "image" || !extension){
+          setCoverErr({ error: "Cover can only be an image file", status: false });
+          return
+        }
+
+        if (parseInt(mega) >= 10) {
+          setCoverErr({ error: "Cover image size too large", status: false });
+          return;
+        }
+
+        setCoverErr({ error: "", status: true });
       }
     }
   };
@@ -305,18 +343,34 @@ const Account = () => {
       return;
     } else if (int === "change") {
       if (el && el.files) {
-        const kilo = (el.files[0].size / 1024).toFixed(0) + "KB";
-        const mega = (el.files[0].size / 1024 / 1024).toFixed(2) + "MB";
+        const file = el.files[0];
+        const [type, extension] = file.type.split("/")
 
-        const size = el.files[0].size / 1024 <= 999 ? kilo : mega;
+        const kilo = (file.size / 1024).toFixed(0) + "KB";
+        const mega = (file.size / 1024 / 1024).toFixed(2) + "MB";
+
+        const size = file.size / 1024 <= 999 ? kilo : mega;
 
         setPhoto({
-          name: el.files[0].name,
+          name: file.name,
           size,
         });
+
+        if(type !== "image" || !extension){
+          seAvtErr({ error: "Accepts only image file for avatar", status: false });
+          return
+        }
+
+        if (parseInt(mega) >= 10) {
+          seAvtErr({ error: "Avatar image size too large", status: false });
+          return;
+        }
+        
+        seAvtErr({ error: "", status: true });
       }
     }
   };
+
 
   useEffect(() => {
     if (typeof document !== "undefined" && dialog) {
@@ -362,11 +416,15 @@ const Account = () => {
             <span className="text-[11px] font-mont">Cover</span>
           </button>
         </div>
-        <div className={`absolute top-1/2 h-full w-full ${coverLoad ? "scale-100 opacity-100 pointer-events-auto" : "scale-0 opacity-0 pointer-events-none"}`}>
+        <div
+          className={`absolute top-1/2 h-full w-full ${coverLoad ? "scale-100 opacity-100 pointer-events-auto" : "scale-0 opacity-0 pointer-events-none"}`}
+        >
           <Spinner width="10" height="10" className="border-t-blue-500" />
         </div>
       </div>
-      <div className={`relative min-h-screen w-auto rounded-t-3xl -mt-5 ${theme === "light" ? "bg-[#f4f4f4]" : "bg-zinc-900"}`}>
+      <div
+        className={`relative min-h-screen w-auto rounded-t-3xl -mt-5 ${theme === "light" ? "bg-[#f4f4f4]" : "bg-zinc-900"}`}
+      >
         <div
           ref={refAvaDelBtn}
           className={`h-fit w-fit ml-10 max-sm:ml-6 -mt-20 max-sm:-mt-10 relative ${user && user.image ? "hover:cursor-pointer" : "cursor-auto"}`}
@@ -393,7 +451,9 @@ const Account = () => {
               <span className="text-[11px] font-mont">Photo</span>
             </button>
           </div>
-          <div className={`absolute top-[40%] max-sm:top-[35%] h-full w-full ${avtLoad ? "scale-100 opacity-100 pointer-events-auto" : "scale-0 opacity-0 pointer-events-none"}`}>
+          <div
+            className={`absolute top-[40%] max-sm:top-[35%] h-full w-full ${avtLoad ? "scale-100 opacity-100 pointer-events-auto" : "scale-0 opacity-0 pointer-events-none"}`}
+          >
             <Spinner width="10" height="10" className="border-t-blue-500" />
           </div>
         </div>
@@ -450,7 +510,11 @@ const Account = () => {
                 className={`text-[17px] font-rob h-full flex-1 outline-none`}
               />
               {loading ? (
-                <Spinner width="5" height="5" className={`${theme === "dark" ? "border-t-zinc-50" : "border-t-blue-500"}`} />
+                <Spinner
+                  width="5"
+                  height="5"
+                  className={`${theme === "dark" ? "border-t-zinc-50" : "border-t-blue-500"}`}
+                />
               ) : check.success ? (
                 <HiCheck className="text-green-500" size={24} />
               ) : (
@@ -463,7 +527,7 @@ const Account = () => {
               {check.message}
             </span>
           </div>
-          <div className="flex flex-col my-2">
+          <div className="flex flex-col my-2 mb-5">
             <label className="text-sm my-2 font-grotesk">Gender</label>
             <button
               ref={refGenBtn}
@@ -531,12 +595,25 @@ const Account = () => {
               </div>
             </button>
           </div>
+          {avtErr.error && (
+            <div className="block font-mont text-red-600 text-sm h-10 w-fit">
+              {avtErr.error}
+            </div>
+          )}
+          {coverErr.error && (
+            <div className="block font-mont text-red-600 text-sm h-10 w-fit">
+              {coverErr.error}
+            </div>
+          )}
           <div
-            className="flex items-center gap-2 cursor-pointer mt-5 h-fit w-fit border p-2 rounded-xl transition-shadow duration-200 hover:shadow-md hover:shadow-blue-700 active:shadow-none"
+            className="flex items-center gap-2 cursor-pointer h-fit w-fit border p-2 rounded-xl transition-shadow duration-200 hover:shadow-md hover:shadow-blue-700 active:shadow-none"
             onClick={() => profilePhoto("click")}
           >
             <GrCloudUpload size={40} className="text-blue-300" />
-            <span className="font-grotesk">Upload a profile picture</span>
+            <div className="flex flex-col">
+              <span className="font-grotesk">Upload a profile picture</span>
+              <span className="font-mont text-[10px]">Less than 10MB</span>
+            </div>
             <input
               ref={profRef}
               type="file"
@@ -556,7 +633,10 @@ const Account = () => {
             onClick={() => profileCover("click")}
           >
             <GrCloudUpload size={40} className="text-blue-300" />
-            <span className="font-grotesk">Upload a cover image</span>
+            <div className="flex flex-col">
+              <span className="font-grotesk">Upload a cover image</span>
+              <span className="font-mont text-[10px]">Less than 10MB</span>
+            </div>
             <input
               ref={covRef}
               type="file"
@@ -572,7 +652,10 @@ const Account = () => {
             </div>
           )}
           <div className="flex justify-end gap-10 max-sm:gap-7 max-sm:mx-2 h-10 mx-5 mt-5">
-            <button type="submit" className="cursor-pointer font-rob pretty-focus">
+            <button
+              type="submit"
+              className="cursor-pointer font-rob pretty-focus"
+            >
               Update
             </button>
             <button

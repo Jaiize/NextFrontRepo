@@ -244,7 +244,7 @@ const LandingPage = () => {
     }
   };
   return (
-    <section className={`${sideNav ? "md:flex sm:" : ""}`}>
+    <section className={`${sideNav ? "md:flex sm:" : ""} min-h-screen`}>
       {/* Wrapper for Sidenav and svg */}
       <aside
         ref={ref}

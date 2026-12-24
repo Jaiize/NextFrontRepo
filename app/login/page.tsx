@@ -32,6 +32,11 @@ const Login = () => {
   const handleSubmit = async (e: React.SubmitEvent) => {
     e.preventDefault();
 
+    if(!email || !password){
+      setErrorMsg("Email or Password field cannot be empty!")
+      return;
+    }
+
     const res = await signIn("credentials", {
       email,
       password,

@@ -50,12 +50,12 @@ const Register = () => {
       setPassErr({ error: "Password must be 8 characters", status: false });
       return;
     }
-    
+
     if (password.length > 3 && !/^(?=.*[a-z]+)(?=.*[A-Z]+)(?=.*\d{1}).*$/g.test(password)) {
       setPassErr({ error: "Password must have at least one uppercase, one lowercase and one digit or number", status: false });
       return;
     }
-  
+
     setPassErr({ ...passErr, status: true });
   };
 
@@ -71,7 +71,7 @@ const Register = () => {
       );
       return;
     }
-   
+
     setuserNameErr({ ...usernameErr, status: true})
   };
 

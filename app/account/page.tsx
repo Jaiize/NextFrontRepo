@@ -71,9 +71,6 @@ const Account = () => {
   const handleSubmit = async (s: React.SubmitEvent<HTMLFormElement>) => {
     s.preventDefault();
 
-    if (username !== user?.username && !check.success) return;
-    if ((avtErr.error && !avtErr.status) || (coverErr.error && !coverErr.status)) return;
-
     try {
       setDialog(false);
 
@@ -457,7 +454,7 @@ const Account = () => {
             <Spinner width="10" height="10" className="border-t-blue-500" />
           </div>
         </div>
-        <div className="ml-5 max-sm:ml-3 flex flex-col mt-4 space-y-1.5">
+        <div className="ml-5 max-sm:ml-3 flex flex-col mt-4 space-y-1.5 select-none">
           <span className="text-sm font-mont mb-5">{"@" + user?.username}</span>
           <span className="font-grotesk">{user?.email}</span>
           <span className="font-grotesk">{user?.name}</span>
@@ -486,7 +483,7 @@ const Account = () => {
       {/* Profile-editing dialog */}
       {/* ==================================================================================================================================== */}
       <div
-        className={`fixed inset-0 m-auto h-fit w-[60%] max-sm:w-[80%] rounded-xl ${theme === "light" ? "bg-zinc-400" : "bg-[#131313]"} shadow-md shadow-black py-4 ${dialog ? "scale-100 pointer-events-auto opacity-100" : "scale-125 pointer-events-none opacity-0"} transition-all duration-300`}
+        className={`fixed inset-0 m-auto h-fit w-[60%] max-sm:w-[80%] rounded-3xl ${theme === "light" ? "bg-zinc-400" : "bg-[#131313]"} shadow-md shadow-black py-4 ${dialog ? "scale-100 pointer-events-auto opacity-100" : "scale-125 pointer-events-none opacity-0"} transition-all duration-300`}
       >
         <form onSubmit={handleSubmit} className="px-5">
           <div className="flex flex-col w-full h-fit my-2">
@@ -653,9 +650,9 @@ const Account = () => {
           )}
           <div className="flex justify-end gap-10 max-sm:gap-7 max-sm:mx-2 h-10 mx-5 mt-5">
             <button
-              disabled={!check.success || !coverErr.status || !avtErr.status}
+              disabled={(!!check.message && !check.success) || (!!coverErr.error && !coverErr.status) || (!!avtErr.error && !avtErr.status)}
               type="submit"
-              className={`font-rob pretty-focus ${ !check.success || !coverErr.status || !avtErr.status ? "cursor-not-allowed" : "cursor-pointer" }`}
+              className={`font-rob pretty-focus ${ (check.message && !check.success) || (coverErr.error && !coverErr.status) || (avtErr.error && !avtErr.status) ? "cursor-not-allowed" : "cursor-pointer" }`}
             >
               Update
             </button>
@@ -672,7 +669,7 @@ const Account = () => {
       {/* ================================================================================================================================================================== */}
       {/* Dialog frame */}
       <div
-        className={`fixed inset-0 m-auto h-fit p-4 w-[50%] max-sm:w-[80%] rounded-xl ${theme === "light" ? "bg-[#cac9c9]" : "bg-[#131313]"} shadow-md shadow-black ${popDel.pop ? "scale-100 pointer-events-auto opacity-100" : "scale-125 pointer-events-none opacity-0"} transition-all duration-300`}
+        className={`fixed inset-0 m-auto h-fit p-4 w-[40%] max-sm:w-[80%] rounded-3xl ${theme === "light" ? "bg-[#cac9c9]" : "bg-[#131313]"} shadow-md shadow-black ${popDel.pop ? "scale-100 pointer-events-auto opacity-100" : "scale-125 pointer-events-none opacity-0"} transition-all duration-300`}
       >
         <div className="flex flex-col gap-10 items-start justify-center">
           <span className="font-mont text-sm">{dialogInfo}</span>

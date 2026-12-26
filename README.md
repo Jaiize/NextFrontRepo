@@ -19,7 +19,6 @@ Game App for displaying and finding out latest games, ratings most popular and p
 
 ## Features
 - Server-side rendering
-- Real-time data via WebSockets
 - Dark mode toggle
 - Order games
 - View ratings, available platforms and supported consoles
@@ -30,11 +29,15 @@ Game App for displaying and finding out latest games, ratings most popular and p
 First, run the development server:
 
 ```bash
+pnpm dev
+# or
+pnpm fast (with turbo installed)
+# or
 npm run dev
 # or
-yarn dev
+npm run fast (with turbo installed)
 # or
-pnpm dev
+yarn dev
 # or
 bun dev
 ```

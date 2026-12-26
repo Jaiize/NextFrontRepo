@@ -653,8 +653,9 @@ const Account = () => {
           )}
           <div className="flex justify-end gap-10 max-sm:gap-7 max-sm:mx-2 h-10 mx-5 mt-5">
             <button
+              disabled={!check.success || !coverErr.status || !avtErr.status}
               type="submit"
-              className="cursor-pointer font-rob pretty-focus"
+              className={`font-rob pretty-focus ${ !check.success || !coverErr.status || !avtErr.status ? "cursor-not-allowed" : "cursor-pointer" }`}
             >
               Update
             </button>

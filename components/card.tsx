@@ -83,7 +83,7 @@ const Card = ({
       stores.some((p) => p.store.slug.includes("google-play")) ||
       stores.some((p) => p.store.slug.includes("xbox")));
 
-  const dynamicBg = `${theme === "dark" ? "bg-[#212020]" : "bg-[#bab6b6]"}`;
+  const dynamicBg = `${theme === "dark" ? "bg-[#212020]" : theme === "light" ? "bg-[#bab6b6]" : ""}`;
 
   return (
     <div ref={divRef} className={`relative`}>

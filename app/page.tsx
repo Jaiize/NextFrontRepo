@@ -247,7 +247,7 @@ const LandingPage = () => {
     }
   };
 
-  const dynamicBg = `${theme === "dark" ? "bg-[#212020]" : "bg-[#bab6b6]"}`;
+  const dynamicBg = `${theme === "dark" ? "bg-[#212020]" : theme === "light" ? "bg-[#bab6b6]" : ""}`;
 
   return (
     <section className={`${sideNav ? "md:flex sm:" : ""} min-h-screen`}>

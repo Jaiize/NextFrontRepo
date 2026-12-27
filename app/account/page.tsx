@@ -504,7 +504,7 @@ const Account = () => {
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
                 name="username"
-                className={`text-[17px] font-rob h-full flex-1 outline-none`}
+                className={`text-[17px] font-rob h-full max-sm:w-35 sm:flex-1 outline-none`}
               />
               {loading ? (
                 <Spinner

@@ -11,6 +11,7 @@ import Searchbar from "@/components/searchbar";
 import ScrollTop from "@/components/scrollTop";
 import CachedRawg from "@/lib/data/Rawgames";
 import CachedSteam from "@/lib/data/SteamGames";
+import { useNextThemes } from "@/hooks/use-theme-toggle";
 
 export interface searchProps {
   pageNum: number;
@@ -42,6 +43,8 @@ const LandingPage = () => {
    * Implemented in searchGames() method
    * */
   const conRef = useRef<AbortController | null>(null);
+
+  const { theme } = useNextThemes();
 
   /** ------------------------------------
    * Fill-up hook
@@ -243,6 +246,9 @@ const LandingPage = () => {
       setSideNav(false);
     }
   };
+
+  const dynamicBg = `${theme === "dark" ? "bg-[#212020]" : "bg-[#bab6b6]"}`;
+
   return (
     <section className={`${sideNav ? "md:flex sm:" : ""} min-h-screen`}>
       {/* Wrapper for Sidenav and svg */}
@@ -306,8 +312,8 @@ const LandingPage = () => {
         </div>
         {/* Wrapper for sorting */}
         <div
-          className="flex flex-row items-center justify-between shadow-sm hover:shadow-mauve-600 transition-shadow duration-300 gap-1 w-fit ml-3 max-sm:ml-3.5 bg-zinc-900/45 h-10 px-3 rounded-xl 
-          max-sm:w-fit max-sm:pl-3"
+          className={`flex flex-row items-center justify-between shadow-sm hover:shadow-mauve-600 transition-shadow duration-300 gap-1 w-fit ml-3 max-sm:ml-3.5 ${dynamicBg} h-10 px-3 rounded-xl 
+          max-sm:w-fit max-sm:pl-3`}
         >
           <div className="font-grotesk text-sm w-fit mr-1.5 max-sm:text-xs max-sm:mr-0 hover:cursor-default">
             Order by:

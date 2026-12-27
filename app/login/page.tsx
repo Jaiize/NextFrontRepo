@@ -98,7 +98,7 @@ const Login = () => {
           </div>
         </div>
         <div
-          className={`${errorMessage ? "animate-in slide-in-from-top-70 opacity-100" : "animate-out slide-out-to-top-70"} h-5 mt-2 transition-all duration-200 text-[12px] text-center text-red-700 font-mont`}
+          className={`${errorMessage ? "translate-y-0 opacity-100" : "-translate-y-5 opacity-0"} h-5 mt-2 transition-all duration-200 text-[12px] text-center text-red-700 font-mont`}
         >
           {errorMessage}
         </div>

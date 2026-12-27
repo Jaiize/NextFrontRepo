@@ -72,20 +72,23 @@ const Card = ({
     return () => controller.abort();
   }, [show]);
 
-
   // Available Stores
   const isAvailable =
     stores &&
     (stores.some((p) => p.store.slug.includes("steam")) ||
       stores.some((p) => p.store.slug.includes("epic-games")) ||
       stores.some((p) => p.store.slug.includes("playstation")) ||
+      stores.some((p) => p.store.slug.includes("apple-appstore")) ||
+      stores.some((p) => p.store.slug.includes("gog")) ||
+      stores.some((p) => p.store.slug.includes("google-play")) ||
       stores.some((p) => p.store.slug.includes("xbox")));
 
+  const dynamicBg = `${theme === "dark" ? "bg-[#212020]" : "bg-[#bab6b6]"}`;
 
   return (
-    <div ref={divRef} className={`relative`} >
+    <div ref={divRef} className={`relative`}>
       <div
-        className={`${theme === "dark" ? "bg-[#151414]" : "bg-[#bab6b6]"} shadow-md flex flex-col transition-shadow rounded-[10px] duration-200 hover:shadow-gray-900 ${show ? "rounded-b-none shadow-none" : ""}`}
+        className={`${dynamicBg} shadow-md flex flex-col transition-shadow rounded-[10px] duration-200 hover:shadow-gray-900 ${show ? "rounded-b-none shadow-none" : ""}`}
       >
         <div className="rounded-t-[10px] overflow-hidden">
           <Link
@@ -110,15 +113,26 @@ const Card = ({
           <div className="flex flex-row gap-2 mb-2" aria-label="Platforms">
             {platforms &&
               platforms.some((p) => p.platform.slug.includes("pc")) && (
-                <FaWindows aria-label="Available on windows" className="text-white-500" />
+                <FaWindows
+                  aria-label="Available on windows"
+                  className="text-white-500"
+                />
               )}
             {platforms &&
               platforms.some((p) =>
                 p.platform.slug.includes("playstation"),
-              ) && <FaPlaystation aria-label="Available on PlayStation" className="text-blue-500" />}
+              ) && (
+                <FaPlaystation
+                  aria-label="Available on PlayStation"
+                  className="text-blue-500"
+                />
+              )}
             {platforms &&
               platforms.some((p) => p.platform.slug.includes("xbox")) && (
-                <FaXbox aria-label="Available on Xbox" className={`${theme === "dark" ? "text-green-500" : "text-green-700"}`} />
+                <FaXbox
+                  aria-label="Available on Xbox"
+                  className={`${theme === "dark" ? "text-green-500" : "text-green-700"}`}
+                />
               )}
             {platforms &&
               platforms.some((p) => p.platform.slug.includes("linux")) && (
@@ -126,16 +140,27 @@ const Card = ({
               )}
             {platforms &&
               platforms.some((p) => p.platform.slug.includes("macos")) && (
-                <FaApple aria-label="Available on MacOS" className="text-white-500" />
+                <FaApple
+                  aria-label="Available on MacOS"
+                  className="text-white-500"
+                />
               )}
             {platforms &&
               platforms.some((p) => p.platform.slug.includes("android")) && (
-                <DiAndroid aria-label="Available on Android" className={`${theme === "dark" ? "text-green-500" : "text-green-700"}`} />
+                <DiAndroid
+                  aria-label="Available on Android"
+                  className={`${theme === "dark" ? "text-green-500" : "text-green-700"}`}
+                />
               )}
             {platforms &&
               platforms.some((p) =>
                 p.platform.slug.includes("nintendo-switch"),
-              ) && <BsNintendoSwitch aria-label="Available on Nintendo-switch" className="text-white-500" />}
+              ) && (
+                <BsNintendoSwitch
+                  aria-label="Available on Nintendo-switch"
+                  className="text-white-500"
+                />
+              )}
           </div>
           <Link
             href={`/carousel/${id}`}
@@ -149,7 +174,7 @@ const Card = ({
           </Link>
           <div className="flex flex-row justify-between mt-1">
             <span
-              className={`${theme === "dark" ? "text-zinc-500" : "text-zinc-900"} text-sm font-rob cursor-default`}
+              className={`${theme === "dark" ? "text-zinc-400" : "text-zinc-900"} text-sm font-rob cursor-default`}
             >
               Rating
             </span>
@@ -163,7 +188,7 @@ const Card = ({
             <span className="max-sm:h-13 max-sm:z-0 max-sm:pointer-events-none" />
           )}
           <section
-            className={`${theme === "dark" && show ? "bg-[#151414]" : theme === "light" && show ? "bg-[#bab6b6] shadow-none" : ""} transition-shadow duration-300 
+            className={`${theme === "dark" && show ? "bg-[#212020]" : theme === "light" && show ? "bg-[#bab6b6] shadow-none" : ""} transition-shadow duration-300 
             ${show ? "absolute max-sm:top-[85%] top-full z-20 w-full left-0 right-0 px-4 pb-4 shadow-md hover:shadow-gray-900 rounded-b-[10px]" : "relative z-10"}`}
           >
             {show && (
@@ -173,7 +198,7 @@ const Card = ({
                     <hr className="mb-1 text-zinc-500" />
                     <div className="flex flex-row justify-between">
                       <span
-                        className={`text-sm font-rob cursor-default ${theme === "dark" ? "text-zinc-500" : "text-zinc-900"}`}
+                        className={`text-sm font-rob cursor-default ${theme === "dark" ? "text-zinc-400" : "text-zinc-900"}`}
                       >
                         {genres.length > 1 ? "Genres" : "Genre"}
                       </span>
@@ -196,52 +221,81 @@ const Card = ({
                   <>
                     <div className="flex flex-row justify-between my-1.5">
                       <span
-                        className={`text-sm font-rob ${theme === "dark" ? "text-zinc-500" : "text-zinc-900"} cursor-default `}
+                        className={`text-sm font-rob ${theme === "dark" ? "text-zinc-400" : "text-zinc-900"} cursor-default `}
                       >
                         {stores.length > 1 ? "Stores" : "Store"}
                       </span>
-                      <div className={`flex flex-row items-center duration-500 ${show ? 'animate-in fade-in-0 slide-in-from-right-30' : 'animate-out fade-out-100 slide-out-to-right-5'}`}>
+                      <div
+                        className={`flex flex-row items-center duration-500 ${show ? "animate-in fade-in-0 slide-in-from-right-30" : "animate-out fade-out-100 slide-out-to-right-5"}`}
+                      >
                         {stores &&
                           stores.some((p) =>
                             p.store.slug.includes("google-play"),
                           ) && (
-                            <BiLogoPlayStore aria-label="Available on Google-Play store" className={`text-white-500 ${!sideNav && stores.length > 7 ? 'lg:ml-1 ml-1.5' : 'ml-1.5'} text-lg`} />
+                            <BiLogoPlayStore
+                              aria-label="Available on Google-Play store"
+                              className={`text-white-500 ${!sideNav && stores.length > 7 ? "lg:ml-1 ml-1.5" : "ml-1.5"} text-lg`}
+                            />
                           )}
                         {stores &&
                           stores.some((p) =>
                             p.store.slug.includes("playstation-store"),
                           ) && (
-                            <FaPlaystation aria-label="Available on PlayStation store" className={`text-white-500 ${!sideNav && stores.length > 7 ? 'lg:ml-1 ml-1.5' : 'ml-1.5'} text-lg`} />
+                            <FaPlaystation
+                              aria-label="Available on PlayStation store"
+                              className={`text-white-500 ${!sideNav && stores.length > 7 ? "lg:ml-1 ml-1.5" : "ml-1.5"} text-lg`}
+                            />
                           )}
                         {stores &&
                           stores.some((p) => p.store.slug.includes("xbox")) && (
-                            <FaXbox aria-label="Available on Xbox store" className={`text-white-500 ${!sideNav && stores.length > 7 ? 'lg:ml-1 ml-1.5' : 'ml-1.5'} text-lg`} />
+                            <FaXbox
+                              aria-label="Available on Xbox store"
+                              className={`text-white-500 ${!sideNav && stores.length > 7 ? "lg:ml-1 ml-1.5" : "ml-1.5"} text-lg`}
+                            />
                           )}
                         {stores &&
-                          stores.some((p) => p.store.slug.includes("nintendo")) && (
-                            <TbDeviceNintendo aria-label="Available on Xbox store" className={`text-white-500 ${!sideNav && stores.length > 7 ? 'lg:ml-1 ml-1.5' : 'ml-1.5'} text-lg`} />
+                          stores.some((p) =>
+                            p.store.slug.includes("nintendo"),
+                          ) && (
+                            <TbDeviceNintendo
+                              aria-label="Available on Xbox store"
+                              className={`text-white-500 ${!sideNav && stores.length > 7 ? "lg:ml-1 ml-1.5" : "ml-1.5"} text-lg`}
+                            />
                           )}
                         {stores &&
-                          stores.some((p) => p.store.slug.includes("apple-appstore")) && (
-                            <IoLogoAppleAppstore aria-label="Available on App Store" className={`text-white-500 ${!sideNav && stores.length > 7 ? 'lg:ml-1 ml-1.5' : 'ml-1.5'} text-lg`} />
+                          stores.some((p) =>
+                            p.store.slug.includes("apple-appstore"),
+                          ) && (
+                            <IoLogoAppleAppstore
+                              aria-label="Available on App Store"
+                              className={`text-white-500 ${!sideNav && stores.length > 7 ? "lg:ml-1 ml-1.5" : "ml-1.5"} text-lg`}
+                            />
                           )}
                         {stores &&
                           stores.some((p) =>
                             p.store.slug.includes("steam"),
-                          ) && <FaSteam aria-label="Available on Steam store" className={`text-white-500 ${!sideNav && stores.length > 7 ? 'lg:ml-1 ml-1.5' : 'ml-1.5'} text-lg`} />
-                        }
+                          ) && (
+                            <FaSteam
+                              aria-label="Available on Steam store"
+                              className={`text-white-500 ${!sideNav && stores.length > 7 ? "lg:ml-1 ml-1.5" : "ml-1.5"} text-lg`}
+                            />
+                          )}
                         {stores &&
-                          stores.some((p) =>
-                            p.store.slug.includes("gog"),
-                          ) && <SiGogdotcom aria-label="Available on Gogdotcom" className={`text-white-500 ${!sideNav && stores.length > 7 ? 'lg:ml-1 ml-1.5' : 'ml-1.5'} text-lg`} />
-                        }
+                          stores.some((p) => p.store.slug.includes("gog")) && (
+                            <SiGogdotcom
+                              aria-label="Available on Gogdotcom"
+                              className={`text-white-500 ${!sideNav && stores.length > 7 ? "lg:ml-1 ml-1.5" : "ml-1.5"} text-lg`}
+                            />
+                          )}
                         {stores &&
                           stores.some((p) =>
                             p.store.slug.includes("epic-games"),
                           ) && (
-                            <SiEpicgames aria-label="Available on Epic-Games" className={`text-white-500 ${!sideNav && stores.length > 7 ? 'lg:ml-1 ml-1.5' : 'ml-1.5'} text-lg`} />
-                          )
-                        }
+                            <SiEpicgames
+                              aria-label="Available on Epic-Games"
+                              className={`text-white-500 ${!sideNav && stores.length > 7 ? "lg:ml-1 ml-1.5" : "ml-1.5"} text-lg`}
+                            />
+                          )}
                       </div>
                     </div>
                     <hr className="my-1 text-zinc-500" />
@@ -249,7 +303,7 @@ const Card = ({
                 )}
                 <div className="flex flex-row justify-between">
                   <span
-                    className={`text-sm font-rob ${theme === "dark" ? "text-zinc-500" : "text-zinc-900"} cursor-default`}
+                    className={`text-sm font-rob ${theme === "dark" ? "text-zinc-400" : "text-zinc-900"} cursor-default`}
                   >
                     Release
                   </span>

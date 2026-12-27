@@ -80,10 +80,10 @@ const Login = () => {
         <div className="flex flex-col group">
           <label className="text-sm my-2 font-mont">Password</label>
           <div
-            className={`flex flex-row justify-between items-center ${dynamicBg} transition-shadow duration-200 outline-none rounded-lg group-focus-within:shadow-sm group-focus-within:shadow-blue-600`}
+            className={`flex flex-row pr-5 justify-between items-center ${dynamicBg} transition-shadow duration-200 outline-none rounded-lg group-focus-within:shadow-sm group-focus-within:shadow-blue-600`}
           >
             <input
-              className="text-[17px] font-rob h-10 px-3 border-none outline-none flex-1"
+              className="text-[17px] font-rob h-10 pl-3 mr-4 border-none outline-none flex-1"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Password"
@@ -91,7 +91,7 @@ const Login = () => {
             />
             <div
               onClick={() => setEye((e) => !e)}
-              className="mx-5 h-full cursor-pointer"
+              className="h-full cursor-pointer"
             >
               {eye ? <FaRegEye size={20} /> : <FaRegEyeSlash size={22} />}
             </div>

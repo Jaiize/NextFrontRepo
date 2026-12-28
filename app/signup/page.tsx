@@ -1,9 +1,10 @@
 "use client";
 import { signIn, useSession } from "next-auth/react";
 import React, { useEffect, useRef, useState } from "react";
-import { FaRegEye, FaRegEyeSlash } from "react-icons/fa6";
+import { FaRegEye } from "react-icons/fa6";
 import { HiCheck } from "react-icons/hi2";
 import { SlGameController } from "react-icons/sl"
+import { RxEyeClosed } from "react-icons/rx";
 import { useNextThemes } from "@/hooks/use-theme-toggle";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -266,7 +267,7 @@ const Register = () => {
               onClick={() => setEye((e) => !e)}
               className="mx-5 h-full cursor-pointer"
             >
-              {eye ? <FaRegEye size={20} /> : <FaRegEyeSlash size={22} />}
+              {eye ? <FaRegEye size={20} /> : <RxEyeClosed size={22} />}
             </div>
           </div>
           <div
@@ -300,7 +301,7 @@ const Register = () => {
               onClick={() => setEyeSec((e) => !e)}
               className="mx-5 h-full cursor-pointer"
             >
-              {eyeSec ? <FaRegEye size={20} /> : <FaRegEyeSlash size={22} />}
+              {eyeSec ? <FaRegEye size={20} /> : <RxEyeClosed size={22} />}
             </div>
           </div>
           <div

@@ -1,12 +1,13 @@
 "use client";
 import { signIn, useSession } from "next-auth/react";
 import React, { useEffect, useState } from "react";
-import { FaRegEye, FaRegEyeSlash } from "react-icons/fa6";
+import { FaRegEye } from "react-icons/fa6";
 import { useNextThemes } from "@/hooks/use-theme-toggle";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { appToaster } from "@/components/apptoaster";
 import { SlGameController } from "react-icons/sl";
+import { RxEyeClosed } from "react-icons/rx";
 
 const Login = () => {
   const [email, setEmail] = useState<string>("");
@@ -93,7 +94,7 @@ const Login = () => {
               onClick={() => setEye((e) => !e)}
               className="h-full cursor-pointer"
             >
-              {eye ? <FaRegEye size={20} /> : <FaRegEyeSlash size={22} />}
+              {eye ? <FaRegEye size={20} /> : <RxEyeClosed size={22} />}
             </div>
           </div>
         </div>

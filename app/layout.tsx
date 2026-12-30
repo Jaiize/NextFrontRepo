@@ -132,7 +132,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${playwrite_Fr_Trad.variable} ${supermercado_one.variable} ${roboto_condensed.variable} ${cause.variable} ${geistMono.variable} ${playfair_display.variable} ${montserrat.variable}  ${inter.variable} ${schibsted_grotesk.variable} h-full antialiased`}
+      className={`scrollbar-thin scrollbar-gutter-stable ${geistSans.variable} ${playwrite_Fr_Trad.variable} ${supermercado_one.variable} ${roboto_condensed.variable} ${cause.variable} ${geistMono.variable} ${playfair_display.variable} ${montserrat.variable}  ${inter.variable} ${schibsted_grotesk.variable} h-full antialiased`}
     >
       <body className="min-h-screen flex flex-col">
         <Provider attribute="class" defaultTheme="system" enableSystem>

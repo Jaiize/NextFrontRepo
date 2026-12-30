@@ -19,7 +19,6 @@ const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
 const Account = () => {
   const { data, update, status } = useSession();
 
-
   const user = data?.user;
   const [name, setName] = useState<string>("");
   const [gender, setGender] = useState<string>("");
@@ -47,9 +46,7 @@ const Account = () => {
   const [coverLoad, setCovLoad] = useState(false);
   const [avtLoad, setAvtLoad] = useState(false);
 
-  const [avtErr, seAvtErr] = useState<{ error: string; status: boolean }>(
-    {},
-  );
+  const [avtErr, seAvtErr] = useState<{ error: string; status: boolean }>({});
 
   const [coverErr, setCoverErr] = useState<{ error: string; status: boolean }>(
     {},
@@ -61,7 +58,11 @@ const Account = () => {
 
   useEffect(() => {
     const pushFront = () => {
-      if (status === "unauthenticated" && !user && typeof document !== "undefined") {
+      if (
+        status === "unauthenticated" &&
+        !user &&
+        typeof document !== "undefined"
+      ) {
         window.location.href = "/login";
       }
     };
@@ -127,6 +128,7 @@ const Account = () => {
       console.log("Error updating personal information", error);
     }
   };
+  
 
   useEffect(() => {
     const execute = () => {
@@ -265,16 +267,7 @@ const Account = () => {
 
   useEffect(() => {
     const confirm = async () => {
-      if (!debounce) {
-        setCheck({ message: "Please input a valid username!", success: false });
-        return;
-      }
-
-      if (debounce.length < 2) {
-        setCheck({
-          message: "Username must be more than one character",
-          success: false,
-        });
+      if (!check.success) {
         return;
       }
 
@@ -298,6 +291,33 @@ const Account = () => {
     confirm();
   }, [debounce]);
 
+  const strainName = () => {
+    if (username.length >= 0 && username.length < 3) {
+      setCheck({
+        message: "Username must be more than two character",
+        success: false,
+      });
+      return;
+    }
+    if (!/^(?!-)[a-zA-Z0-9_]*-*[a-zA-Z0-9_]*(?<!-)$/g.test(username)) {
+      setCheck({
+        message:
+          "Username may only contain alphanumeric characters or single hyphen, and cannot begin or end with a hyphen",
+        success: false,
+      });
+      return;
+    }
+
+    setCheck({ message: "", success: true });
+  };
+
+  useEffect(() => {
+    const liveCheck = () => {
+      strainName();
+    };
+    liveCheck();
+  }, [username]);
+
   const profileCover = (int: "click" | "change") => {
     const el = covRef.current;
     if (int === "click") {
@@ -306,7 +326,7 @@ const Account = () => {
     } else if (int === "change") {
       if (el && el.files) {
         const file = el.files[0];
-        const [type, extension] = file.type.split("/")
+        const [type, extension] = file.type.split("/");
 
         const kilo = (file.size / 1024).toFixed(0) + "KB";
         const mega = (file.size / 1024 / 1024).toFixed(2) + "MB";
@@ -318,9 +338,12 @@ const Account = () => {
           size,
         });
 
-        if(type !== "image" || !extension){
-          setCoverErr({ error: "Cover can only be an image file", status: false });
-          return
+        if (type !== "image" || !extension) {
+          setCoverErr({
+            error: "Cover can only be an image file",
+            status: false,
+          });
+          return;
         }
 
         if (parseInt(mega) >= 10) {
@@ -341,7 +364,7 @@ const Account = () => {
     } else if (int === "change") {
       if (el && el.files) {
         const file = el.files[0];
-        const [type, extension] = file.type.split("/")
+        const [type, extension] = file.type.split("/");
 
         const kilo = (file.size / 1024).toFixed(0) + "KB";
         const mega = (file.size / 1024 / 1024).toFixed(2) + "MB";
@@ -353,29 +376,31 @@ const Account = () => {
           size,
         });
 
-        if(type !== "image" || !extension){
-          seAvtErr({ error: "Accepts only image file for avatar", status: false });
-          return
+        if (type !== "image" || !extension) {
+          seAvtErr({
+            error: "Accepts only image file for avatar",
+            status: false,
+          });
+          return;
         }
 
         if (parseInt(mega) >= 10) {
           seAvtErr({ error: "Avatar image size too large", status: false });
           return;
         }
-        
+
         seAvtErr({ error: "", status: true });
       }
     }
   };
 
-
   useEffect(() => {
-    if (typeof document !== "undefined" && dialog) {
+    if ((typeof document !== "undefined" && dialog) || popDel.pop) {
       document.body.style.overflowY = "hidden";
-    } else if (typeof document !== "undefined" && !dialog) {
+    } else if ((typeof document !== "undefined" && !dialog) || !popDel.pop) {
       document.body.style.overflowY = "visible";
     }
-  }, [dialog]);
+  }, [dialog, popDel.pop]);
 
   const dynamicBg = `${theme === "light" ? "bg-gray-300" : "bg-[#323232]"}`;
 
@@ -402,7 +427,7 @@ const Account = () => {
           className="object-cover h-full w-full"
         />
         <div
-          className={`absolute ${theme === "light" ? "bg-gray-300/50" : "bg-[#323232]/70"} h-10 w-fit p-3 max-sm:p-2 rounded-2xl top-5 right-10 max-sm:right-5 transition-all duration-200 ${user && user.cover && coverDelBtn ? "scale-100 opacity-100 pointer-events-auto" : "scale-50 opacity-0 pointer-events-none"}`}
+          className={`absolute ${theme === "light" ? "bg-gray-300/50" : "bg-[#323232]/70"} h-10 w-fit p-3 max-sm:p-2 rounded-2xl top-5 right-10 max-sm:right-5 transition-all duration-200 ${user?.cover && coverDelBtn ? "scale-100 opacity-100 pointer-events-auto" : "scale-50 opacity-0 pointer-events-none"}`}
         >
           <button
             onClick={() => setPopDel({ pop: true, opt: "cover" })}
@@ -437,7 +462,7 @@ const Account = () => {
             />
           </div>
           <div
-            className={`absolute bottom-0 -right-17 max-sm:-right-18 max-sm:-bottom-3 rounded-2xl ${dynamicBg} h-10 w-fit px-2 transition-all duration-200 origin-top-left ${user && user.image && avtDelBtn ? "scale-100 pointer-events-auto opacity-100" : "scale-0 pointer-events-none opacity-0"}`}
+            className={`absolute bottom-0 -right-17 max-sm:-right-18 max-sm:-bottom-3 rounded-2xl ${dynamicBg} h-10 w-fit px-2 transition-all duration-200 origin-top-left ${user?.image && avtDelBtn ? "scale-100 pointer-events-auto opacity-100" : "scale-0 pointer-events-none opacity-0"}`}
           >
             <button
               type="button"
@@ -483,28 +508,32 @@ const Account = () => {
       {/* Profile-editing dialog */}
       {/* ==================================================================================================================================== */}
       <div
-        className={`fixed inset-0 m-auto h-fit w-[60%] max-sm:w-[80%] rounded-3xl ${theme === "light" ? "bg-zinc-400" : "bg-[#131313]"} shadow-md shadow-black py-4 ${dialog ? "scale-100 pointer-events-auto opacity-100" : "scale-125 pointer-events-none opacity-0"} transition-all duration-300`}
+        className={`fixed inset-0 ${photo.name || coverImage.name ? "max-xs:bottom-18.5" : "max-xs:top-10"} z-30 m-auto h-fit lg:w-[60%] md:w-[70%] max-md:w-[80%] rounded-3xl ${theme === "light" ? "bg-zinc-400" : "bg-[#131313]"} shadow-md shadow-black py-4 max-xs:py-2 ${dialog ? "scale-100 pointer-events-auto opacity-100" : "scale-125 pointer-events-none opacity-0"} transition-all duration-300`}
       >
         <form onSubmit={handleSubmit} className="px-5">
           <div className="flex flex-col w-full h-fit my-2">
-            <label className="font-grotesk">Name</label>
+            <label className="font-grotesk h-6 max-xs:text-[12px] max-xs:h-4">
+              Name
+            </label>
             <input
               value={name}
               onChange={(e) => setName(e.target.value)}
               name="name"
-              className={`text-[17px] mt-2 font-rob h-10 px-3 ${dynamicBg} transition-all duration-200 outline-none rounded-lg focus:shadow-sm focus:shadow-blue-600`}
+              className={`text-[17px] mt-2 font-rob h-10 max-xs:h-9 px-3 ${dynamicBg} transition-all duration-200 outline-none rounded-lg focus:shadow-sm focus:shadow-blue-600`}
             />
           </div>
-          <div className="flex flex-col w-full h-30 my-2">
-            <label className="font-grotesk h-6">Username</label>
+          <div className="flex flex-col w-full h-fit my-2">
+            <label className="font-grotesk h-6 max-xs:text-[12px] max-xs:h-4">
+              Username
+            </label>
             <div
-              className={`flex items-center mt-2 h-10 px-3 justify-between rounded-lg focus:shadow-sm focus:shadow-blue-600 ${dynamicBg} transition-all duration-200 outline-none `}
+              className={`flex items-center mt-2 h-10 max-xs:h-9 px-3 justify-between rounded-lg focus:shadow-sm focus:shadow-blue-600 ${dynamicBg} transition-all duration-200 outline-none`}
             >
               <input
                 value={username}
-                onChange={(e) => setUsername(e.target.value)}
+                onChange={(e) => setUsername(e.target.value.trim())}
                 name="username"
-                className={`text-[17px] font-rob h-full max-sm:w-35 sm:flex-1 outline-none`}
+                className={`text-[17px] font-rob h-full max-xs:h-5 max-sm:w-35 sm:flex-1 outline-none`}
               />
               {loading ? (
                 <Spinner
@@ -519,16 +548,16 @@ const Account = () => {
               )}
             </div>
             <span
-              className={`${check.success ? "text-green-400" : "text-red-800"} ${!check.message ? "opacity-0" : "opacity-100"} text-sm max-sm:h-8 font-mont mt-2`}
+              className={`${check.success ? "text-green-400" : "text-red-800"} ${!check.message ? "opacity-0" : "opacity-100"} text-sm max-xs:text-[12px] h-fit font-mont mt-2`}
             >
               {check.message}
             </span>
           </div>
-          <div className="flex flex-col my-2 mb-5">
-            <label className="text-sm my-2 font-grotesk">Gender</label>
+          <div className="flex flex-col mb-5 max-xs:mb-2">
+            <label className="text-sm mb-2 font-grotesk">Gender</label>
             <button
               ref={refGenBtn}
-              className={`flex items-center justify-between ${dynamicBg} relative w-full gap-1.5 hover:cursor-pointer h-10 px-3 transition-all duration-200 outline-none rounded-t-lg ${btn ? "rounded-b-none focus:shadow-none" : "rounded-b-lg focus:shadow-sm"} focus:shadow-blue-600`}
+              className={`flex items-center justify-between ${dynamicBg} relative w-full sm:w-1/2 gap-1.5 hover:cursor-pointer h-10 max-xs:h-9 px-3 transition-all duration-200 outline-none rounded-t-lg ${btn ? "rounded-b-none focus:shadow-none" : "rounded-b-lg focus:shadow-sm"} focus:shadow-blue-600`}
               type="button"
               onClick={() => setBtn((b) => !b)}
             >
@@ -557,32 +586,32 @@ const Account = () => {
                 </svg>
               </div>
               <div
-                className={`absolute h-fit w-full rounded-b-2xl origin-top ${dynamicBg} py-2 top-10 left-0 transition-all duration-300 ${btn ? "opacity-100 pointer-events-auto scale-y-100" : "scale-y-0 scale-x-100 pointer-events-none opacity-0"}`}
+                className={`absolute h-fit w-full rounded-b-2xl origin-top ${dynamicBg} py-2 top-10 max-xs:top-9 left-0 transition-all duration-300 ${btn ? "opacity-100 pointer-events-auto scale-y-100" : "scale-y-0 scale-x-100 pointer-events-none opacity-0"}`}
               >
                 <div className="flex flex-col h-full w-full">
                   <div
-                    className="flex justify-between items-center h-10 hover:bg-blue-500 px-5"
+                    className="flex justify-between items-center h-10 sm:h-9 hover:bg-blue-500 px-5"
                     onClick={() => setGender("male")}
                   >
                     <span className="font-grotesk">Male</span>
                     {gender === "male" && <HiCheck size={24} />}
                   </div>
                   <div
-                    className="flex justify-between items-center h-10 hover:bg-blue-500 px-5"
+                    className="flex justify-between items-center h-10 sm:h-9 hover:bg-blue-500 px-5"
                     onClick={() => setGender("female")}
                   >
                     <span className="font-grotesk">Female</span>
                     {gender === "female" && <HiCheck size={24} />}
                   </div>
                   <div
-                    className="flex justify-between items-center h-10 hover:bg-blue-500 px-5"
+                    className="flex justify-between items-center h-10 sm:h-9 hover:bg-blue-500 px-5"
                     onClick={() => setGender("other")}
                   >
                     <span className="font-grotesk">Other</span>
                     {gender === "other" && <HiCheck size={24} />}
                   </div>
                   <div
-                    className="flex justify-between items-center h-10 hover:bg-blue-500 px-5 rounded-b-xl"
+                    className="flex justify-between items-center h-10 sm:h-9 hover:bg-blue-500 px-5 rounded-b-xl"
                     onClick={() => setGender("prefer_not_to_say")}
                   >
                     <span className="font-grotesk">Prefer not to say</span>
@@ -593,66 +622,96 @@ const Account = () => {
             </button>
           </div>
           {avtErr.error && (
-            <div className="block font-mont text-red-600 text-sm h-10 w-fit">
+            <div className="block font-mont text-red-600 text-sm max-xs:text-[10px] h-8 max-xs:h-6 w-fit">
               {avtErr.error}
             </div>
           )}
           {coverErr.error && (
-            <div className="block font-mont text-red-600 text-sm h-10 w-fit">
+            <div className="block font-mont text-red-600 text-sm max-xs:text-[10px] h-8 max-xs:h-6 w-fit">
               {coverErr.error}
             </div>
           )}
-          <div
-            className="flex items-center gap-2 cursor-pointer h-fit w-fit border p-2 rounded-xl transition-shadow duration-200 hover:shadow-md hover:shadow-blue-700 active:shadow-none"
-            onClick={() => profilePhoto("click")}
-          >
-            <GrCloudUpload size={40} className="text-blue-300" />
-            <div className="flex flex-col">
-              <span className="font-grotesk">Upload a profile picture</span>
-              <span className="font-mont text-[10px]">Less than 10MB</span>
+          <div className="flex max-sm:flex-col max-sm:items-start flex-row items-center gap-10 max-sm:gap-5 max-xs:gap-2">
+            <div
+              className={`flex flex-col ${photo.name || coverImage.name ? "flex-1" : "flex-none"}`}
+            >
+              <div
+                className="flex items-center gap-2 cursor-pointer h-fit w-fit border p-2 rounded-2xl transition-shadow duration-200 hover:shadow-md hover:shadow-blue-700 active:shadow-none"
+                onClick={() => profilePhoto("click")}
+              >
+                <GrCloudUpload className="text-blue-300 text-3xl max-sm:text-2xl" />
+                <div className="flex flex-col">
+                  <span className="font-grotesk max-sm:text-sm max-xs:text-[10px]">
+                    Upload a profile picture
+                  </span>
+                  <span className="font-mont text-[10px] max-xs:text-[8px]">
+                    Less than 10MB
+                  </span>
+                </div>
+                <input
+                  ref={profRef}
+                  type="file"
+                  onChange={() => profilePhoto("change")}
+                  hidden={true}
+                  name="avatar"
+                />
+              </div>
+              {photo && (
+                <div className="flex flex-col font-rob items-start justify-center gap-2 mt-2 w-fit h-fit break-all">
+                  <div className="font-rob line-clamp-1 max-xs:text-[10px]">
+                    {photo.name}
+                  </div>
+                  <div className="font-rob max-xs:text-[10px]">
+                    {photo.size}
+                  </div>
+                </div>
+              )}
             </div>
-            <input
-              ref={profRef}
-              type="file"
-              onChange={() => profilePhoto("change")}
-              hidden={true}
-              name="avatar"
-            />
+            <div
+              className={`flex flex-col ${photo.name || coverImage.name ? "flex-1" : "flex-none"}`}
+            >
+              <div
+                className="flex items-center gap-2 cursor-pointer h-fit w-fit border p-2 rounded-2xl transition-shadow duration-200 hover:shadow-md hover:shadow-blue-700 active:shadow-none"
+                onClick={() => profileCover("click")}
+              >
+                <GrCloudUpload className="text-blue-300 text-3xl max-sm:text-2xl" />
+                <div className="flex flex-col">
+                  <span className="font-grotesk max-sm:text-sm max-xs:text-[10px]">
+                    Upload a cover image
+                  </span>
+                  <span className="font-mont text-[10px] max-xs:text-[8px]">
+                    Less than 10MB
+                  </span>
+                </div>
+                <input
+                  ref={covRef}
+                  type="file"
+                  onChange={() => profileCover("change")}
+                  hidden={true}
+                  name="cover"
+                />
+              </div>
+              {coverImage && (
+                <div className="flex flex-col items-start justify-center gap-2 mt-2 w-fit h-fit break-all">
+                  <div className="font-rob line-clamp-1 max-xs:text-[10px]">
+                    {coverImage.name}
+                  </div>
+                  <div className="font-rob max-xs:text-[10px]">
+                    {coverImage.size}
+                  </div>
+                </div>
+              )}
+            </div>
           </div>
-          {photo && (
-            <div className="flex flex-col font-rob items-start justify-center gap-2 mt-2 w-fit h-fit break-all">
-              <div className="font-rob line-clamp-1">{photo.name}</div>
-              <div className="font-rob">{photo.size}</div>
-            </div>
-          )}
-          <div
-            className="flex items-center gap-2 cursor-pointer mt-5 h-fit w-fit border p-2 rounded-xl transition-shadow duration-200 hover:shadow-md hover:shadow-blue-700 active:shadow-none"
-            onClick={() => profileCover("click")}
-          >
-            <GrCloudUpload size={40} className="text-blue-300" />
-            <div className="flex flex-col">
-              <span className="font-grotesk">Upload a cover image</span>
-              <span className="font-mont text-[10px]">Less than 10MB</span>
-            </div>
-            <input
-              ref={covRef}
-              type="file"
-              onChange={() => profileCover("change")}
-              hidden={true}
-              name="cover"
-            />
-          </div>
-          {coverImage && (
-            <div className="flex flex-col items-start justify-center gap-2 mt-2 w-fit h-fit break-all">
-              <div className="font-rob line-clamp-1">{coverImage.name}</div>
-              <div className="font-rob">{coverImage.size}</div>
-            </div>
-          )}
-          <div className="flex justify-end gap-10 max-sm:gap-7 max-sm:mx-2 h-10 mx-5 mt-5">
+          <div className="flex justify-end gap-10 max-sm:gap-7 max-sm:mx-2 h-10 mx-5 mt-5 max-xs:mt-2">
             <button
-              disabled={(!!check.message && !check.success) || (!!coverErr.error && !coverErr.status) || (!!avtErr.error && !avtErr.status)}
+              disabled={
+                (!!check.message && !check.success) ||
+                (!!coverErr.error && !coverErr.status) ||
+                (!!avtErr.error && !avtErr.status)
+              }
               type="submit"
-              className={`font-rob pretty-focus ${ (check.message && !check.success) || (coverErr.error && !coverErr.status) || (avtErr.error && !avtErr.status) ? "cursor-not-allowed" : "cursor-pointer" }`}
+              className={`font-rob pretty-focus ${(check.message && !check.success) || (coverErr.error && !coverErr.status) || (avtErr.error && !avtErr.status) ? "cursor-not-allowed" : "cursor-pointer"}`}
             >
               Update
             </button>

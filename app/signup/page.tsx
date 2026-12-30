@@ -66,7 +66,7 @@ const Register = () => {
       setuserNameErr({ error: "Username must be more than two character", status: false});
       return;
     }
-    if (!/^(?!-)[a-zA-Z0-9]*-*_*[a-zA-Z0-9]*(?<!-)$/g.test(username)) {
+    if (!/^(?!-)[a-zA-Z0-9_]*-*[a-zA-Z0-9_]*(?<!-)$/g.test(username)) {
       setuserNameErr(
         { error: "Username may only contain alphanumeric characters or single hyphen, and cannot begin or end with a hyphen", status: false },
       );

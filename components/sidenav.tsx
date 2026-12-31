@@ -1,5 +1,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { IoClose } from "react-icons/io5";
+import { PiSignOutFill } from "react-icons/pi";
 
 interface SideNavGenre {
   name: string;
@@ -12,10 +14,16 @@ interface SideNavProps {
   genre: string;
   setSideNav: (set: boolean) => void;
   sideNav: boolean;
-  masterRef: React.RefObject<HTMLElement | null>
+  masterRef: React.RefObject<HTMLElement | null>;
 }
 
-const SideNav = ({ setGenre, genre, sideNav, setSideNav, masterRef }: SideNavProps) => {
+const SideNav = ({
+  setGenre,
+  genre,
+  sideNav,
+  setSideNav,
+  masterRef,
+}: SideNavProps) => {
   const [screen, setScreen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const butRef = useRef<HTMLButtonElement | null>(null);
@@ -82,15 +90,18 @@ const SideNav = ({ setGenre, genre, sideNav, setSideNav, masterRef }: SideNavPro
   };
   // Handles mobile click outside for half-displayed sidenavbar (PC version) NB: It's almost useless for now. (< 800 was < 1240 before)
   const handleMobClickOutside = (e: TouchEvent) => {
-    if (typeof window !== 'undefined') {
-      if (masterRef.current && !masterRef.current.contains(e.target as Node) && window.innerWidth < 800) {
+    if (typeof window !== "undefined") {
+      if (
+        masterRef.current &&
+        !masterRef.current.contains(e.target as Node) &&
+        window.innerWidth < 800
+      ) {
         if (sideNav) {
           setTimeout(() => {
             setSideNav(false);
           }, 10);
         }
       }
-
     }
   };
 
@@ -99,15 +110,14 @@ const SideNav = ({ setGenre, genre, sideNav, setSideNav, masterRef }: SideNavPro
     if (butRef.current && !butRef.current.contains(e.target as Node)) {
       setScreen(false);
     }
-  }
+  };
 
   // Turn off indicator for screen reader
   useEffect(() => {
     if (typeof document !== "undefined") {
       document.addEventListener("click", turnOffIndicator);
     }
-    return () =>
-      document.removeEventListener("click", turnOffIndicator);
+    return () => document.removeEventListener("click", turnOffIndicator);
   }, []);
 
   // Handling touch outside
@@ -121,14 +131,14 @@ const SideNav = ({ setGenre, genre, sideNav, setSideNav, masterRef }: SideNavPro
 
   const clearGenre = (): string => {
     localStorage.setItem("genre", "");
-    return ""
-  }
-  
+    return "";
+  };
+
   // Use for setting up Genre
   const setUpGenre = (g: string): string => {
     localStorage.setItem("genre", g);
-    return g
-  }
+    return g;
+  };
 
   // On Keydown
   const handleKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>) => {
@@ -165,7 +175,11 @@ const SideNav = ({ setGenre, genre, sideNav, setSideNav, masterRef }: SideNavPro
         case "Enter":
           e.preventDefault();
           if (sideNav) {
-            setGenre(prev => (prev === Genre[activeIndex].slug ? clearGenre() : setUpGenre(Genre[activeIndex].slug)));
+            setGenre((prev) =>
+              prev === Genre[activeIndex].slug
+                ? clearGenre()
+                : setUpGenre(Genre[activeIndex].slug),
+            );
             setSideNav(false);
             setScreen(false);
             butRef.current?.focus();
@@ -179,7 +193,7 @@ const SideNav = ({ setGenre, genre, sideNav, setSideNav, masterRef }: SideNavPro
     <button
       type="button"
       ref={butRef}
-      className="flex flex-col items-center w-30 justify-start m-3 pretty-focus md:sticky md:top-16.5"
+      className="flex flex-col items-center w-38 max-md:w-full justify-start m-3 pretty-focus md:sticky md:top-16.5 relative"
       role="combobox"
       aria-expanded={sideNav}
       aria-controls="dropdown-listbox"
@@ -187,12 +201,20 @@ const SideNav = ({ setGenre, genre, sideNav, setSideNav, masterRef }: SideNavPro
       aria-activedescendant={`option-${activeIndex}`}
       onKeyDown={handleKeyDown}
     >
-      <div className="flex items-center h-10 text-xl self-start mb-8 -mt-1 cursor-default">
+      <div
+        className={`absolute right-0 top-0.5 cursor-pointer`}
+        onClick={() => setSideNav(false)}
+      >
+        <IoClose className="max-md:h-7 max-md:w-7 w-0 h-0" />
+        <PiSignOutFill className="md:h-7 md:w-7 md:rotate-y-180 w-0 h-0" />
+      </div>
+
+      <div className="flex items-center font-play h-fit text-2xl self-start mb-7 -mt-1 cursor-default">
         Genres
       </div>
 
       <div
-        className="flex flex-col items-center self-start -ml-12"
+        className="flex flex-col items-center self-start"
         role="listbox"
         id="dropdown-listbox"
       >
@@ -205,7 +227,9 @@ const SideNav = ({ setGenre, genre, sideNav, setSideNav, masterRef }: SideNavPro
               aria-selected={genre === slug}
               key={name}
               onClick={() => {
-                setGenre(prev => (prev === slug ? clearGenre() : setUpGenre(slug)));
+                setGenre((prev) =>
+                  prev === slug ? clearGenre() : setUpGenre(slug),
+                );
                 handleMobileSelect();
               }}
             >

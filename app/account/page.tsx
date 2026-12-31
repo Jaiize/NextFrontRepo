@@ -302,7 +302,7 @@ const Account = () => {
     if (!/^(?!-)[a-zA-Z0-9_]*-*[a-zA-Z0-9_]*(?<!-)$/g.test(username)) {
       setCheck({
         message:
-          "Username may only contain alphanumeric characters or single hyphen, and cannot begin or end with a hyphen",
+          "Username may only contain alphanumeric characters or single hyphen, and cannot begin or end with a special character",
         success: false,
       });
       return;
@@ -508,11 +508,11 @@ const Account = () => {
       {/* Profile-editing dialog */}
       {/* ==================================================================================================================================== */}
       <div
-        className={`fixed inset-0 ${photo.name || coverImage.name ? "max-xs:bottom-18.5" : "max-xs:top-10"} z-30 m-auto h-fit lg:w-[60%] md:w-[70%] max-md:w-[80%] rounded-3xl ${theme === "light" ? "bg-zinc-400" : "bg-[#131313]"} shadow-md shadow-black py-4 max-xs:py-2 ${dialog ? "scale-100 pointer-events-auto opacity-100" : "scale-125 pointer-events-none opacity-0"} transition-all duration-300`}
+        className={`fixed inset-0 ${photo.name || coverImage.name ? "max-xs:bottom-18.5" : "max-xs:top-10"} z-30 m-auto h-fit lg:w-[60%] md:w-[70%] max-md:w-[80%] rounded-3xl ${theme === "light" ? "bg-zinc-400" : "bg-[#131313]"} shadow-md shadow-black py-4 max-xs:py-2 ${dialog ? "scale-100 pointer-events-auto opacity-100" : "scale-125 pointer-events-none opacity-0"} transition-all duration-200`}
       >
         <form onSubmit={handleSubmit} className="px-5">
           <div className="flex flex-col w-full h-fit my-2">
-            <label className="font-grotesk h-6 max-xs:text-[12px] max-xs:h-4">
+            <label className="font-grotesk text-sm max-xs:text-[12px] max-xs:h-4">
               Name
             </label>
             <input
@@ -523,7 +523,7 @@ const Account = () => {
             />
           </div>
           <div className="flex flex-col w-full h-fit my-2">
-            <label className="font-grotesk h-6 max-xs:text-[12px] max-xs:h-4">
+            <label className="font-grotesk text-sm max-xs:text-[12px] max-xs:h-4">
               Username
             </label>
             <div
@@ -554,7 +554,7 @@ const Account = () => {
             </span>
           </div>
           <div className="flex flex-col mb-5 max-xs:mb-2">
-            <label className="text-sm mb-2 font-grotesk">Gender</label>
+            <label className="text-sm mb-2 font-grotesk max-xs:text-[12px]">Gender</label>
             <button
               ref={refGenBtn}
               className={`flex items-center justify-between ${dynamicBg} relative w-full sm:w-1/2 gap-1.5 hover:cursor-pointer h-10 max-xs:h-9 px-3 transition-all duration-200 outline-none rounded-t-lg ${btn ? "rounded-b-none focus:shadow-none" : "rounded-b-lg focus:shadow-sm"} focus:shadow-blue-600`}
@@ -631,7 +631,7 @@ const Account = () => {
               {coverErr.error}
             </div>
           )}
-          <div className="flex max-sm:flex-col max-sm:items-start flex-row items-center gap-10 max-sm:gap-5 max-xs:gap-2">
+          <div className="flex max-sm:flex-col max-sm:items-start flex-row items-center gap-10 max-sm:gap-2">
             <div
               className={`flex flex-col ${photo.name || coverImage.name ? "flex-1" : "flex-none"}`}
             >

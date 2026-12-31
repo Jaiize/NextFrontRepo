@@ -8,6 +8,7 @@ import { SlGameController } from "react-icons/sl";
 
 const NavBar = () => {
   const [shrink, setShrink] = useState(false);
+  const [pop, setPop] = useState(false);
 
   // NavBar height shrink Mechanism on scroll
   const handleHeightShrink = () => {
@@ -26,6 +27,16 @@ const NavBar = () => {
     }
     return () => controller.abort();
   }, []);
+
+   const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+      if (!pop && (e.key === " " || e.key === "Enter")) {
+        e.preventDefault();
+        setPop(true);
+      } else if (e.key === "Escape") {
+        e.preventDefault();
+        setPop(false);
+      }
+    };
 
   return (
     <nav
@@ -46,8 +57,8 @@ const NavBar = () => {
           </div>
         </div>
       </Link>
-      <div className="flex items-center">
-        <Profile />
+      <div onKeyDown={handleKeyDown} className={`flex items-center ${!pop ? "has-focus-visible:border-2 has-focus-visible:rounded-lg has-focus-visible:border-blue-600" : "has-focus-visible:border-none has-focus-visible:rounded-none"}`}>
+        <Profile pop={pop} setPop={setPop} />
       </div>
     </nav>
   );

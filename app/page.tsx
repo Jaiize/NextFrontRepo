@@ -39,7 +39,7 @@ const LandingPage = () => {
   const ref = useRef<HTMLElement | null>(null);
 
   /**
-   * Purpose is to cancel or abort previous request (this is specifically for page refresh where all dependencies in useEffect get value parse to them
+   * Purpose is to cancel or abort previous request (this is specifically for page refresh where all dependencies in useEffect get value parsed to them
    * Implemented in searchGames() method
    * */
   const conRef = useRef<AbortController | null>(null);
@@ -61,9 +61,8 @@ const LandingPage = () => {
       if (localGenre) setGenre(localGenre);
       if (localPage) setPage(Number(localPage));
       if (localOrder) setOrder(localOrder);
-    }
+    };
     feedThem();
-
   }, []);
 
   /** ------------------------------------
@@ -84,7 +83,7 @@ const LandingPage = () => {
     { value: "-rating", label: "Rating", slug: "dsc" },
   ];
 
-   // searcGames method ------------------------------------------------------------------------------------------------------------
+  // searcGames method ------------------------------------------------------------------------------------------------------------
 
   const searchGames = async ({
     pageNum,
@@ -123,12 +122,15 @@ const LandingPage = () => {
       if (e.name == "AbortError") {
         return;
       }
-      console.error(e instanceof Error ? e.message : 'An error has occurred while fetching your searched games');
+      console.error(
+        e instanceof Error
+          ? e.message
+          : "An error has occurred while fetching your searched games",
+      );
     } finally {
       setLoading(false);
     }
   };
-
 
   /** ------------------------------------------------------------------------------------------------------------
    * Order Effect and init view Effect
@@ -143,7 +145,7 @@ const LandingPage = () => {
       } else {
         searchGames({ pageNum: page, orderBy: order, gen: genre });
       }
-    }
+    };
     pullOrder();
   }, [order]);
 
@@ -153,7 +155,7 @@ const LandingPage = () => {
   useEffect(() => {
     const pullGenre = () => {
       searchGames({ pageNum: page, gen: genre, orderBy: order });
-    }
+    };
     pullGenre();
   }, [genre]);
 
@@ -185,7 +187,11 @@ const LandingPage = () => {
         // const tempGames = CachedSteam as unknown
         // const tempGames = CachedRawg as unknown
         // setGames(tempGames as RawgGame[]);
-        console.error(e instanceof Error ? e.message : 'A serious error has occurred while fetching your games data');
+        console.error(
+          e instanceof Error
+            ? e.message
+            : "A serious error has occurred while fetching your games data",
+        );
         setLoading(false);
       }
     };
@@ -195,7 +201,6 @@ const LandingPage = () => {
     }
   }, []);
 
- 
   /**  ------------------------------------------------------------------------------------------------------------------------------------------------
    *  Debounce => search
    */
@@ -207,7 +212,7 @@ const LandingPage = () => {
       searchGames({ pageNum: page, search: debounceSearch });
       if (debounceSearch && debounceSearch !== "a" && debounceSearch !== "z")
         localStorage.setItem("searched", debounceSearch);
-    }
+    };
     pullSearch();
   }, [debounceSearch]);
 
@@ -237,7 +242,7 @@ const LandingPage = () => {
   };
 
   // Parent sidenav helper for keyboard navigation
-  const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLElement | SVGSVGElement>) => {
     if (!sideNav && (e.key === " " || e.key === "Enter")) {
       e.preventDefault();
       setSideNav(true);
@@ -250,27 +255,24 @@ const LandingPage = () => {
   const dynamicBg = `${theme === "dark" ? "bg-[#212020]" : theme === "light" ? "bg-[#bab6b6]" : ""}`;
 
   return (
-    <section className={`${sideNav ? "md:flex sm:" : ""} min-h-screen`}>
+    <section className={`${sideNav ? "flex" : "block"} min-h-screen`}>
       {/* Wrapper for Sidenav and svg */}
-      <aside
-        ref={ref}
-        onKeyDown={handleKeyDown}
-        className={`${!sideNav ? "max-sm:focus-within:border-2 max-sm:focus-within:border-transparent focus-within:border-2 focus-within:rounded-lg focus-within:border-blue-600" : ""}
-         border-2 border-transparent ${
-           sideNav
-             ? "flex flex-row max-md:absolute max-md:z-30 max-md:bg-zinc-700/30 max-md:backdrop-blur-sm max-md:w-full"
-             : "absolute"
-         }`}
+      {/* ${!sideNav ? "max-sm:has-focus-visible:border-2 max-sm:has-focus-visible:border-transparent has-focus-visible:border-2 has-focus-visible:rounded-lg has-focus-visible:border-blue-600" : "pretty-focus"} */}
+      <div
+        className={`inline relative transition-opacity duration-200 pretty-focus ${sideNav ? "opacity-0 pointer-events-none" : "opacity-100 pointer-events-auto"}
+        `}
       >
         <svg
+          onKeyDown={handleKeyDown}
+          tabIndex={0}
           onClick={() => {
-            setSideNav((s) => !s);
+            setSideNav(true);
           }}
           stroke="currentColor"
           strokeWidth={2}
           viewBox="0 0 24 24"
           fill="none"
-          className={`w-8 h-8 m-3 cursor-pointer ${sideNav ? "md:sticky md:top-16.5" : ""}`}
+          className={`w-8 h-8 m-3 cursor-pointer absolute`}
         >
           <path
             strokeLinecap="round"
@@ -278,9 +280,17 @@ const LandingPage = () => {
             d="M0 3 H24 M0 12 H24 M0 21 H24"
           />
         </svg>
-        <div
-          className={`${sideNav ? "translate-x-0 opacity-100" : "-translate-x-25 opacity-0 top-0 pointer-events-none absolute z-0"} transition-all duration-300`}
-        >
+      </div>
+      <aside
+        ref={ref}
+        onKeyDown={handleKeyDown}
+        className={`border-2 border-transparent w-auto transition-all duration-300 ${
+          sideNav
+            ? "flex translate-x-0 opacity-100 pointer-events-auto md:sticky md:top-13 h-fit"
+            : "-translate-x-100 opacity-0 pointer-events-none absolute"
+        } max-md:absolute max-md:z-30 max-md:bg-zinc-700/30 max-md:backdrop-blur-sm max-md:w-full`}
+      >
+        <div className="flex min-w-full">
           <SideNav
             setGenre={setGenre}
             genre={genre}
@@ -295,7 +305,7 @@ const LandingPage = () => {
         <div className="flex flex-col justify-center w-full mb-5">
           <div className="flex flex-row justify-center w-full">
             <div
-              className={`font-play max-sm:mt-15 max-sm:px-1 h-10 text-3xl max-sm:text-2xl mt-10 mb-2 max-sm:mb-0 text-transparent bg-linear-to-r from-blue-500 to-red-600 bg-clip-text`}
+              className={`font-play max-sm:mt-15 max-sm:px-1 h-10 text-3xl max-sm:text-2xl mt-10 mb-2 max-sm:mb-0 text-transparent bg-linear-to-r from-blue-500 to-red-600 bg-clip-text select-none`}
             >
               Find Your Favourite Games
             </div>

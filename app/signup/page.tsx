@@ -68,7 +68,7 @@ const Register = () => {
     }
     if (!/^(?!-)[a-zA-Z0-9_]*-*[a-zA-Z0-9_]*(?<!-)$/g.test(username)) {
       setuserNameErr(
-        { error: "Username may only contain alphanumeric characters or single hyphen, and cannot begin or end with a hyphen", status: false },
+        { error: "Username may only contain alphanumeric characters or single hyphen, and cannot begin or end with a a special character", status: false },
       );
       return;
     }

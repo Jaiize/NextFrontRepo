@@ -10,9 +10,13 @@ import { MdAccountCircle } from "react-icons/md";
 import { PiSignOutFill, PiSignInFill } from "react-icons/pi";
 import { IoCreateOutline } from "react-icons/io5";
 
-const Profile = () => {
+interface IProfile {
+  setPop: React.Dispatch<React.SetStateAction<boolean>>;
+  pop: boolean
+}
+
+const Profile = ({ pop, setPop }: IProfile) => {
   const { data } = useSession();
-  const [pop, setPop] = useState(false);
   const ref = useRef<HTMLDivElement | null>(null);
 
   const user = data?.user;
@@ -76,25 +80,25 @@ const Profile = () => {
         {user ? (
           <div className="flex flex-col h-full w-full gap-2">
             {path !== "/account" && 
-              <Link href={"/account"}>
+              <Link href={"/account"} className="pretty-focus">
                 <div className="flex flex-row font-grotesk items-center gap-2 h-full w-full p-2 hover:bg-zinc-600">
                   <MdAccountCircle size={24} />
                   <span className="text-[12px]">Account</span>
                 </div>
               </Link>
             }
-            <div
-              className="flex flex-row font-grotesk items-center gap-2 h-full w-full p-2 hover:bg-zinc-600"
+            <button
+              className="flex flex-row font-grotesk items-center gap-2 h-full w-full p-2 hover:bg-zinc-600 pretty-focus"
               onClick={() => signOff()}
             >
               <PiSignOutFill size={24} />
               <span className="text-[12px]">Sign out</span>
-            </div>
+            </button>
           </div>
         ) : (
           <div className="flex flex-col h-full w-full gap-2">
             {path !== "/signup" && 
-              <Link href="/signup">
+              <Link href="/signup" className="pretty-focus">
                 <div className="flex flex-row items-center gap-2 h-full w-full p-2 hover:bg-zinc-600 font-grotesk">
                   <IoCreateOutline size={24} />
                   <span className="text-[12px]">Sign up</span>
@@ -102,7 +106,7 @@ const Profile = () => {
               </Link>
             }
             {path !== "/login" && 
-              <Link href={"/login"}>
+              <Link href={"/login"} className="pretty-focus">
                 <div className="flex flex-row items-center gap-2 h-full w-full p-2 hover:bg-zinc-600 font-grotesk">
                   <PiSignInFill size={24} />
                   <span className="text-[12px]">Log in</span>
